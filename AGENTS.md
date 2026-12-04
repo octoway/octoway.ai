@@ -53,4 +53,4 @@ New model or parameter in the public docs configuration: re-export the spec, run
 
 ## Releasing
 
-Not set up yet. The license, the registry names (npm `octoway`, PyPI `octoway`, Maven `ai.octoway`) and the signing keys still have to be decided. Do not publish before then.
+Not set up yet. The license is MIT (see `LICENSE`). The registry names (npm `octoway`, PyPI `octoway`, Maven `ai.octoway`) and the signing keys still have to be decided. Do not publish before then.

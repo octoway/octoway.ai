@@ -54,4 +54,4 @@ One machine-readable spec, [`spec/openapi.json`](spec/openapi.json), is exported
 
 ## License
 
-Not decided yet. Until a license file is added, all rights are reserved.
+[MIT](LICENSE).

@@ -8,8 +8,7 @@ version = "0.1.0"
 description = "Official Python SDK for the Octoway API gateway: chat, image, video, music, speech and media-processing models behind one API key."
 readme = "README.md"
 requires-python = ">=3.9"
-# No license chosen yet: this blocks accidental publishing until it is decided (see repository root).
-license = { text = "UNLICENSED" }
+license = { text = "MIT" }
 keywords = ["octoway", "ai", "llm", "openai-compatible", "anthropic", "sdk", "image-generation", "video-generation", "text-to-speech"]
 classifiers = [
   "Programming Language :: Python :: 3",

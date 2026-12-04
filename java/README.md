@@ -145,4 +145,4 @@ mvn test
 
 ## License
 
-Not yet decided; see the repository root.
+[MIT](LICENSE).
