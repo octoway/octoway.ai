@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+__pycache__/
+*.egg-info/
+.venv/
+target/
+.idea/
+.vscode/
+.DS_Store
+.env
+.env.*
+!.env.example
