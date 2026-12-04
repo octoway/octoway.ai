@@ -1,0 +1,51 @@
+{
+  "name": "octoway",
+  "version": "0.1.0",
+  "description": "Official Node.js / TypeScript SDK for the Octoway API gateway: chat, image, video, music, speech and media-processing models behind one API key.",
+  "keywords": [
+    "octoway",
+    "ai",
+    "llm",
+    "openai-compatible",
+    "anthropic",
+    "sdk",
+    "image-generation",
+    "video-generation",
+    "text-to-speech"
+  ],
+  "homepage": "https://octoway.ai/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/octoway/octoway.ai.git",
+    "directory": "node"
+  },
+  "bugs": "https://github.com/octoway/octoway.ai/issues",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "generate": "node ../scripts/gen/index.mjs node",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
