@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "octoway"
+version = "0.1.0"
+description = "Official Python SDK for the Octoway API gateway: chat, image, video, music, speech and media-processing models behind one API key."
+readme = "README.md"
+requires-python = ">=3.9"
+# No license chosen yet: this blocks accidental publishing until it is decided (see repository root).
+license = { text = "UNLICENSED" }
+keywords = ["octoway", "ai", "llm", "openai-compatible", "anthropic", "sdk", "image-generation", "video-generation", "text-to-speech"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Typing :: Typed",
+]
+dependencies = ["httpx>=0.25,<1"]
+
+[project.urls]
+Homepage = "https://octoway.ai/docs"
+Repository = "https://github.com/octoway/octoway.ai"
+Issues = "https://github.com/octoway/octoway.ai/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/octoway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+strict = true
+files = ["src/octoway"]
