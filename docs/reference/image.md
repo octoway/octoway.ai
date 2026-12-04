@@ -7,7 +7,7 @@
 
 ### Tencent Hunyuan Image · 3D — 3D Model Generation
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -24,7 +24,7 @@
 
 ### Tencent Hunyuan Image · 3D — Reference to Image
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -44,7 +44,7 @@
 
 ### Tencent Hunyuan Image · 3D — Panorama
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -62,7 +62,7 @@
 
 ### Tencent Hunyuan Image · 3D — Text to Image
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -83,7 +83,7 @@
 
 ### Kling Image — Reference to Image
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -105,7 +105,7 @@
 
 ### Kling Image — Text to Image
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -128,7 +128,7 @@
 
 ### Tencent Mingmou Image — Text to Image
 
-`POST /api/cqt/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -149,7 +149,7 @@
 
 ### Midjourney — Text to Image
 
-`POST /api/cqt/generator/mj` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mj` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -170,7 +170,7 @@
 
 ### Nano Banana — Image to Image
 
-`POST /api/cqt/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -221,7 +221,7 @@
 
 ### Nano Banana — Text to Image
 
-`POST /api/cqt/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -242,7 +242,7 @@
 
 ### Qwen Image — Image Editing
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -261,7 +261,7 @@
 
 ### Qwen Image — Text to Image
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -283,7 +283,7 @@
 
 ### Seedream — Reference to Image
 
-`POST /api/cqt/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -304,7 +304,7 @@
 
 ### Seedream — Text to Image
 
-`POST /api/cqt/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -326,7 +326,7 @@
 
 ### GPT-Image — Image to Image
 
-`POST /api/cqt/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -396,7 +396,7 @@
 
 ### GPT-Image — Text to Image
 
-`POST /api/cqt/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -414,7 +414,7 @@
 
 ### Vidu Image — Reference to Image
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -435,7 +435,7 @@
 
 ### Vidu Image — Text to Image
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |

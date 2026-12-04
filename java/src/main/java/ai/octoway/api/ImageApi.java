@@ -78,10 +78,10 @@ public final class ImageApi {
     /**
      * Tencent Hunyuan Image · 3D — 3D Model Generation.
      *
-     * <p><code>POST /api/cqt/generator/hunyuan</code>
+     * <p><code>POST /api/octoway/generator/hunyuan</code>
      */
     public static final class HunyuanImage3d extends TaskCapability<HunyuanImage3d.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan-image/3d", "POST", "/api/cqt/generator/hunyuan").queryPath("/api/cqt/info/hunyuan?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan-image/3d", "POST", "/api/octoway/generator/hunyuan").queryPath("/api/octoway/info/hunyuan?id={id}");
 
         HunyuanImage3d(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -151,10 +151,10 @@ public final class ImageApi {
     /**
      * Tencent Hunyuan Image · 3D — Reference to Image.
      *
-     * <p><code>POST /api/cqt/generator/hunyuan</code>
+     * <p><code>POST /api/octoway/generator/hunyuan</code>
      */
     public static final class HunyuanImageImageToImage extends TaskCapability<HunyuanImageImageToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan-image/image-to-image", "POST", "/api/cqt/generator/hunyuan").queryPath("/api/cqt/info/hunyuan?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan-image/image-to-image", "POST", "/api/octoway/generator/hunyuan").queryPath("/api/octoway/info/hunyuan?id={id}");
 
         HunyuanImageImageToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -246,10 +246,10 @@ public final class ImageApi {
     /**
      * Tencent Hunyuan Image · 3D — Panorama.
      *
-     * <p><code>POST /api/cqt/generator/hunyuan</code>
+     * <p><code>POST /api/octoway/generator/hunyuan</code>
      */
     public static final class HunyuanImagePanorama extends TaskCapability<HunyuanImagePanorama.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan-image/panorama", "POST", "/api/cqt/generator/hunyuan").queryPath("/api/cqt/info/hunyuan?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan-image/panorama", "POST", "/api/octoway/generator/hunyuan").queryPath("/api/octoway/info/hunyuan?id={id}");
 
         HunyuanImagePanorama(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -325,10 +325,10 @@ public final class ImageApi {
     /**
      * Tencent Hunyuan Image · 3D — Text to Image.
      *
-     * <p><code>POST /api/cqt/generator/hunyuan</code>
+     * <p><code>POST /api/octoway/generator/hunyuan</code>
      */
     public static final class HunyuanImageTextToImage extends TaskCapability<HunyuanImageTextToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan-image/text-to-image", "POST", "/api/cqt/generator/hunyuan").queryPath("/api/cqt/info/hunyuan?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan-image/text-to-image", "POST", "/api/octoway/generator/hunyuan").queryPath("/api/octoway/info/hunyuan?id={id}");
 
         HunyuanImageTextToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -442,10 +442,10 @@ public final class ImageApi {
     /**
      * Kling Image — Reference to Image.
      *
-     * <p><code>POST /api/cqt/generator/kling</code>
+     * <p><code>POST /api/octoway/generator/kling</code>
      */
     public static final class KlingImageImageToImage extends TaskCapability<KlingImageImageToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("kling-image/image-to-image", "POST", "/api/cqt/generator/kling").queryPath("/api/cqt/info/kling?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("kling-image/image-to-image", "POST", "/api/octoway/generator/kling").queryPath("/api/octoway/info/kling?id={id}");
 
         KlingImageImageToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -551,10 +551,10 @@ public final class ImageApi {
     /**
      * Kling Image — Text to Image.
      *
-     * <p><code>POST /api/cqt/generator/kling</code>
+     * <p><code>POST /api/octoway/generator/kling</code>
      */
     public static final class KlingImageTextToImage extends TaskCapability<KlingImageTextToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("kling-image/text-to-image", "POST", "/api/cqt/generator/kling").queryPath("/api/cqt/info/kling?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("kling-image/text-to-image", "POST", "/api/octoway/generator/kling").queryPath("/api/octoway/info/kling?id={id}");
 
         KlingImageTextToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -670,10 +670,10 @@ public final class ImageApi {
     /**
      * Tencent Mingmou Image — Text to Image.
      *
-     * <p><code>POST /api/cqt/generator/mingmou</code>
+     * <p><code>POST /api/octoway/generator/mingmou</code>
      */
     public static final class MingmouImageTextToImage extends TaskCapability<MingmouImageTextToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("mingmou-image/text-to-image", "POST", "/api/cqt/generator/mingmou").queryPath("/api/cqt/info/mingmou?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("mingmou-image/text-to-image", "POST", "/api/octoway/generator/mingmou").queryPath("/api/octoway/info/mingmou?id={id}");
 
         MingmouImageTextToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -769,10 +769,10 @@ public final class ImageApi {
     /**
      * Midjourney — Text to Image.
      *
-     * <p><code>POST /api/cqt/generator/mj</code>
+     * <p><code>POST /api/octoway/generator/mj</code>
      */
     public static final class MjTextToImage extends TaskCapability<MjTextToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("mj/text-to-image", "POST", "/api/cqt/generator/mj").queryPath("/api/cqt/info/mj?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("mj/text-to-image", "POST", "/api/octoway/generator/mj").queryPath("/api/octoway/info/mj?id={id}");
 
         MjTextToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -868,10 +868,10 @@ public final class ImageApi {
     /**
      * Nano Banana — Image to Image.
      *
-     * <p><code>POST /api/cqt/generator/nano</code>
+     * <p><code>POST /api/octoway/generator/nano</code>
      */
     public static final class NanoImageToImage extends TaskCapability<NanoImageToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("nano/image-to-image", "POST", "/api/cqt/generator/nano").queryPath("/api/cqt/info/nano?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("nano/image-to-image", "POST", "/api/octoway/generator/nano").queryPath("/api/octoway/info/nano?id={id}");
 
         NanoImageToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1089,10 +1089,10 @@ public final class ImageApi {
     /**
      * Nano Banana — Text to Image.
      *
-     * <p><code>POST /api/cqt/generator/nano</code>
+     * <p><code>POST /api/octoway/generator/nano</code>
      */
     public static final class NanoTextToImage extends TaskCapability<NanoTextToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("nano/text-to-image", "POST", "/api/cqt/generator/nano").queryPath("/api/cqt/info/nano?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("nano/text-to-image", "POST", "/api/octoway/generator/nano").queryPath("/api/octoway/info/nano?id={id}");
 
         NanoTextToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1208,10 +1208,10 @@ public final class ImageApi {
     /**
      * Qwen Image — Image Editing.
      *
-     * <p><code>POST /api/cqt/generator/qwen</code>
+     * <p><code>POST /api/octoway/generator/qwen</code>
      */
     public static final class QwenImageEdit extends TaskCapability<QwenImageEdit.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen/image-edit", "POST", "/api/cqt/generator/qwen").queryPath("/api/cqt/info/qwen?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen/image-edit", "POST", "/api/octoway/generator/qwen").queryPath("/api/octoway/info/qwen?id={id}");
 
         QwenImageEdit(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1297,10 +1297,10 @@ public final class ImageApi {
     /**
      * Qwen Image — Text to Image.
      *
-     * <p><code>POST /api/cqt/generator/qwen</code>
+     * <p><code>POST /api/octoway/generator/qwen</code>
      */
     public static final class QwenTextToImage extends TaskCapability<QwenTextToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen/text-to-image", "POST", "/api/cqt/generator/qwen").queryPath("/api/cqt/info/qwen?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen/text-to-image", "POST", "/api/octoway/generator/qwen").queryPath("/api/octoway/info/qwen?id={id}");
 
         QwenTextToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1410,10 +1410,10 @@ public final class ImageApi {
     /**
      * Seedream — Reference to Image.
      *
-     * <p><code>POST /api/cqt/generator/seedream</code>
+     * <p><code>POST /api/octoway/generator/seedream</code>
      */
     public static final class SeedreamImageToImage extends TaskCapability<SeedreamImageToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("seedream/image-to-image", "POST", "/api/cqt/generator/seedream").queryPath("/api/cqt/info/seedream?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("seedream/image-to-image", "POST", "/api/octoway/generator/seedream").queryPath("/api/octoway/info/seedream?id={id}");
 
         SeedreamImageToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1513,10 +1513,10 @@ public final class ImageApi {
     /**
      * Seedream — Text to Image.
      *
-     * <p><code>POST /api/cqt/generator/seedream</code>
+     * <p><code>POST /api/octoway/generator/seedream</code>
      */
     public static final class SeedreamTextToImage extends TaskCapability<SeedreamTextToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("seedream/text-to-image", "POST", "/api/cqt/generator/seedream").queryPath("/api/cqt/info/seedream?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("seedream/text-to-image", "POST", "/api/octoway/generator/seedream").queryPath("/api/octoway/info/seedream?id={id}");
 
         SeedreamTextToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1626,10 +1626,10 @@ public final class ImageApi {
     /**
      * GPT-Image — Image to Image.
      *
-     * <p><code>POST /api/cqt/generator/gpt-image</code>
+     * <p><code>POST /api/octoway/generator/gpt-image</code>
      */
     public static final class GptImageImageToImage extends TaskCapability<GptImageImageToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("sora/image-to-image", "POST", "/api/cqt/generator/gpt-image").queryPath("/api/cqt/info/gpt-image?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("sora/image-to-image", "POST", "/api/octoway/generator/gpt-image").queryPath("/api/octoway/info/gpt-image?id={id}");
 
         GptImageImageToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1942,10 +1942,10 @@ public final class ImageApi {
     /**
      * GPT-Image — Text to Image.
      *
-     * <p><code>POST /api/cqt/generator/gpt-image</code>
+     * <p><code>POST /api/octoway/generator/gpt-image</code>
      */
     public static final class GptImageTextToImage extends TaskCapability<GptImageTextToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("sora/text-to-image", "POST", "/api/cqt/generator/gpt-image").queryPath("/api/cqt/info/gpt-image?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("sora/text-to-image", "POST", "/api/octoway/generator/gpt-image").queryPath("/api/octoway/info/gpt-image?id={id}");
 
         GptImageTextToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2045,10 +2045,10 @@ public final class ImageApi {
     /**
      * Vidu Image — Reference to Image.
      *
-     * <p><code>POST /api/cqt/generator/vidu</code>
+     * <p><code>POST /api/octoway/generator/vidu</code>
      */
     public static final class ViduImageImageToImage extends TaskCapability<ViduImageImageToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu-image/image-to-image", "POST", "/api/cqt/generator/vidu").queryPath("/api/cqt/info/vidu?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu-image/image-to-image", "POST", "/api/octoway/generator/vidu").queryPath("/api/octoway/info/vidu?id={id}");
 
         ViduImageImageToImage(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2148,10 +2148,10 @@ public final class ImageApi {
     /**
      * Vidu Image — Text to Image.
      *
-     * <p><code>POST /api/cqt/generator/vidu</code>
+     * <p><code>POST /api/octoway/generator/vidu</code>
      */
     public static final class ViduImageTextToImage extends TaskCapability<ViduImageTextToImage.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu-image/text-to-image", "POST", "/api/cqt/generator/vidu").queryPath("/api/cqt/info/vidu?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu-image/text-to-image", "POST", "/api/octoway/generator/vidu").queryPath("/api/octoway/info/vidu?id={id}");
 
         ViduImageTextToImage(HttpCore http) {
             super(http, DESCRIPTOR);

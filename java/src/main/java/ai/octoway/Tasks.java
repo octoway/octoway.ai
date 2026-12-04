@@ -10,7 +10,7 @@ import java.net.URLEncoder;
 import java.util.Map;
 
 /**
- * Generic async task API: {@code /api/cqt/generator/{model}} + {@code /api/cqt/info/{model}}. Prefer the typed
+ * Generic async task API: {@code /api/octoway/generator/{model}} + {@code /api/octoway/info/{model}}. Prefer the typed
  * methods such as {@code client.video().kling().imageToVideo()}; this is the fallback for new models that have no
  * generated method yet.
  */
@@ -26,7 +26,7 @@ public final class Tasks {
     }
 
     public Task submit(String model, Map<String, Object> body, RequestOptions options) {
-        JsonNode res = http.request(HttpRequest.post("/api/cqt/generator/" + encode(model)).json(body), options);
+        JsonNode res = http.request(HttpRequest.post("/api/octoway/generator/" + encode(model)).json(body), options);
         String id = TaskSupport.extractTaskId(res);
         if (id == null) {
             throw new OctowayException("The response did not contain a task id.");
@@ -39,7 +39,7 @@ public final class Tasks {
     }
 
     public TaskResult get(String model, String id, RequestOptions options) {
-        JsonNode res = http.request(HttpRequest.get("/api/cqt/info/" + encode(model)).query("id", id), options);
+        JsonNode res = http.request(HttpRequest.get("/api/octoway/info/" + encode(model)).query("id", id), options);
         return TaskSupport.normalizeResult(id, res);
     }
 

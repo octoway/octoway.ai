@@ -108,7 +108,7 @@ class Models:
 
 
 class Tasks:
-    """Generic async task API (``/api/cqt/generator/{model}`` + ``/api/cqt/info/{model}``).
+    """Generic async task API (``/api/octoway/generator/{model}`` + ``/api/octoway/info/{model}``).
 
     Prefer the typed methods such as ``client.video.kling.image_to_video``; this is the fallback for new models
     that have no generated method yet.
@@ -118,7 +118,7 @@ class Tasks:
         self._http = http
 
     def submit(self, model: str, body: Dict[str, Any], *, request_options: Optional[RequestOptions] = None) -> Task:
-        res = self._http.request("POST", f"/api/cqt/generator/{quote(model, safe='')}", json=body,
+        res = self._http.request("POST", f"/api/octoway/generator/{quote(model, safe='')}", json=body,
                                  options=request_options)
         tid = extract_task_id(res)
         if not tid:
@@ -126,7 +126,7 @@ class Tasks:
         return Task(tid, lambda i: self.get(model, i), res)
 
     def get(self, model: str, id: str) -> TaskResult:
-        res = self._http.request("GET", f"/api/cqt/info/{quote(model, safe='')}", params={"id": id})
+        res = self._http.request("GET", f"/api/octoway/info/{quote(model, safe='')}", params={"id": id})
         return normalize_result(id, res)
 
     def task(self, model: str, id: str) -> Task:
@@ -210,7 +210,7 @@ class AsyncTasks:
 
     async def submit(self, model: str, body: Dict[str, Any], *,
                      request_options: Optional[RequestOptions] = None) -> AsyncTask:
-        res = await self._http.request("POST", f"/api/cqt/generator/{quote(model, safe='')}", json=body,
+        res = await self._http.request("POST", f"/api/octoway/generator/{quote(model, safe='')}", json=body,
                                        options=request_options)
         tid = extract_task_id(res)
         if not tid:
@@ -218,7 +218,7 @@ class AsyncTasks:
         return AsyncTask(tid, lambda i: self.get(model, i), res)
 
     async def get(self, model: str, id: str) -> TaskResult:
-        res = await self._http.request("GET", f"/api/cqt/info/{quote(model, safe='')}", params={"id": id})
+        res = await self._http.request("GET", f"/api/octoway/info/{quote(model, safe='')}", params={"id": id})
         return normalize_result(id, res)
 
     def task(self, model: str, id: str) -> AsyncTask:

@@ -96,7 +96,7 @@ export class Models {
 }
 
 /**
- * Generic async task API: `/api/cqt/generator/{model}` + `/api/cqt/info/{model}`.
+ * Generic async task API: `/api/octoway/generator/{model}` + `/api/octoway/info/{model}`.
  * Prefer the typed methods such as `client.video.kling.imageToVideo`; this is the fallback for new models
  * that have no generated method yet.
  */
@@ -104,7 +104,7 @@ export class Tasks {
   constructor(private readonly http: HttpClient) {}
 
   async submit(model: string, body: Record<string, unknown>, opts?: RequestOptions): Promise<Task> {
-    const res = await this.http.request({ method: 'POST', path: `/api/cqt/generator/${encodeURIComponent(model)}`, body }, opts);
+    const res = await this.http.request({ method: 'POST', path: `/api/octoway/generator/${encodeURIComponent(model)}`, body }, opts);
     const id = extractTaskId(res);
     if (!id) throw new OctowayError('The response did not contain a task id.');
     return new Task(id, (tid, o) => this.get(model, tid, o), res);
@@ -112,7 +112,7 @@ export class Tasks {
 
   async get(model: string, id: string, opts?: RequestOptions): Promise<TaskResult> {
     const res = await this.http.request(
-      { method: 'GET', path: `/api/cqt/info/${encodeURIComponent(model)}`, query: { id } },
+      { method: 'GET', path: `/api/octoway/info/${encodeURIComponent(model)}`, query: { id } },
       opts,
     );
     return normalizeResult(id, res);

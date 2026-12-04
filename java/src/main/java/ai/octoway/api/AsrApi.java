@@ -30,10 +30,10 @@ public final class AsrApi {
     /**
      * Qwen ASR — Fast Recognition (Text).
      *
-     * <p><code>POST /api/cqt/generator/qwen</code>
+     * <p><code>POST /api/octoway/generator/qwen</code>
      */
     public static final class QwenAsrFastRecognition extends TaskCapability<QwenAsrFastRecognition.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-asr/fast-recognition", "POST", "/api/cqt/generator/qwen").queryPath("/api/cqt/info/qwen?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-asr/fast-recognition", "POST", "/api/octoway/generator/qwen").queryPath("/api/octoway/info/qwen?id={id}");
 
         QwenAsrFastRecognition(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -103,10 +103,10 @@ public final class AsrApi {
     /**
      * Qwen ASR — File Transcription.
      *
-     * <p><code>POST /api/cqt/generator/qwen</code>
+     * <p><code>POST /api/octoway/generator/qwen</code>
      */
     public static final class QwenAsrFileTranscription extends TaskCapability<QwenAsrFileTranscription.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-asr/file-transcription", "POST", "/api/cqt/generator/qwen").queryPath("/api/cqt/info/qwen?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-asr/file-transcription", "POST", "/api/octoway/generator/qwen").queryPath("/api/octoway/info/qwen?id={id}");
 
         QwenAsrFileTranscription(HttpCore http) {
             super(http, DESCRIPTOR);

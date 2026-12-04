@@ -54,10 +54,10 @@ public final class MusicApi {
     /**
      * ElevenLabs SFX — Generate Sound Effect.
      *
-     * <p><code>POST /api/cqt/generator/elevenlabs</code>
+     * <p><code>POST /api/octoway/generator/elevenlabs</code>
      */
     public static final class ElevenlabsSoundEffect extends TaskCapability<ElevenlabsSoundEffect.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("elevenlabs/sound-effect", "POST", "/api/cqt/generator/elevenlabs").queryPath("/api/cqt/info/elevenlabs?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("elevenlabs/sound-effect", "POST", "/api/octoway/generator/elevenlabs").queryPath("/api/octoway/info/elevenlabs?id={id}");
 
         ElevenlabsSoundEffect(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -131,10 +131,10 @@ public final class MusicApi {
     /**
      * Lyria Music — Generate Music.
      *
-     * <p><code>POST /api/cqt/generator/lyria</code>
+     * <p><code>POST /api/octoway/generator/lyria</code>
      */
     public static final class LyriaMusic extends TaskCapability<LyriaMusic.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("lyria/music", "POST", "/api/cqt/generator/lyria").queryPath("/api/cqt/info/lyria?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("lyria/music", "POST", "/api/octoway/generator/lyria").queryPath("/api/octoway/info/lyria?id={id}");
 
         LyriaMusic(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -210,10 +210,10 @@ public final class MusicApi {
     /**
      * MiniMax Music — Generate Music.
      *
-     * <p><code>POST /api/cqt/generator/minimax-music</code>
+     * <p><code>POST /api/octoway/generator/minimax-music</code>
      */
     public static final class MinimaxMusicMusic extends TaskCapability<MinimaxMusicMusic.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("minimax-music/music", "POST", "/api/cqt/generator/minimax-music").queryPath("/api/cqt/info/minimax-music?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("minimax-music/music", "POST", "/api/octoway/generator/minimax-music").queryPath("/api/octoway/info/minimax-music?id={id}");
 
         MinimaxMusicMusic(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -289,10 +289,10 @@ public final class MusicApi {
     /**
      * Mureka Music — Generate Music.
      *
-     * <p><code>POST /api/cqt/generator/mureka</code>
+     * <p><code>POST /api/octoway/generator/mureka</code>
      */
     public static final class MurekaMusic extends TaskCapability<MurekaMusic.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("mureka/music", "POST", "/api/cqt/generator/mureka").queryPath("/api/cqt/info/mureka?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("mureka/music", "POST", "/api/octoway/generator/mureka").queryPath("/api/octoway/info/mureka?id={id}");
 
         MurekaMusic(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -368,10 +368,10 @@ public final class MusicApi {
     /**
      * Suno — Add Instrumental.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoAddInstrumental extends TaskCapability<SunoAddInstrumental.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/add-instrumental", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("add_instrumental");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/add-instrumental", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("add_instrumental");
 
         SunoAddInstrumental(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -439,10 +439,10 @@ public final class MusicApi {
     /**
      * Suno — Add Vocals.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoAddVocals extends TaskCapability<SunoAddVocals.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/add-vocals", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("add_vocals");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/add-vocals", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("add_vocals");
 
         SunoAddVocals(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -510,10 +510,10 @@ public final class MusicApi {
     /**
      * Suno — Adjust Speed.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoAdjustSpeed extends TaskCapability<SunoAdjustSpeed.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/adjust-speed", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("adjustSpeed");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/adjust-speed", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("adjustSpeed");
 
         SunoAdjustSpeed(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -581,10 +581,10 @@ public final class MusicApi {
     /**
      * Suno — Crop.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoAudioCrop extends TaskCapability<SunoAudioCrop.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/audio-crop", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("audioCrop");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/audio-crop", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("audioCrop");
 
         SunoAudioCrop(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -650,10 +650,10 @@ public final class MusicApi {
     /**
      * Suno — Fade In / Out.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoAudioFade extends TaskCapability<SunoAudioFade.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/audio-fade", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("audioFade");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/audio-fade", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("audioFade");
 
         SunoAudioFade(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -721,10 +721,10 @@ public final class MusicApi {
     /**
      * Suno — Cover.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoCover extends TaskCapability<SunoCover.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/cover", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("cover");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/cover", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("cover");
 
         SunoCover(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -858,10 +858,10 @@ public final class MusicApi {
     /**
      * Suno — Create New Music.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoCreate extends TaskCapability<SunoCreate.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/create", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("create");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/create", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("create");
 
         SunoCreate(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -995,10 +995,10 @@ public final class MusicApi {
     /**
      * Suno — Custom Model.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoCustomModel extends TaskCapability<SunoCustomModel.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/custom-model", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("customModel");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/custom-model", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("customModel");
 
         SunoCustomModel(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1054,10 +1054,10 @@ public final class MusicApi {
     /**
      * Suno — Song Download.
      *
-     * <p><code>POST /api/cqt/v2/suno/download</code>
+     * <p><code>POST /api/octoway/v2/suno/download</code>
      */
     public static final class SunoDownload extends DirectCapability<SunoDownload.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/download", "POST", "/api/cqt/v2/suno/download").task("download");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/download", "POST", "/api/octoway/v2/suno/download").task("download");
 
         SunoDownload(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1093,7 +1093,7 @@ public final class MusicApi {
                     return this;
                 }
 
-                /** One of your suno task IDs (the one returned on submit and used with GET /api/cqt/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used */
+                /** One of your suno task IDs (the one returned on submit and used with GET /api/octoway/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used */
                 public Builder taskId(String value) {
                     if (value != null) {
                         values.put("taskId", value);
@@ -1126,10 +1126,10 @@ public final class MusicApi {
     /**
      * Suno — Export MP4 / WAV / Timeline / Downbeats.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoExport extends TaskCapability<SunoExport.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/export", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("mp4");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/export", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("mp4");
 
         SunoExport(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1177,10 +1177,10 @@ public final class MusicApi {
     /**
      * Suno — Extend Song.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoExtend extends TaskCapability<SunoExtend.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/extend", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("extend");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/extend", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("extend");
 
         SunoExtend(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1276,10 +1276,10 @@ public final class MusicApi {
     /**
      * Suno — Get Instrument Stems (MIDI).
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoGenStemAll extends TaskCapability<SunoGenStemAll.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/gen-stem-all", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("gen_stem_all");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/gen-stem-all", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("gen_stem_all");
 
         SunoGenStemAll(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1327,10 +1327,10 @@ public final class MusicApi {
     /**
      * Suno — Vocal + Instrumental Split.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoGenStemTwo extends TaskCapability<SunoGenStemTwo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/gen-stem-two", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("gen_stem_two");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/gen-stem-two", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("gen_stem_two");
 
         SunoGenStemTwo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1378,10 +1378,10 @@ public final class MusicApi {
     /**
      * Suno — Cover Image.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoImageGenerate extends TaskCapability<SunoImageGenerate.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/image-generate", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("imageGenerate");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/image-generate", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("imageGenerate");
 
         SunoImageGenerate(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1437,10 +1437,10 @@ public final class MusicApi {
     /**
      * Suno — Generate from Inspiration.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoInspiration extends TaskCapability<SunoInspiration.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/inspiration", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("inspiration");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/inspiration", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("inspiration");
 
         SunoInspiration(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1538,10 +1538,10 @@ public final class MusicApi {
     /**
      * Suno — Generate Lyrics.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoLyrics extends TaskCapability<SunoLyrics.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/lyrics", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("lyrics");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/lyrics", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("lyrics");
 
         SunoLyrics(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1589,10 +1589,10 @@ public final class MusicApi {
     /**
      * Suno — Mashup Two Songs.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoMashup extends TaskCapability<SunoMashup.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/mashup", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("mashup");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/mashup", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("mashup");
 
         SunoMashup(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1648,10 +1648,10 @@ public final class MusicApi {
     /**
      * Suno — Merge Two Lyrics.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoMashupLyrics extends TaskCapability<SunoMashupLyrics.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/mashup-lyrics", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("mashupLyrics");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/mashup-lyrics", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("mashupLyrics");
 
         SunoMashupLyrics(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1707,10 +1707,10 @@ public final class MusicApi {
     /**
      * Suno — MIDI Download.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoMidi extends TaskCapability<SunoMidi.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/midi", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("mdi");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/midi", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("mdi");
 
         SunoMidi(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1758,10 +1758,10 @@ public final class MusicApi {
     /**
      * Suno — Voice Persona.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoPersona extends TaskCapability<SunoPersona.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/persona", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("persona");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/persona", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("persona");
 
         SunoPersona(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1867,10 +1867,10 @@ public final class MusicApi {
     /**
      * Suno — Create Inspiration Playlist.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoPlaylistCreate extends TaskCapability<SunoPlaylistCreate.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/playlist-create", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("playlist_create");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/playlist-create", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("playlist_create");
 
         SunoPlaylistCreate(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1926,10 +1926,10 @@ public final class MusicApi {
     /**
      * Suno — Remaster.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoRemaster extends TaskCapability<SunoRemaster.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/remaster", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("remaster");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/remaster", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("remaster");
 
         SunoRemaster(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1985,10 +1985,10 @@ public final class MusicApi {
     /**
      * Suno — Replace &amp; Auto-merge.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoReplaceAuto extends TaskCapability<SunoReplaceAuto.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/replace-auto", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("replace_auto");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/replace-auto", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("replace_auto");
 
         SunoReplaceAuto(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2088,10 +2088,10 @@ public final class MusicApi {
     /**
      * Suno — Merge Clips.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoReplaceMerge extends TaskCapability<SunoReplaceMerge.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/replace-merge", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("replace_merge");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/replace-merge", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("replace_merge");
 
         SunoReplaceMerge(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2147,10 +2147,10 @@ public final class MusicApi {
     /**
      * Suno — Replace Section.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoReplaceSection extends TaskCapability<SunoReplaceSection.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/replace-section", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("replace_section");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/replace-section", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("replace_section");
 
         SunoReplaceSection(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2250,10 +2250,10 @@ public final class MusicApi {
     /**
      * Suno — Sample.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoSample extends TaskCapability<SunoSample.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/sample", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("sample");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/sample", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("sample");
 
         SunoSample(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2355,10 +2355,10 @@ public final class MusicApi {
     /**
      * Suno — Generate Sound Effect.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoSound extends TaskCapability<SunoSound.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/sound", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("sound");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/sound", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("sound");
 
         SunoSound(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2414,10 +2414,10 @@ public final class MusicApi {
     /**
      * Suno — Upload Audio.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoUpload extends TaskCapability<SunoUpload.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/upload", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("upload");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/upload", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("upload");
 
         SunoUpload(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2465,10 +2465,10 @@ public final class MusicApi {
     /**
      * Suno — Cover Uploaded Audio.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoUploadCover extends TaskCapability<SunoUploadCover.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/upload-cover", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("upload_cover");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/upload-cover", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("upload_cover");
 
         SunoUploadCover(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2602,10 +2602,10 @@ public final class MusicApi {
     /**
      * Suno — Extend Uploaded Audio.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoUploadExtend extends TaskCapability<SunoUploadExtend.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/upload-extend", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("upload_extend");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/upload-extend", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("upload_extend");
 
         SunoUploadExtend(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2745,10 +2745,10 @@ public final class MusicApi {
     /**
      * Suno — Enhance Tags.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoUpsampleTags extends TaskCapability<SunoUpsampleTags.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/upsample-tags", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("upsample_tags");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/upsample-tags", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("upsample_tags");
 
         SunoUpsampleTags(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2796,10 +2796,10 @@ public final class MusicApi {
     /**
      * Suno — Reuse Style with New Lyrics.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoUseStylesLyrics extends TaskCapability<SunoUseStylesLyrics.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/use-styles-lyrics", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("use_styles_lyrics");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/use-styles-lyrics", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("use_styles_lyrics");
 
         SunoUseStylesLyrics(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2897,10 +2897,10 @@ public final class MusicApi {
     /**
      * Suno — Standalone Video.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoVideoStandalone extends TaskCapability<SunoVideoStandalone.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/video-standalone", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("videoStandaloneGenerate");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/video-standalone", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("videoStandaloneGenerate");
 
         SunoVideoStandalone(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2954,10 +2954,10 @@ public final class MusicApi {
     /**
      * Suno — Voice Persona ②: Complete.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoVoicePersonaComplete extends TaskCapability<SunoVoicePersonaComplete.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/voice-persona-complete", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("voicePersona_complete");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/voice-persona-complete", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("voicePersona_complete");
 
         SunoVoicePersonaComplete(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3035,10 +3035,10 @@ public final class MusicApi {
     /**
      * Suno — Voice Persona ①: Init.
      *
-     * <p><code>POST /api/cqt/generator/suno</code>
+     * <p><code>POST /api/octoway/generator/suno</code>
      */
     public static final class SunoVoicePersonaInit extends TaskCapability<SunoVoicePersonaInit.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/voice-persona-init", "POST", "/api/cqt/generator/suno").queryPath("/api/cqt/info/suno?id={id}").task("voicePersona_init");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("suno/voice-persona-init", "POST", "/api/octoway/generator/suno").queryPath("/api/octoway/info/suno?id={id}").task("voicePersona_init");
 
         SunoVoicePersonaInit(HttpCore http) {
             super(http, DESCRIPTOR);

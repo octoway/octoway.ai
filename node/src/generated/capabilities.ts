@@ -1588,7 +1588,7 @@ export interface SunoDownloadRequest {
   clipId?: string;
   /** Suno song page URL, e.g. https://suno.com/song/<clipId>; the ID is extracted automatically (one of the three) */
   url?: string;
-  /** One of your suno task IDs (the one returned on submit and used with GET /api/cqt/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used */
+  /** One of your suno task IDs (the one returned on submit and used with GET /api/octoway/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used */
   taskId?: string;
   /** Used with taskId: a generation task usually yields 2 songs — pick which one (0-based, default 0). One call downloads one song; if out of range, the error tells you how many songs the task actually has */
   clipIndex?: number;
@@ -2384,91 +2384,91 @@ export interface VproTextToVideoRequest {
 export interface CapabilityTree {
   music: {
     elevenlabs: {
-      /** Generate Sound Effect — `POST /api/cqt/generator/elevenlabs` */
+      /** Generate Sound Effect — `POST /api/octoway/generator/elevenlabs` */
       soundEffect: AsyncCapability<ElevenlabsSoundEffectRequest>;
     };
     lyria: {
-      /** Generate Music — `POST /api/cqt/generator/lyria` */
+      /** Generate Music — `POST /api/octoway/generator/lyria` */
       music: AsyncCapability<LyriaMusicRequest>;
     };
     minimaxMusic: {
-      /** Generate Music — `POST /api/cqt/generator/minimax-music` */
+      /** Generate Music — `POST /api/octoway/generator/minimax-music` */
       music: AsyncCapability<MinimaxMusicMusicRequest>;
     };
     mureka: {
-      /** Generate Music — `POST /api/cqt/generator/mureka` */
+      /** Generate Music — `POST /api/octoway/generator/mureka` */
       music: AsyncCapability<MurekaMusicRequest>;
     };
     suno: {
-      /** Add Instrumental — `POST /api/cqt/generator/suno` */
+      /** Add Instrumental — `POST /api/octoway/generator/suno` */
       addInstrumental: AsyncCapability<SunoAddInstrumentalRequest>;
-      /** Add Vocals — `POST /api/cqt/generator/suno` */
+      /** Add Vocals — `POST /api/octoway/generator/suno` */
       addVocals: AsyncCapability<SunoAddVocalsRequest>;
-      /** Adjust Speed — `POST /api/cqt/generator/suno` */
+      /** Adjust Speed — `POST /api/octoway/generator/suno` */
       adjustSpeed: AsyncCapability<SunoAdjustSpeedRequest>;
-      /** Crop — `POST /api/cqt/generator/suno` */
+      /** Crop — `POST /api/octoway/generator/suno` */
       audioCrop: AsyncCapability<SunoAudioCropRequest>;
-      /** Fade In / Out — `POST /api/cqt/generator/suno` */
+      /** Fade In / Out — `POST /api/octoway/generator/suno` */
       audioFade: AsyncCapability<SunoAudioFadeRequest>;
-      /** Cover — `POST /api/cqt/generator/suno` */
+      /** Cover — `POST /api/octoway/generator/suno` */
       cover: AsyncCapability<SunoCoverRequest>;
-      /** Create New Music — `POST /api/cqt/generator/suno` */
+      /** Create New Music — `POST /api/octoway/generator/suno` */
       create: AsyncCapability<SunoCreateRequest>;
-      /** Custom Model — `POST /api/cqt/generator/suno` */
+      /** Custom Model — `POST /api/octoway/generator/suno` */
       customModel: AsyncCapability<SunoCustomModelRequest>;
-      /** Song Download — `POST /api/cqt/v2/suno/download` */
+      /** Song Download — `POST /api/octoway/v2/suno/download` */
       download: SyncCapability<SunoDownloadRequest>;
-      /** Export MP4 / WAV / Timeline / Downbeats — `POST /api/cqt/generator/suno` */
+      /** Export MP4 / WAV / Timeline / Downbeats — `POST /api/octoway/generator/suno` */
       export: AsyncCapability<SunoExportRequest>;
-      /** Extend Song — `POST /api/cqt/generator/suno` */
+      /** Extend Song — `POST /api/octoway/generator/suno` */
       extend: AsyncCapability<SunoExtendRequest>;
-      /** Get Instrument Stems (MIDI) — `POST /api/cqt/generator/suno` */
+      /** Get Instrument Stems (MIDI) — `POST /api/octoway/generator/suno` */
       genStemAll: AsyncCapability<SunoGenStemAllRequest>;
-      /** Vocal + Instrumental Split — `POST /api/cqt/generator/suno` */
+      /** Vocal + Instrumental Split — `POST /api/octoway/generator/suno` */
       genStemTwo: AsyncCapability<SunoGenStemTwoRequest>;
-      /** Cover Image — `POST /api/cqt/generator/suno` */
+      /** Cover Image — `POST /api/octoway/generator/suno` */
       imageGenerate: AsyncCapability<SunoImageGenerateRequest>;
-      /** Generate from Inspiration — `POST /api/cqt/generator/suno` */
+      /** Generate from Inspiration — `POST /api/octoway/generator/suno` */
       inspiration: AsyncCapability<SunoInspirationRequest>;
-      /** Generate Lyrics — `POST /api/cqt/generator/suno` */
+      /** Generate Lyrics — `POST /api/octoway/generator/suno` */
       lyrics: AsyncCapability<SunoLyricsRequest>;
-      /** Mashup Two Songs — `POST /api/cqt/generator/suno` */
+      /** Mashup Two Songs — `POST /api/octoway/generator/suno` */
       mashup: AsyncCapability<SunoMashupRequest>;
-      /** Merge Two Lyrics — `POST /api/cqt/generator/suno` */
+      /** Merge Two Lyrics — `POST /api/octoway/generator/suno` */
       mashupLyrics: AsyncCapability<SunoMashupLyricsRequest>;
-      /** MIDI Download — `POST /api/cqt/generator/suno` */
+      /** MIDI Download — `POST /api/octoway/generator/suno` */
       midi: AsyncCapability<SunoMidiRequest>;
-      /** Voice Persona — `POST /api/cqt/generator/suno` */
+      /** Voice Persona — `POST /api/octoway/generator/suno` */
       persona: AsyncCapability<SunoPersonaRequest>;
-      /** Create Inspiration Playlist — `POST /api/cqt/generator/suno` */
+      /** Create Inspiration Playlist — `POST /api/octoway/generator/suno` */
       playlistCreate: AsyncCapability<SunoPlaylistCreateRequest>;
-      /** Remaster — `POST /api/cqt/generator/suno` */
+      /** Remaster — `POST /api/octoway/generator/suno` */
       remaster: AsyncCapability<SunoRemasterRequest>;
-      /** Replace & Auto-merge — `POST /api/cqt/generator/suno` */
+      /** Replace & Auto-merge — `POST /api/octoway/generator/suno` */
       replaceAuto: AsyncCapability<SunoReplaceAutoRequest>;
-      /** Merge Clips — `POST /api/cqt/generator/suno` */
+      /** Merge Clips — `POST /api/octoway/generator/suno` */
       replaceMerge: AsyncCapability<SunoReplaceMergeRequest>;
-      /** Replace Section — `POST /api/cqt/generator/suno` */
+      /** Replace Section — `POST /api/octoway/generator/suno` */
       replaceSection: AsyncCapability<SunoReplaceSectionRequest>;
-      /** Sample — `POST /api/cqt/generator/suno` */
+      /** Sample — `POST /api/octoway/generator/suno` */
       sample: AsyncCapability<SunoSampleRequest>;
-      /** Generate Sound Effect — `POST /api/cqt/generator/suno` */
+      /** Generate Sound Effect — `POST /api/octoway/generator/suno` */
       sound: AsyncCapability<SunoSoundRequest>;
-      /** Upload Audio — `POST /api/cqt/generator/suno` */
+      /** Upload Audio — `POST /api/octoway/generator/suno` */
       upload: AsyncCapability<SunoUploadRequest>;
-      /** Cover Uploaded Audio — `POST /api/cqt/generator/suno` */
+      /** Cover Uploaded Audio — `POST /api/octoway/generator/suno` */
       uploadCover: AsyncCapability<SunoUploadCoverRequest>;
-      /** Extend Uploaded Audio — `POST /api/cqt/generator/suno` */
+      /** Extend Uploaded Audio — `POST /api/octoway/generator/suno` */
       uploadExtend: AsyncCapability<SunoUploadExtendRequest>;
-      /** Enhance Tags — `POST /api/cqt/generator/suno` */
+      /** Enhance Tags — `POST /api/octoway/generator/suno` */
       upsampleTags: AsyncCapability<SunoUpsampleTagsRequest>;
-      /** Reuse Style with New Lyrics — `POST /api/cqt/generator/suno` */
+      /** Reuse Style with New Lyrics — `POST /api/octoway/generator/suno` */
       useStylesLyrics: AsyncCapability<SunoUseStylesLyricsRequest>;
-      /** Standalone Video — `POST /api/cqt/generator/suno` */
+      /** Standalone Video — `POST /api/octoway/generator/suno` */
       videoStandalone: AsyncCapability<SunoVideoStandaloneRequest>;
-      /** Voice Persona ②: Complete — `POST /api/cqt/generator/suno` */
+      /** Voice Persona ②: Complete — `POST /api/octoway/generator/suno` */
       voicePersonaComplete: AsyncCapability<SunoVoicePersonaCompleteRequest>;
-      /** Voice Persona ①: Init — `POST /api/cqt/generator/suno` */
+      /** Voice Persona ①: Init — `POST /api/octoway/generator/suno` */
       voicePersonaInit: AsyncCapability<SunoVoicePersonaInitRequest>;
     };
   };
@@ -2514,37 +2514,37 @@ export interface CapabilityTree {
   };
   video: {
     grok: {
-      /** grok-imagine-video — `POST /api/cqt/generator/grok` */
+      /** grok-imagine-video — `POST /api/octoway/generator/grok` */
       grokImagineVideo: AsyncCapability<GrokGrokImagineVideoRequest>;
-      /** grok-imagine-video-1.5-preview — `POST /api/cqt/generator/grok` */
+      /** grok-imagine-video-1.5-preview — `POST /api/octoway/generator/grok` */
       grokImagineVideo15Preview: AsyncCapability<GrokGrokImagineVideo15PreviewRequest>;
-      /** grok-video-1.5-max — `POST /api/cqt/generator/grok` */
+      /** grok-video-1.5-max — `POST /api/octoway/generator/grok` */
       grokVideo15Max: AsyncCapability<GrokGrokVideo15MaxRequest>;
-      /** grok-video-1.5-pro — `POST /api/cqt/generator/grok` */
+      /** grok-video-1.5-pro — `POST /api/octoway/generator/grok` */
       grokVideo15Pro: AsyncCapability<GrokGrokVideo15ProRequest>;
-      /** grok-video-3-max — `POST /api/cqt/generator/grok` */
+      /** grok-video-3-max — `POST /api/octoway/generator/grok` */
       grokVideo3Max: AsyncCapability<GrokGrokVideo3MaxRequest>;
-      /** grok-video-3-pro — `POST /api/cqt/generator/grok` */
+      /** grok-video-3-pro — `POST /api/octoway/generator/grok` */
       grokVideo3Pro: AsyncCapability<GrokGrokVideo3ProRequest>;
     };
     hunyuan: {
-      /** Image / First-Last Frame Video — `POST /api/cqt/generator/hunyuan` */
+      /** Image / First-Last Frame Video — `POST /api/octoway/generator/hunyuan` */
       imageToVideo: AsyncCapability<HunyuanImageToVideoRequest>;
-      /** Text to Video — `POST /api/cqt/generator/hunyuan` */
+      /** Text to Video — `POST /api/octoway/generator/hunyuan` */
       textToVideo: AsyncCapability<HunyuanTextToVideoRequest>;
     };
     kling: {
-      /** Image / First-Last Frame Video — `POST /api/cqt/generator/kling` */
+      /** Image / First-Last Frame Video — `POST /api/octoway/generator/kling` */
       imageToVideo: AsyncCapability<KlingImageToVideoRequest>;
-      /** Reference to Video — `POST /api/cqt/generator/kling` */
+      /** Reference to Video — `POST /api/octoway/generator/kling` */
       referenceToVideo: AsyncCapability<KlingReferenceToVideoRequest>;
-      /** Text to Video — `POST /api/cqt/generator/kling` */
+      /** Text to Video — `POST /api/octoway/generator/kling` */
       textToVideo: AsyncCapability<KlingTextToVideoRequest>;
     };
     mingmou: {
-      /** Image / First-Last Frame Video — `POST /api/cqt/generator/mingmou` */
+      /** Image / First-Last Frame Video — `POST /api/octoway/generator/mingmou` */
       imageToVideo: AsyncCapability<MingmouImageToVideoRequest>;
-      /** Text to Video — `POST /api/cqt/generator/mingmou` */
+      /** Text to Video — `POST /api/octoway/generator/mingmou` */
       textToVideo: AsyncCapability<MingmouTextToVideoRequest>;
     };
     minimax: {
@@ -2560,119 +2560,119 @@ export interface CapabilityTree {
       textToVideo: AsyncCapability<MinimaxTextToVideoRequest>;
     };
     pixverse: {
-      /** Image / First-Last Frame Video — `POST /api/cqt/generator/pixverse` */
+      /** Image / First-Last Frame Video — `POST /api/octoway/generator/pixverse` */
       imageToVideo: AsyncCapability<PixverseImageToVideoRequest>;
-      /** Text to Video — `POST /api/cqt/generator/pixverse` */
+      /** Text to Video — `POST /api/octoway/generator/pixverse` */
       textToVideo: AsyncCapability<PixverseTextToVideoRequest>;
     };
     qwenVideo: {
-      /** Image to Video — `POST /api/cqt/generator/qwen` */
+      /** Image to Video — `POST /api/octoway/generator/qwen` */
       imageToVideo: AsyncCapability<QwenVideoImageToVideoRequest>;
-      /** Reference to Video — `POST /api/cqt/generator/qwen` */
+      /** Reference to Video — `POST /api/octoway/generator/qwen` */
       referenceToVideo: AsyncCapability<QwenVideoReferenceToVideoRequest>;
-      /** Text to Video — `POST /api/cqt/generator/qwen` */
+      /** Text to Video — `POST /api/octoway/generator/qwen` */
       textToVideo: AsyncCapability<QwenVideoTextToVideoRequest>;
-      /** Video Editing — `POST /api/cqt/generator/qwen` */
+      /** Video Editing — `POST /api/octoway/generator/qwen` */
       videoEdit: AsyncCapability<QwenVideoVideoEditRequest>;
     };
     seedance2: {
-      /** First/Last Frame Video — `POST /api/cqt/generator/seedance2` */
+      /** First/Last Frame Video — `POST /api/octoway/generator/seedance2` */
       frames: AsyncCapability<Seedance2FramesRequest>;
-      /** Image to Video — `POST /api/cqt/generator/seedance2` */
+      /** Image to Video — `POST /api/octoway/generator/seedance2` */
       imageToVideo: AsyncCapability<Seedance2ImageToVideoRequest>;
-      /** Seedance 1.0 (Text / Image) — `POST /api/cqt/generator/seedance2` */
+      /** Seedance 1.0 (Text / Image) — `POST /api/octoway/generator/seedance2` */
       seedance10: AsyncCapability<Seedance2Seedance10Request>;
-      /** Text to Video — `POST /api/cqt/generator/seedance2` */
+      /** Text to Video — `POST /api/octoway/generator/seedance2` */
       textToVideo: AsyncCapability<Seedance2TextToVideoRequest>;
     };
     sora2: {
-      /** Image to Video — `POST /api/cqt/generator/sora2` */
+      /** Image to Video — `POST /api/octoway/generator/sora2` */
       imageToVideo: AsyncCapability<Sora2ImageToVideoRequest>;
-      /** Text to Video — `POST /api/cqt/generator/sora2` */
+      /** Text to Video — `POST /api/octoway/generator/sora2` */
       textToVideo: AsyncCapability<Sora2TextToVideoRequest>;
     };
     veo: {
-      /** Text to Video (Fast) — `POST /api/cqt/generator/veo` */
+      /** Text to Video (Fast) — `POST /api/octoway/generator/veo` */
       fast: AsyncCapability<VeoFastRequest>;
-      /** First/Last Frame Video — `POST /api/cqt/generator/veo` */
+      /** First/Last Frame Video — `POST /api/octoway/generator/veo` */
       frames: AsyncCapability<VeoFramesRequest>;
-      /** Image to Video — `POST /api/cqt/generator/veo` */
+      /** Image to Video — `POST /api/octoway/generator/veo` */
       imageToVideo: AsyncCapability<VeoImageToVideoRequest>;
-      /** Text to Video (Standard) — `POST /api/cqt/generator/veo` */
+      /** Text to Video (Standard) — `POST /api/octoway/generator/veo` */
       textToVideo: AsyncCapability<VeoTextToVideoRequest>;
     };
     vidu: {
-      /** Image / First-Last Frame Video — `POST /api/cqt/generator/vidu` */
+      /** Image / First-Last Frame Video — `POST /api/octoway/generator/vidu` */
       imageToVideo: AsyncCapability<ViduImageToVideoRequest>;
-      /** Reference to Video — `POST /api/cqt/generator/vidu` */
+      /** Reference to Video — `POST /api/octoway/generator/vidu` */
       referenceToVideo: AsyncCapability<ViduReferenceToVideoRequest>;
-      /** Text to Video — `POST /api/cqt/generator/vidu` */
+      /** Text to Video — `POST /api/octoway/generator/vidu` */
       textToVideo: AsyncCapability<ViduTextToVideoRequest>;
     };
     viralClone: {
-      /** Motion clone — `POST /api/cqt/generator/viralclone` */
+      /** Motion clone — `POST /api/octoway/generator/viralclone` */
       motion: AsyncCapability<ViralCloneMotionRequest>;
-      /** Script clone — `POST /api/cqt/generator/viralclone` */
+      /** Script clone — `POST /api/octoway/generator/viralclone` */
       script: AsyncCapability<ViralCloneScriptRequest>;
     };
     vpro: {
-      /** Image / First-Last Frame Video — `POST /api/cqt/generator/vpro` */
+      /** Image / First-Last Frame Video — `POST /api/octoway/generator/vpro` */
       imageToVideo: AsyncCapability<VproImageToVideoRequest>;
-      /** Reference to Video — `POST /api/cqt/generator/vpro` */
+      /** Reference to Video — `POST /api/octoway/generator/vpro` */
       referenceToVideo: AsyncCapability<VproReferenceToVideoRequest>;
-      /** Text to Video — `POST /api/cqt/generator/vpro` */
+      /** Text to Video — `POST /api/octoway/generator/vpro` */
       textToVideo: AsyncCapability<VproTextToVideoRequest>;
     };
   };
   image: {
     hunyuanImage: {
-      /** 3D Model Generation — `POST /api/cqt/generator/hunyuan` */
+      /** 3D Model Generation — `POST /api/octoway/generator/hunyuan` */
       _3d: AsyncCapability<HunyuanImage3dRequest>;
-      /** Reference to Image — `POST /api/cqt/generator/hunyuan` */
+      /** Reference to Image — `POST /api/octoway/generator/hunyuan` */
       imageToImage: AsyncCapability<HunyuanImageImageToImageRequest>;
-      /** Panorama — `POST /api/cqt/generator/hunyuan` */
+      /** Panorama — `POST /api/octoway/generator/hunyuan` */
       panorama: AsyncCapability<HunyuanImagePanoramaRequest>;
-      /** Text to Image — `POST /api/cqt/generator/hunyuan` */
+      /** Text to Image — `POST /api/octoway/generator/hunyuan` */
       textToImage: AsyncCapability<HunyuanImageTextToImageRequest>;
     };
     klingImage: {
-      /** Reference to Image — `POST /api/cqt/generator/kling` */
+      /** Reference to Image — `POST /api/octoway/generator/kling` */
       imageToImage: AsyncCapability<KlingImageImageToImageRequest>;
-      /** Text to Image — `POST /api/cqt/generator/kling` */
+      /** Text to Image — `POST /api/octoway/generator/kling` */
       textToImage: AsyncCapability<KlingImageTextToImageRequest>;
     };
     mingmouImage: {
-      /** Text to Image — `POST /api/cqt/generator/mingmou` */
+      /** Text to Image — `POST /api/octoway/generator/mingmou` */
       textToImage: AsyncCapability<MingmouImageTextToImageRequest>;
     };
     mj: {
-      /** Text to Image — `POST /api/cqt/generator/mj` */
+      /** Text to Image — `POST /api/octoway/generator/mj` */
       textToImage: AsyncCapability<MjTextToImageRequest>;
     };
     nano: {
-      /** Image to Image — `POST /api/cqt/generator/nano` */
+      /** Image to Image — `POST /api/octoway/generator/nano` */
       imageToImage: AsyncCapability<NanoImageToImageRequest>;
       /** Synchronous call (Gemini protocol) — `POST /v1beta/models/{model}:generateContent` */
       syncCall: SyncCapability<NanoSyncCallRequest>;
       /** multipart form upload (text-to-image / image-to-image) — `POST /v1beta/models/{model}:generateContent` */
       syncCallMultipart: SyncCapability<NanoSyncCallMultipartRequest>;
-      /** Text to Image — `POST /api/cqt/generator/nano` */
+      /** Text to Image — `POST /api/octoway/generator/nano` */
       textToImage: AsyncCapability<NanoTextToImageRequest>;
     };
     qwen: {
-      /** Image Editing — `POST /api/cqt/generator/qwen` */
+      /** Image Editing — `POST /api/octoway/generator/qwen` */
       imageEdit: AsyncCapability<QwenImageEditRequest>;
-      /** Text to Image — `POST /api/cqt/generator/qwen` */
+      /** Text to Image — `POST /api/octoway/generator/qwen` */
       textToImage: AsyncCapability<QwenTextToImageRequest>;
     };
     seedream: {
-      /** Reference to Image — `POST /api/cqt/generator/seedream` */
+      /** Reference to Image — `POST /api/octoway/generator/seedream` */
       imageToImage: AsyncCapability<SeedreamImageToImageRequest>;
-      /** Text to Image — `POST /api/cqt/generator/seedream` */
+      /** Text to Image — `POST /api/octoway/generator/seedream` */
       textToImage: AsyncCapability<SeedreamTextToImageRequest>;
     };
     gptImage: {
-      /** Image to Image — `POST /api/cqt/generator/gpt-image` */
+      /** Image to Image — `POST /api/octoway/generator/gpt-image` */
       imageToImage: AsyncCapability<SoraImageToImageRequest>;
       /** Synchronous call (GPT-Image) — `POST /v1/images/generations` */
       syncCall: SyncCapability<SoraSyncCallRequest>;
@@ -2680,21 +2680,21 @@ export interface CapabilityTree {
       syncCallEdits: SyncCapability<SoraSyncCallEditsRequest>;
       /** Image variations — `POST /v1/images/variations` */
       syncCallVariations: SyncCapability<SoraSyncCallVariationsRequest>;
-      /** Text to Image — `POST /api/cqt/generator/gpt-image` */
+      /** Text to Image — `POST /api/octoway/generator/gpt-image` */
       textToImage: AsyncCapability<SoraTextToImageRequest>;
     };
     viduImage: {
-      /** Reference to Image — `POST /api/cqt/generator/vidu` */
+      /** Reference to Image — `POST /api/octoway/generator/vidu` */
       imageToImage: AsyncCapability<ViduImageImageToImageRequest>;
-      /** Text to Image — `POST /api/cqt/generator/vidu` */
+      /** Text to Image — `POST /api/octoway/generator/vidu` */
       textToImage: AsyncCapability<ViduImageTextToImageRequest>;
     };
   };
   asr: {
     qwenAsr: {
-      /** Fast Recognition (Text) — `POST /api/cqt/generator/qwen` */
+      /** Fast Recognition (Text) — `POST /api/octoway/generator/qwen` */
       fastRecognition: AsyncCapability<QwenAsrFastRecognitionRequest>;
-      /** File Transcription — `POST /api/cqt/generator/qwen` */
+      /** File Transcription — `POST /api/octoway/generator/qwen` */
       fileTranscription: AsyncCapability<QwenAsrFileTranscriptionRequest>;
     };
   };
@@ -2710,53 +2710,53 @@ export function buildCapabilities(http: HttpClient): CapabilityTree {
   return {
     music: {
       elevenlabs: {
-        soundEffect: async({"id":"elevenlabs/sound-effect","mode":"async","method":"POST","path":"/api/cqt/generator/elevenlabs","queryPath":"/api/cqt/info/elevenlabs?id={id}","contentType":"application/json"}),
+        soundEffect: async({"id":"elevenlabs/sound-effect","mode":"async","method":"POST","path":"/api/octoway/generator/elevenlabs","queryPath":"/api/octoway/info/elevenlabs?id={id}","contentType":"application/json"}),
       },
       lyria: {
-        music: async({"id":"lyria/music","mode":"async","method":"POST","path":"/api/cqt/generator/lyria","queryPath":"/api/cqt/info/lyria?id={id}","contentType":"application/json"}),
+        music: async({"id":"lyria/music","mode":"async","method":"POST","path":"/api/octoway/generator/lyria","queryPath":"/api/octoway/info/lyria?id={id}","contentType":"application/json"}),
       },
       minimaxMusic: {
-        music: async({"id":"minimax-music/music","mode":"async","method":"POST","path":"/api/cqt/generator/minimax-music","queryPath":"/api/cqt/info/minimax-music?id={id}","contentType":"application/json"}),
+        music: async({"id":"minimax-music/music","mode":"async","method":"POST","path":"/api/octoway/generator/minimax-music","queryPath":"/api/octoway/info/minimax-music?id={id}","contentType":"application/json"}),
       },
       mureka: {
-        music: async({"id":"mureka/music","mode":"async","method":"POST","path":"/api/cqt/generator/mureka","queryPath":"/api/cqt/info/mureka?id={id}","contentType":"application/json"}),
+        music: async({"id":"mureka/music","mode":"async","method":"POST","path":"/api/octoway/generator/mureka","queryPath":"/api/octoway/info/mureka?id={id}","contentType":"application/json"}),
       },
       suno: {
-        addInstrumental: async({"id":"suno/add-instrumental","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"add_instrumental"}),
-        addVocals: async({"id":"suno/add-vocals","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"add_vocals"}),
-        adjustSpeed: async({"id":"suno/adjust-speed","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"adjustSpeed"}),
-        audioCrop: async({"id":"suno/audio-crop","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"audioCrop"}),
-        audioFade: async({"id":"suno/audio-fade","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"audioFade"}),
-        cover: async({"id":"suno/cover","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"cover"}),
-        create: async({"id":"suno/create","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"create"}),
-        customModel: async({"id":"suno/custom-model","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"customModel"}),
-        download: sync({"id":"suno/download","mode":"sync","method":"POST","path":"/api/cqt/v2/suno/download","contentType":"application/json","task":"download"}),
-        export: async({"id":"suno/export","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"mp4"}),
-        extend: async({"id":"suno/extend","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"extend"}),
-        genStemAll: async({"id":"suno/gen-stem-all","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"gen_stem_all"}),
-        genStemTwo: async({"id":"suno/gen-stem-two","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"gen_stem_two"}),
-        imageGenerate: async({"id":"suno/image-generate","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"imageGenerate"}),
-        inspiration: async({"id":"suno/inspiration","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"inspiration"}),
-        lyrics: async({"id":"suno/lyrics","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"lyrics"}),
-        mashup: async({"id":"suno/mashup","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"mashup"}),
-        mashupLyrics: async({"id":"suno/mashup-lyrics","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"mashupLyrics"}),
-        midi: async({"id":"suno/midi","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"mdi"}),
-        persona: async({"id":"suno/persona","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"persona"}),
-        playlistCreate: async({"id":"suno/playlist-create","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"playlist_create"}),
-        remaster: async({"id":"suno/remaster","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"remaster"}),
-        replaceAuto: async({"id":"suno/replace-auto","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"replace_auto"}),
-        replaceMerge: async({"id":"suno/replace-merge","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"replace_merge"}),
-        replaceSection: async({"id":"suno/replace-section","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"replace_section"}),
-        sample: async({"id":"suno/sample","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"sample"}),
-        sound: async({"id":"suno/sound","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"sound"}),
-        upload: async({"id":"suno/upload","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"upload"}),
-        uploadCover: async({"id":"suno/upload-cover","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"upload_cover"}),
-        uploadExtend: async({"id":"suno/upload-extend","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"upload_extend"}),
-        upsampleTags: async({"id":"suno/upsample-tags","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"upsample_tags"}),
-        useStylesLyrics: async({"id":"suno/use-styles-lyrics","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"use_styles_lyrics"}),
-        videoStandalone: async({"id":"suno/video-standalone","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"videoStandaloneGenerate"}),
-        voicePersonaComplete: async({"id":"suno/voice-persona-complete","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"voicePersona_complete"}),
-        voicePersonaInit: async({"id":"suno/voice-persona-init","mode":"async","method":"POST","path":"/api/cqt/generator/suno","queryPath":"/api/cqt/info/suno?id={id}","contentType":"application/json","task":"voicePersona_init"}),
+        addInstrumental: async({"id":"suno/add-instrumental","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"add_instrumental"}),
+        addVocals: async({"id":"suno/add-vocals","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"add_vocals"}),
+        adjustSpeed: async({"id":"suno/adjust-speed","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"adjustSpeed"}),
+        audioCrop: async({"id":"suno/audio-crop","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"audioCrop"}),
+        audioFade: async({"id":"suno/audio-fade","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"audioFade"}),
+        cover: async({"id":"suno/cover","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"cover"}),
+        create: async({"id":"suno/create","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"create"}),
+        customModel: async({"id":"suno/custom-model","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"customModel"}),
+        download: sync({"id":"suno/download","mode":"sync","method":"POST","path":"/api/octoway/v2/suno/download","contentType":"application/json","task":"download"}),
+        export: async({"id":"suno/export","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"mp4"}),
+        extend: async({"id":"suno/extend","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"extend"}),
+        genStemAll: async({"id":"suno/gen-stem-all","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"gen_stem_all"}),
+        genStemTwo: async({"id":"suno/gen-stem-two","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"gen_stem_two"}),
+        imageGenerate: async({"id":"suno/image-generate","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"imageGenerate"}),
+        inspiration: async({"id":"suno/inspiration","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"inspiration"}),
+        lyrics: async({"id":"suno/lyrics","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"lyrics"}),
+        mashup: async({"id":"suno/mashup","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"mashup"}),
+        mashupLyrics: async({"id":"suno/mashup-lyrics","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"mashupLyrics"}),
+        midi: async({"id":"suno/midi","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"mdi"}),
+        persona: async({"id":"suno/persona","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"persona"}),
+        playlistCreate: async({"id":"suno/playlist-create","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"playlist_create"}),
+        remaster: async({"id":"suno/remaster","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"remaster"}),
+        replaceAuto: async({"id":"suno/replace-auto","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"replace_auto"}),
+        replaceMerge: async({"id":"suno/replace-merge","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"replace_merge"}),
+        replaceSection: async({"id":"suno/replace-section","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"replace_section"}),
+        sample: async({"id":"suno/sample","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"sample"}),
+        sound: async({"id":"suno/sound","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"sound"}),
+        upload: async({"id":"suno/upload","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"upload"}),
+        uploadCover: async({"id":"suno/upload-cover","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"upload_cover"}),
+        uploadExtend: async({"id":"suno/upload-extend","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"upload_extend"}),
+        upsampleTags: async({"id":"suno/upsample-tags","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"upsample_tags"}),
+        useStylesLyrics: async({"id":"suno/use-styles-lyrics","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"use_styles_lyrics"}),
+        videoStandalone: async({"id":"suno/video-standalone","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"videoStandaloneGenerate"}),
+        voicePersonaComplete: async({"id":"suno/voice-persona-complete","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"voicePersona_complete"}),
+        voicePersonaInit: async({"id":"suno/voice-persona-init","mode":"async","method":"POST","path":"/api/octoway/generator/suno","queryPath":"/api/octoway/info/suno?id={id}","contentType":"application/json","task":"voicePersona_init"}),
       },
     },
     ffmpeg: {
@@ -2782,25 +2782,25 @@ export function buildCapabilities(http: HttpClient): CapabilityTree {
     },
     video: {
       grok: {
-        grokImagineVideo: async({"id":"grok/grok-imagine-video","mode":"async","method":"POST","path":"/api/cqt/generator/grok","queryPath":"/api/cqt/info/grok?id={id}","contentType":"application/json"}),
-        grokImagineVideo15Preview: async({"id":"grok/grok-imagine-video-1.5-preview","mode":"async","method":"POST","path":"/api/cqt/generator/grok","queryPath":"/api/cqt/info/grok?id={id}","contentType":"application/json"}),
-        grokVideo15Max: async({"id":"grok/grok-video-1.5-max","mode":"async","method":"POST","path":"/api/cqt/generator/grok","queryPath":"/api/cqt/info/grok?id={id}","contentType":"application/json"}),
-        grokVideo15Pro: async({"id":"grok/grok-video-1.5-pro","mode":"async","method":"POST","path":"/api/cqt/generator/grok","queryPath":"/api/cqt/info/grok?id={id}","contentType":"application/json"}),
-        grokVideo3Max: async({"id":"grok/grok-video-3-max","mode":"async","method":"POST","path":"/api/cqt/generator/grok","queryPath":"/api/cqt/info/grok?id={id}","contentType":"application/json"}),
-        grokVideo3Pro: async({"id":"grok/grok-video-3-pro","mode":"async","method":"POST","path":"/api/cqt/generator/grok","queryPath":"/api/cqt/info/grok?id={id}","contentType":"application/json"}),
+        grokImagineVideo: async({"id":"grok/grok-imagine-video","mode":"async","method":"POST","path":"/api/octoway/generator/grok","queryPath":"/api/octoway/info/grok?id={id}","contentType":"application/json"}),
+        grokImagineVideo15Preview: async({"id":"grok/grok-imagine-video-1.5-preview","mode":"async","method":"POST","path":"/api/octoway/generator/grok","queryPath":"/api/octoway/info/grok?id={id}","contentType":"application/json"}),
+        grokVideo15Max: async({"id":"grok/grok-video-1.5-max","mode":"async","method":"POST","path":"/api/octoway/generator/grok","queryPath":"/api/octoway/info/grok?id={id}","contentType":"application/json"}),
+        grokVideo15Pro: async({"id":"grok/grok-video-1.5-pro","mode":"async","method":"POST","path":"/api/octoway/generator/grok","queryPath":"/api/octoway/info/grok?id={id}","contentType":"application/json"}),
+        grokVideo3Max: async({"id":"grok/grok-video-3-max","mode":"async","method":"POST","path":"/api/octoway/generator/grok","queryPath":"/api/octoway/info/grok?id={id}","contentType":"application/json"}),
+        grokVideo3Pro: async({"id":"grok/grok-video-3-pro","mode":"async","method":"POST","path":"/api/octoway/generator/grok","queryPath":"/api/octoway/info/grok?id={id}","contentType":"application/json"}),
       },
       hunyuan: {
-        imageToVideo: async({"id":"hunyuan/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/hunyuan","queryPath":"/api/cqt/info/hunyuan?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"hunyuan/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/hunyuan","queryPath":"/api/cqt/info/hunyuan?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"hunyuan/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/hunyuan","queryPath":"/api/octoway/info/hunyuan?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"hunyuan/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/hunyuan","queryPath":"/api/octoway/info/hunyuan?id={id}","contentType":"application/json"}),
       },
       kling: {
-        imageToVideo: async({"id":"kling/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/kling","queryPath":"/api/cqt/info/kling?id={id}","contentType":"application/json"}),
-        referenceToVideo: async({"id":"kling/reference-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/kling","queryPath":"/api/cqt/info/kling?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"kling/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/kling","queryPath":"/api/cqt/info/kling?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"kling/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/kling","queryPath":"/api/octoway/info/kling?id={id}","contentType":"application/json"}),
+        referenceToVideo: async({"id":"kling/reference-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/kling","queryPath":"/api/octoway/info/kling?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"kling/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/kling","queryPath":"/api/octoway/info/kling?id={id}","contentType":"application/json"}),
       },
       mingmou: {
-        imageToVideo: async({"id":"mingmou/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/mingmou","queryPath":"/api/cqt/info/mingmou?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"mingmou/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/mingmou","queryPath":"/api/cqt/info/mingmou?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"mingmou/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/mingmou","queryPath":"/api/octoway/info/mingmou?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"mingmou/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/mingmou","queryPath":"/api/octoway/info/mingmou?id={id}","contentType":"application/json"}),
       },
       minimax: {
         cf: async({"id":"minimax/cf","mode":"raw-async","method":"POST","path":"/v1/videos","queryPath":"/v1/videos/{id}","contentType":"application/json"}),
@@ -2810,93 +2810,93 @@ export function buildCapabilities(http: HttpClient): CapabilityTree {
         textToVideo: async({"id":"minimax/text-to-video","mode":"raw-async","method":"POST","path":"/v1/videos","queryPath":"/v1/videos/{id}","contentType":"application/json"}),
       },
       pixverse: {
-        imageToVideo: async({"id":"pixverse/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/pixverse","queryPath":"/api/cqt/info/pixverse?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"pixverse/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/pixverse","queryPath":"/api/cqt/info/pixverse?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"pixverse/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/pixverse","queryPath":"/api/octoway/info/pixverse?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"pixverse/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/pixverse","queryPath":"/api/octoway/info/pixverse?id={id}","contentType":"application/json"}),
       },
       qwenVideo: {
-        imageToVideo: async({"id":"qwen-video/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/qwen","queryPath":"/api/cqt/info/qwen?id={id}","contentType":"application/json"}),
-        referenceToVideo: async({"id":"qwen-video/reference-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/qwen","queryPath":"/api/cqt/info/qwen?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"qwen-video/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/qwen","queryPath":"/api/cqt/info/qwen?id={id}","contentType":"application/json"}),
-        videoEdit: async({"id":"qwen-video/video-edit","mode":"async","method":"POST","path":"/api/cqt/generator/qwen","queryPath":"/api/cqt/info/qwen?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"qwen-video/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/qwen","queryPath":"/api/octoway/info/qwen?id={id}","contentType":"application/json"}),
+        referenceToVideo: async({"id":"qwen-video/reference-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/qwen","queryPath":"/api/octoway/info/qwen?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"qwen-video/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/qwen","queryPath":"/api/octoway/info/qwen?id={id}","contentType":"application/json"}),
+        videoEdit: async({"id":"qwen-video/video-edit","mode":"async","method":"POST","path":"/api/octoway/generator/qwen","queryPath":"/api/octoway/info/qwen?id={id}","contentType":"application/json"}),
       },
       seedance2: {
-        frames: async({"id":"seedance2/frames","mode":"async","method":"POST","path":"/api/cqt/generator/seedance2","queryPath":"/api/cqt/info/seedance2?id={id}","contentType":"application/json"}),
-        imageToVideo: async({"id":"seedance2/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/seedance2","queryPath":"/api/cqt/info/seedance2?id={id}","contentType":"application/json"}),
-        seedance10: async({"id":"seedance2/seedance-1.0","mode":"async","method":"POST","path":"/api/cqt/generator/seedance2","queryPath":"/api/cqt/info/seedance2?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"seedance2/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/seedance2","queryPath":"/api/cqt/info/seedance2?id={id}","contentType":"application/json"}),
+        frames: async({"id":"seedance2/frames","mode":"async","method":"POST","path":"/api/octoway/generator/seedance2","queryPath":"/api/octoway/info/seedance2?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"seedance2/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/seedance2","queryPath":"/api/octoway/info/seedance2?id={id}","contentType":"application/json"}),
+        seedance10: async({"id":"seedance2/seedance-1.0","mode":"async","method":"POST","path":"/api/octoway/generator/seedance2","queryPath":"/api/octoway/info/seedance2?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"seedance2/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/seedance2","queryPath":"/api/octoway/info/seedance2?id={id}","contentType":"application/json"}),
       },
       sora2: {
-        imageToVideo: async({"id":"sora2/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/sora2","queryPath":"/api/cqt/info/sora2?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"sora2/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/sora2","queryPath":"/api/cqt/info/sora2?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"sora2/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/sora2","queryPath":"/api/octoway/info/sora2?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"sora2/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/sora2","queryPath":"/api/octoway/info/sora2?id={id}","contentType":"application/json"}),
       },
       veo: {
-        fast: async({"id":"veo/fast","mode":"async","method":"POST","path":"/api/cqt/generator/veo","queryPath":"/api/cqt/info/veo?id={id}","contentType":"application/json"}),
-        frames: async({"id":"veo/frames","mode":"async","method":"POST","path":"/api/cqt/generator/veo","queryPath":"/api/cqt/info/veo?id={id}","contentType":"application/json"}),
-        imageToVideo: async({"id":"veo/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/veo","queryPath":"/api/cqt/info/veo?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"veo/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/veo","queryPath":"/api/cqt/info/veo?id={id}","contentType":"application/json"}),
+        fast: async({"id":"veo/fast","mode":"async","method":"POST","path":"/api/octoway/generator/veo","queryPath":"/api/octoway/info/veo?id={id}","contentType":"application/json"}),
+        frames: async({"id":"veo/frames","mode":"async","method":"POST","path":"/api/octoway/generator/veo","queryPath":"/api/octoway/info/veo?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"veo/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/veo","queryPath":"/api/octoway/info/veo?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"veo/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/veo","queryPath":"/api/octoway/info/veo?id={id}","contentType":"application/json"}),
       },
       vidu: {
-        imageToVideo: async({"id":"vidu/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/vidu","queryPath":"/api/cqt/info/vidu?id={id}","contentType":"application/json"}),
-        referenceToVideo: async({"id":"vidu/reference-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/vidu","queryPath":"/api/cqt/info/vidu?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"vidu/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/vidu","queryPath":"/api/cqt/info/vidu?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"vidu/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/vidu","queryPath":"/api/octoway/info/vidu?id={id}","contentType":"application/json"}),
+        referenceToVideo: async({"id":"vidu/reference-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/vidu","queryPath":"/api/octoway/info/vidu?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"vidu/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/vidu","queryPath":"/api/octoway/info/vidu?id={id}","contentType":"application/json"}),
       },
       viralClone: {
-        motion: async({"id":"viral-clone/motion","mode":"async","method":"POST","path":"/api/cqt/generator/viralclone","queryPath":"/api/cqt/info/viralclone?id={id}","contentType":"application/json"}),
-        script: async({"id":"viral-clone/script","mode":"async","method":"POST","path":"/api/cqt/generator/viralclone","queryPath":"/api/cqt/info/viralclone?id={id}","contentType":"application/json"}),
+        motion: async({"id":"viral-clone/motion","mode":"async","method":"POST","path":"/api/octoway/generator/viralclone","queryPath":"/api/octoway/info/viralclone?id={id}","contentType":"application/json"}),
+        script: async({"id":"viral-clone/script","mode":"async","method":"POST","path":"/api/octoway/generator/viralclone","queryPath":"/api/octoway/info/viralclone?id={id}","contentType":"application/json"}),
       },
       vpro: {
-        imageToVideo: async({"id":"vpro/image-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/vpro","queryPath":"/api/cqt/info/vpro?id={id}","contentType":"application/json"}),
-        referenceToVideo: async({"id":"vpro/reference-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/vpro","queryPath":"/api/cqt/info/vpro?id={id}","contentType":"application/json"}),
-        textToVideo: async({"id":"vpro/text-to-video","mode":"async","method":"POST","path":"/api/cqt/generator/vpro","queryPath":"/api/cqt/info/vpro?id={id}","contentType":"application/json"}),
+        imageToVideo: async({"id":"vpro/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/vpro","queryPath":"/api/octoway/info/vpro?id={id}","contentType":"application/json"}),
+        referenceToVideo: async({"id":"vpro/reference-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/vpro","queryPath":"/api/octoway/info/vpro?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"vpro/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/vpro","queryPath":"/api/octoway/info/vpro?id={id}","contentType":"application/json"}),
       },
     },
     image: {
       hunyuanImage: {
-        _3d: async({"id":"hunyuan-image/3d","mode":"async","method":"POST","path":"/api/cqt/generator/hunyuan","queryPath":"/api/cqt/info/hunyuan?id={id}","contentType":"application/json"}),
-        imageToImage: async({"id":"hunyuan-image/image-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/hunyuan","queryPath":"/api/cqt/info/hunyuan?id={id}","contentType":"application/json"}),
-        panorama: async({"id":"hunyuan-image/panorama","mode":"async","method":"POST","path":"/api/cqt/generator/hunyuan","queryPath":"/api/cqt/info/hunyuan?id={id}","contentType":"application/json"}),
-        textToImage: async({"id":"hunyuan-image/text-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/hunyuan","queryPath":"/api/cqt/info/hunyuan?id={id}","contentType":"application/json"}),
+        _3d: async({"id":"hunyuan-image/3d","mode":"async","method":"POST","path":"/api/octoway/generator/hunyuan","queryPath":"/api/octoway/info/hunyuan?id={id}","contentType":"application/json"}),
+        imageToImage: async({"id":"hunyuan-image/image-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/hunyuan","queryPath":"/api/octoway/info/hunyuan?id={id}","contentType":"application/json"}),
+        panorama: async({"id":"hunyuan-image/panorama","mode":"async","method":"POST","path":"/api/octoway/generator/hunyuan","queryPath":"/api/octoway/info/hunyuan?id={id}","contentType":"application/json"}),
+        textToImage: async({"id":"hunyuan-image/text-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/hunyuan","queryPath":"/api/octoway/info/hunyuan?id={id}","contentType":"application/json"}),
       },
       klingImage: {
-        imageToImage: async({"id":"kling-image/image-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/kling","queryPath":"/api/cqt/info/kling?id={id}","contentType":"application/json"}),
-        textToImage: async({"id":"kling-image/text-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/kling","queryPath":"/api/cqt/info/kling?id={id}","contentType":"application/json"}),
+        imageToImage: async({"id":"kling-image/image-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/kling","queryPath":"/api/octoway/info/kling?id={id}","contentType":"application/json"}),
+        textToImage: async({"id":"kling-image/text-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/kling","queryPath":"/api/octoway/info/kling?id={id}","contentType":"application/json"}),
       },
       mingmouImage: {
-        textToImage: async({"id":"mingmou-image/text-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/mingmou","queryPath":"/api/cqt/info/mingmou?id={id}","contentType":"application/json"}),
+        textToImage: async({"id":"mingmou-image/text-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/mingmou","queryPath":"/api/octoway/info/mingmou?id={id}","contentType":"application/json"}),
       },
       mj: {
-        textToImage: async({"id":"mj/text-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/mj","queryPath":"/api/cqt/info/mj?id={id}","contentType":"application/json"}),
+        textToImage: async({"id":"mj/text-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/mj","queryPath":"/api/octoway/info/mj?id={id}","contentType":"application/json"}),
       },
       nano: {
-        imageToImage: async({"id":"nano/image-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/nano","queryPath":"/api/cqt/info/nano?id={id}","contentType":"application/json"}),
+        imageToImage: async({"id":"nano/image-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/nano","queryPath":"/api/octoway/info/nano?id={id}","contentType":"application/json"}),
         syncCall: sync({"id":"nano/sync-call","mode":"sync","method":"POST","path":"/v1beta/models/{model}:generateContent","contentType":"application/json","pathVars":["model"]}),
         syncCallMultipart: sync({"id":"nano/sync-call#multipart","mode":"sync","method":"POST","path":"/v1beta/models/{model}:generateContent","contentType":"multipart/form-data","pathVars":["model"]}),
-        textToImage: async({"id":"nano/text-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/nano","queryPath":"/api/cqt/info/nano?id={id}","contentType":"application/json"}),
+        textToImage: async({"id":"nano/text-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/nano","queryPath":"/api/octoway/info/nano?id={id}","contentType":"application/json"}),
       },
       qwen: {
-        imageEdit: async({"id":"qwen/image-edit","mode":"async","method":"POST","path":"/api/cqt/generator/qwen","queryPath":"/api/cqt/info/qwen?id={id}","contentType":"application/json"}),
-        textToImage: async({"id":"qwen/text-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/qwen","queryPath":"/api/cqt/info/qwen?id={id}","contentType":"application/json"}),
+        imageEdit: async({"id":"qwen/image-edit","mode":"async","method":"POST","path":"/api/octoway/generator/qwen","queryPath":"/api/octoway/info/qwen?id={id}","contentType":"application/json"}),
+        textToImage: async({"id":"qwen/text-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/qwen","queryPath":"/api/octoway/info/qwen?id={id}","contentType":"application/json"}),
       },
       seedream: {
-        imageToImage: async({"id":"seedream/image-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/seedream","queryPath":"/api/cqt/info/seedream?id={id}","contentType":"application/json"}),
-        textToImage: async({"id":"seedream/text-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/seedream","queryPath":"/api/cqt/info/seedream?id={id}","contentType":"application/json"}),
+        imageToImage: async({"id":"seedream/image-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/seedream","queryPath":"/api/octoway/info/seedream?id={id}","contentType":"application/json"}),
+        textToImage: async({"id":"seedream/text-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/seedream","queryPath":"/api/octoway/info/seedream?id={id}","contentType":"application/json"}),
       },
       gptImage: {
-        imageToImage: async({"id":"sora/image-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/gpt-image","queryPath":"/api/cqt/info/gpt-image?id={id}","contentType":"application/json"}),
+        imageToImage: async({"id":"sora/image-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/gpt-image","queryPath":"/api/octoway/info/gpt-image?id={id}","contentType":"application/json"}),
         syncCall: sync({"id":"sora/sync-call","mode":"sync","method":"POST","path":"/v1/images/generations","contentType":"application/json"}),
         syncCallEdits: sync({"id":"sora/sync-call#edits","mode":"sync","method":"POST","path":"/v1/images/edits","contentType":"multipart/form-data","formNames":{"image":"image[]"}}),
         syncCallVariations: sync({"id":"sora/sync-call#variations","mode":"sync","method":"POST","path":"/v1/images/variations","contentType":"multipart/form-data","formNames":{"image":"image[]"}}),
-        textToImage: async({"id":"sora/text-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/gpt-image","queryPath":"/api/cqt/info/gpt-image?id={id}","contentType":"application/json"}),
+        textToImage: async({"id":"sora/text-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/gpt-image","queryPath":"/api/octoway/info/gpt-image?id={id}","contentType":"application/json"}),
       },
       viduImage: {
-        imageToImage: async({"id":"vidu-image/image-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/vidu","queryPath":"/api/cqt/info/vidu?id={id}","contentType":"application/json"}),
-        textToImage: async({"id":"vidu-image/text-to-image","mode":"async","method":"POST","path":"/api/cqt/generator/vidu","queryPath":"/api/cqt/info/vidu?id={id}","contentType":"application/json"}),
+        imageToImage: async({"id":"vidu-image/image-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/vidu","queryPath":"/api/octoway/info/vidu?id={id}","contentType":"application/json"}),
+        textToImage: async({"id":"vidu-image/text-to-image","mode":"async","method":"POST","path":"/api/octoway/generator/vidu","queryPath":"/api/octoway/info/vidu?id={id}","contentType":"application/json"}),
       },
     },
     asr: {
       qwenAsr: {
-        fastRecognition: async({"id":"qwen-asr/fast-recognition","mode":"async","method":"POST","path":"/api/cqt/generator/qwen","queryPath":"/api/cqt/info/qwen?id={id}","contentType":"application/json"}),
-        fileTranscription: async({"id":"qwen-asr/file-transcription","mode":"async","method":"POST","path":"/api/cqt/generator/qwen","queryPath":"/api/cqt/info/qwen?id={id}","contentType":"application/json"}),
+        fastRecognition: async({"id":"qwen-asr/fast-recognition","mode":"async","method":"POST","path":"/api/octoway/generator/qwen","queryPath":"/api/octoway/info/qwen?id={id}","contentType":"application/json"}),
+        fileTranscription: async({"id":"qwen-asr/file-transcription","mode":"async","method":"POST","path":"/api/octoway/generator/qwen","queryPath":"/api/octoway/info/qwen?id={id}","contentType":"application/json"}),
       },
     },
     tts: {

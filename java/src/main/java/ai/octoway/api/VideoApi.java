@@ -102,10 +102,10 @@ public final class VideoApi {
     /**
      * Grok Video — grok-imagine-video.
      *
-     * <p><code>POST /api/cqt/generator/grok</code>
+     * <p><code>POST /api/octoway/generator/grok</code>
      */
     public static final class GrokGrokImagineVideo extends TaskCapability<GrokGrokImagineVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-imagine-video", "POST", "/api/cqt/generator/grok").queryPath("/api/cqt/info/grok?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-imagine-video", "POST", "/api/octoway/generator/grok").queryPath("/api/octoway/info/grok?id={id}");
 
         GrokGrokImagineVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -213,10 +213,10 @@ public final class VideoApi {
     /**
      * Grok Video — grok-imagine-video-1.5-preview.
      *
-     * <p><code>POST /api/cqt/generator/grok</code>
+     * <p><code>POST /api/octoway/generator/grok</code>
      */
     public static final class GrokGrokImagineVideo15Preview extends TaskCapability<GrokGrokImagineVideo15Preview.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-imagine-video-1.5-preview", "POST", "/api/cqt/generator/grok").queryPath("/api/cqt/info/grok?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-imagine-video-1.5-preview", "POST", "/api/octoway/generator/grok").queryPath("/api/octoway/info/grok?id={id}");
 
         GrokGrokImagineVideo15Preview(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -324,10 +324,10 @@ public final class VideoApi {
     /**
      * Grok Video — grok-video-1.5-max.
      *
-     * <p><code>POST /api/cqt/generator/grok</code>
+     * <p><code>POST /api/octoway/generator/grok</code>
      */
     public static final class GrokGrokVideo15Max extends TaskCapability<GrokGrokVideo15Max.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-video-1.5-max", "POST", "/api/cqt/generator/grok").queryPath("/api/cqt/info/grok?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-video-1.5-max", "POST", "/api/octoway/generator/grok").queryPath("/api/octoway/info/grok?id={id}");
 
         GrokGrokVideo15Max(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -435,10 +435,10 @@ public final class VideoApi {
     /**
      * Grok Video — grok-video-1.5-pro.
      *
-     * <p><code>POST /api/cqt/generator/grok</code>
+     * <p><code>POST /api/octoway/generator/grok</code>
      */
     public static final class GrokGrokVideo15Pro extends TaskCapability<GrokGrokVideo15Pro.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-video-1.5-pro", "POST", "/api/cqt/generator/grok").queryPath("/api/cqt/info/grok?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-video-1.5-pro", "POST", "/api/octoway/generator/grok").queryPath("/api/octoway/info/grok?id={id}");
 
         GrokGrokVideo15Pro(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -546,10 +546,10 @@ public final class VideoApi {
     /**
      * Grok Video — grok-video-3-max.
      *
-     * <p><code>POST /api/cqt/generator/grok</code>
+     * <p><code>POST /api/octoway/generator/grok</code>
      */
     public static final class GrokGrokVideo3Max extends TaskCapability<GrokGrokVideo3Max.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-video-3-max", "POST", "/api/cqt/generator/grok").queryPath("/api/cqt/info/grok?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-video-3-max", "POST", "/api/octoway/generator/grok").queryPath("/api/octoway/info/grok?id={id}");
 
         GrokGrokVideo3Max(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -657,10 +657,10 @@ public final class VideoApi {
     /**
      * Grok Video — grok-video-3-pro.
      *
-     * <p><code>POST /api/cqt/generator/grok</code>
+     * <p><code>POST /api/octoway/generator/grok</code>
      */
     public static final class GrokGrokVideo3Pro extends TaskCapability<GrokGrokVideo3Pro.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-video-3-pro", "POST", "/api/cqt/generator/grok").queryPath("/api/cqt/info/grok?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("grok/grok-video-3-pro", "POST", "/api/octoway/generator/grok").queryPath("/api/octoway/info/grok?id={id}");
 
         GrokGrokVideo3Pro(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -810,10 +810,10 @@ public final class VideoApi {
     /**
      * Tencent HunyuanVideo — Image / First-Last Frame Video.
      *
-     * <p><code>POST /api/cqt/generator/hunyuan</code>
+     * <p><code>POST /api/octoway/generator/hunyuan</code>
      */
     public static final class HunyuanImageToVideo extends TaskCapability<HunyuanImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan/image-to-video", "POST", "/api/cqt/generator/hunyuan").queryPath("/api/cqt/info/hunyuan?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan/image-to-video", "POST", "/api/octoway/generator/hunyuan").queryPath("/api/octoway/info/hunyuan?id={id}");
 
         HunyuanImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -937,10 +937,10 @@ public final class VideoApi {
     /**
      * Tencent HunyuanVideo — Text to Video.
      *
-     * <p><code>POST /api/cqt/generator/hunyuan</code>
+     * <p><code>POST /api/octoway/generator/hunyuan</code>
      */
     public static final class HunyuanTextToVideo extends TaskCapability<HunyuanTextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan/text-to-video", "POST", "/api/cqt/generator/hunyuan").queryPath("/api/cqt/info/hunyuan?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("hunyuan/text-to-video", "POST", "/api/octoway/generator/hunyuan").queryPath("/api/octoway/info/hunyuan?id={id}");
 
         HunyuanTextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1074,10 +1074,10 @@ public final class VideoApi {
     /**
      * Kling — Image / First-Last Frame Video.
      *
-     * <p><code>POST /api/cqt/generator/kling</code>
+     * <p><code>POST /api/octoway/generator/kling</code>
      */
     public static final class KlingImageToVideo extends TaskCapability<KlingImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("kling/image-to-video", "POST", "/api/cqt/generator/kling").queryPath("/api/cqt/info/kling?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("kling/image-to-video", "POST", "/api/octoway/generator/kling").queryPath("/api/octoway/info/kling?id={id}");
 
         KlingImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1207,10 +1207,10 @@ public final class VideoApi {
     /**
      * Kling — Reference to Video.
      *
-     * <p><code>POST /api/cqt/generator/kling</code>
+     * <p><code>POST /api/octoway/generator/kling</code>
      */
     public static final class KlingReferenceToVideo extends TaskCapability<KlingReferenceToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("kling/reference-to-video", "POST", "/api/cqt/generator/kling").queryPath("/api/cqt/info/kling?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("kling/reference-to-video", "POST", "/api/octoway/generator/kling").queryPath("/api/octoway/info/kling?id={id}");
 
         KlingReferenceToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1348,10 +1348,10 @@ public final class VideoApi {
     /**
      * Kling — Text to Video.
      *
-     * <p><code>POST /api/cqt/generator/kling</code>
+     * <p><code>POST /api/octoway/generator/kling</code>
      */
     public static final class KlingTextToVideo extends TaskCapability<KlingTextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("kling/text-to-video", "POST", "/api/cqt/generator/kling").queryPath("/api/cqt/info/kling?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("kling/text-to-video", "POST", "/api/octoway/generator/kling").queryPath("/api/octoway/info/kling?id={id}");
 
         KlingTextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1497,10 +1497,10 @@ public final class VideoApi {
     /**
      * Tencent Mingmou — Image / First-Last Frame Video.
      *
-     * <p><code>POST /api/cqt/generator/mingmou</code>
+     * <p><code>POST /api/octoway/generator/mingmou</code>
      */
     public static final class MingmouImageToVideo extends TaskCapability<MingmouImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("mingmou/image-to-video", "POST", "/api/cqt/generator/mingmou").queryPath("/api/cqt/info/mingmou?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("mingmou/image-to-video", "POST", "/api/octoway/generator/mingmou").queryPath("/api/octoway/info/mingmou?id={id}");
 
         MingmouImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -1624,10 +1624,10 @@ public final class VideoApi {
     /**
      * Tencent Mingmou — Text to Video.
      *
-     * <p><code>POST /api/cqt/generator/mingmou</code>
+     * <p><code>POST /api/octoway/generator/mingmou</code>
      */
     public static final class MingmouTextToVideo extends TaskCapability<MingmouTextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("mingmou/text-to-video", "POST", "/api/cqt/generator/mingmou").queryPath("/api/cqt/info/mingmou?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("mingmou/text-to-video", "POST", "/api/octoway/generator/mingmou").queryPath("/api/octoway/info/mingmou?id={id}");
 
         MingmouTextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2360,10 +2360,10 @@ public final class VideoApi {
     /**
      * PixVerse — Image / First-Last Frame Video.
      *
-     * <p><code>POST /api/cqt/generator/pixverse</code>
+     * <p><code>POST /api/octoway/generator/pixverse</code>
      */
     public static final class PixverseImageToVideo extends TaskCapability<PixverseImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("pixverse/image-to-video", "POST", "/api/cqt/generator/pixverse").queryPath("/api/cqt/info/pixverse?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("pixverse/image-to-video", "POST", "/api/octoway/generator/pixverse").queryPath("/api/octoway/info/pixverse?id={id}");
 
         PixverseImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2493,10 +2493,10 @@ public final class VideoApi {
     /**
      * PixVerse — Text to Video.
      *
-     * <p><code>POST /api/cqt/generator/pixverse</code>
+     * <p><code>POST /api/octoway/generator/pixverse</code>
      */
     public static final class PixverseTextToVideo extends TaskCapability<PixverseTextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("pixverse/text-to-video", "POST", "/api/cqt/generator/pixverse").queryPath("/api/cqt/info/pixverse?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("pixverse/text-to-video", "POST", "/api/octoway/generator/pixverse").queryPath("/api/octoway/info/pixverse?id={id}");
 
         PixverseTextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2636,10 +2636,10 @@ public final class VideoApi {
     /**
      * Qwen Video — Image to Video.
      *
-     * <p><code>POST /api/cqt/generator/qwen</code>
+     * <p><code>POST /api/octoway/generator/qwen</code>
      */
     public static final class QwenVideoImageToVideo extends TaskCapability<QwenVideoImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-video/image-to-video", "POST", "/api/cqt/generator/qwen").queryPath("/api/cqt/info/qwen?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-video/image-to-video", "POST", "/api/octoway/generator/qwen").queryPath("/api/octoway/info/qwen?id={id}");
 
         QwenVideoImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2747,10 +2747,10 @@ public final class VideoApi {
     /**
      * Qwen Video — Reference to Video.
      *
-     * <p><code>POST /api/cqt/generator/qwen</code>
+     * <p><code>POST /api/octoway/generator/qwen</code>
      */
     public static final class QwenVideoReferenceToVideo extends TaskCapability<QwenVideoReferenceToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-video/reference-to-video", "POST", "/api/cqt/generator/qwen").queryPath("/api/cqt/info/qwen?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-video/reference-to-video", "POST", "/api/octoway/generator/qwen").queryPath("/api/octoway/info/qwen?id={id}");
 
         QwenVideoReferenceToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2836,10 +2836,10 @@ public final class VideoApi {
     /**
      * Qwen Video — Text to Video.
      *
-     * <p><code>POST /api/cqt/generator/qwen</code>
+     * <p><code>POST /api/octoway/generator/qwen</code>
      */
     public static final class QwenVideoTextToVideo extends TaskCapability<QwenVideoTextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-video/text-to-video", "POST", "/api/cqt/generator/qwen").queryPath("/api/cqt/info/qwen?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-video/text-to-video", "POST", "/api/octoway/generator/qwen").queryPath("/api/octoway/info/qwen?id={id}");
 
         QwenVideoTextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -2939,10 +2939,10 @@ public final class VideoApi {
     /**
      * Qwen Video — Video Editing.
      *
-     * <p><code>POST /api/cqt/generator/qwen</code>
+     * <p><code>POST /api/octoway/generator/qwen</code>
      */
     public static final class QwenVideoVideoEdit extends TaskCapability<QwenVideoVideoEdit.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-video/video-edit", "POST", "/api/cqt/generator/qwen").queryPath("/api/cqt/info/qwen?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("qwen-video/video-edit", "POST", "/api/octoway/generator/qwen").queryPath("/api/octoway/info/qwen?id={id}");
 
         QwenVideoVideoEdit(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3058,10 +3058,10 @@ public final class VideoApi {
     /**
      * Seedance 2 — First/Last Frame Video.
      *
-     * <p><code>POST /api/cqt/generator/seedance2</code>
+     * <p><code>POST /api/octoway/generator/seedance2</code>
      */
     public static final class Seedance2Frames extends TaskCapability<Seedance2Frames.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("seedance2/frames", "POST", "/api/cqt/generator/seedance2").queryPath("/api/cqt/info/seedance2?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("seedance2/frames", "POST", "/api/octoway/generator/seedance2").queryPath("/api/octoway/info/seedance2?id={id}");
 
         Seedance2Frames(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3153,10 +3153,10 @@ public final class VideoApi {
     /**
      * Seedance 2 — Image to Video.
      *
-     * <p><code>POST /api/cqt/generator/seedance2</code>
+     * <p><code>POST /api/octoway/generator/seedance2</code>
      */
     public static final class Seedance2ImageToVideo extends TaskCapability<Seedance2ImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("seedance2/image-to-video", "POST", "/api/cqt/generator/seedance2").queryPath("/api/cqt/info/seedance2?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("seedance2/image-to-video", "POST", "/api/octoway/generator/seedance2").queryPath("/api/octoway/info/seedance2?id={id}");
 
         Seedance2ImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3239,10 +3239,10 @@ public final class VideoApi {
     /**
      * Seedance 2 — Seedance 1.0 (Text / Image).
      *
-     * <p><code>POST /api/cqt/generator/seedance2</code>
+     * <p><code>POST /api/octoway/generator/seedance2</code>
      */
     public static final class Seedance2Seedance10 extends TaskCapability<Seedance2Seedance10.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("seedance2/seedance-1.0", "POST", "/api/cqt/generator/seedance2").queryPath("/api/cqt/info/seedance2?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("seedance2/seedance-1.0", "POST", "/api/octoway/generator/seedance2").queryPath("/api/octoway/info/seedance2?id={id}");
 
         Seedance2Seedance10(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3350,10 +3350,10 @@ public final class VideoApi {
     /**
      * Seedance 2 — Text to Video.
      *
-     * <p><code>POST /api/cqt/generator/seedance2</code>
+     * <p><code>POST /api/octoway/generator/seedance2</code>
      */
     public static final class Seedance2TextToVideo extends TaskCapability<Seedance2TextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("seedance2/text-to-video", "POST", "/api/cqt/generator/seedance2").queryPath("/api/cqt/info/seedance2?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("seedance2/text-to-video", "POST", "/api/octoway/generator/seedance2").queryPath("/api/octoway/info/seedance2?id={id}");
 
         Seedance2TextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3481,10 +3481,10 @@ public final class VideoApi {
     /**
      * Sora 2 — Image to Video.
      *
-     * <p><code>POST /api/cqt/generator/sora2</code>
+     * <p><code>POST /api/octoway/generator/sora2</code>
      */
     public static final class Sora2ImageToVideo extends TaskCapability<Sora2ImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("sora2/image-to-video", "POST", "/api/cqt/generator/sora2").queryPath("/api/cqt/info/sora2?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("sora2/image-to-video", "POST", "/api/octoway/generator/sora2").queryPath("/api/octoway/info/sora2?id={id}");
 
         Sora2ImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3562,10 +3562,10 @@ public final class VideoApi {
     /**
      * Sora 2 — Text to Video.
      *
-     * <p><code>POST /api/cqt/generator/sora2</code>
+     * <p><code>POST /api/octoway/generator/sora2</code>
      */
     public static final class Sora2TextToVideo extends TaskCapability<Sora2TextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("sora2/text-to-video", "POST", "/api/cqt/generator/sora2").queryPath("/api/cqt/info/sora2?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("sora2/text-to-video", "POST", "/api/octoway/generator/sora2").queryPath("/api/octoway/info/sora2?id={id}");
 
         Sora2TextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3661,10 +3661,10 @@ public final class VideoApi {
     /**
      * Google Veo — Text to Video (Fast).
      *
-     * <p><code>POST /api/cqt/generator/veo</code>
+     * <p><code>POST /api/octoway/generator/veo</code>
      */
     public static final class VeoFast extends TaskCapability<VeoFast.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("veo/fast", "POST", "/api/cqt/generator/veo").queryPath("/api/cqt/info/veo?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("veo/fast", "POST", "/api/octoway/generator/veo").queryPath("/api/octoway/info/veo?id={id}");
 
         VeoFast(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3746,10 +3746,10 @@ public final class VideoApi {
     /**
      * Google Veo — First/Last Frame Video.
      *
-     * <p><code>POST /api/cqt/generator/veo</code>
+     * <p><code>POST /api/octoway/generator/veo</code>
      */
     public static final class VeoFrames extends TaskCapability<VeoFrames.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("veo/frames", "POST", "/api/cqt/generator/veo").queryPath("/api/cqt/info/veo?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("veo/frames", "POST", "/api/octoway/generator/veo").queryPath("/api/octoway/info/veo?id={id}");
 
         VeoFrames(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3827,10 +3827,10 @@ public final class VideoApi {
     /**
      * Google Veo — Image to Video.
      *
-     * <p><code>POST /api/cqt/generator/veo</code>
+     * <p><code>POST /api/octoway/generator/veo</code>
      */
     public static final class VeoImageToVideo extends TaskCapability<VeoImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("veo/image-to-video", "POST", "/api/cqt/generator/veo").queryPath("/api/cqt/info/veo?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("veo/image-to-video", "POST", "/api/octoway/generator/veo").queryPath("/api/octoway/info/veo?id={id}");
 
         VeoImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -3920,10 +3920,10 @@ public final class VideoApi {
     /**
      * Google Veo — Text to Video (Standard).
      *
-     * <p><code>POST /api/cqt/generator/veo</code>
+     * <p><code>POST /api/octoway/generator/veo</code>
      */
     public static final class VeoTextToVideo extends TaskCapability<VeoTextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("veo/text-to-video", "POST", "/api/cqt/generator/veo").queryPath("/api/cqt/info/veo?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("veo/text-to-video", "POST", "/api/octoway/generator/veo").queryPath("/api/octoway/info/veo?id={id}");
 
         VeoTextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -4035,10 +4035,10 @@ public final class VideoApi {
     /**
      * Vidu — Image / First-Last Frame Video.
      *
-     * <p><code>POST /api/cqt/generator/vidu</code>
+     * <p><code>POST /api/octoway/generator/vidu</code>
      */
     public static final class ViduImageToVideo extends TaskCapability<ViduImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu/image-to-video", "POST", "/api/cqt/generator/vidu").queryPath("/api/cqt/info/vidu?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu/image-to-video", "POST", "/api/octoway/generator/vidu").queryPath("/api/octoway/info/vidu?id={id}");
 
         ViduImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -4162,10 +4162,10 @@ public final class VideoApi {
     /**
      * Vidu — Reference to Video.
      *
-     * <p><code>POST /api/cqt/generator/vidu</code>
+     * <p><code>POST /api/octoway/generator/vidu</code>
      */
     public static final class ViduReferenceToVideo extends TaskCapability<ViduReferenceToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu/reference-to-video", "POST", "/api/cqt/generator/vidu").queryPath("/api/cqt/info/vidu?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu/reference-to-video", "POST", "/api/octoway/generator/vidu").queryPath("/api/octoway/info/vidu?id={id}");
 
         ViduReferenceToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -4289,10 +4289,10 @@ public final class VideoApi {
     /**
      * Vidu — Text to Video.
      *
-     * <p><code>POST /api/cqt/generator/vidu</code>
+     * <p><code>POST /api/octoway/generator/vidu</code>
      */
     public static final class ViduTextToVideo extends TaskCapability<ViduTextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu/text-to-video", "POST", "/api/cqt/generator/vidu").queryPath("/api/cqt/info/vidu?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("vidu/text-to-video", "POST", "/api/octoway/generator/vidu").queryPath("/api/octoway/info/vidu?id={id}");
 
         ViduTextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -4432,10 +4432,10 @@ public final class VideoApi {
     /**
      * Viral Clone — Motion clone.
      *
-     * <p><code>POST /api/cqt/generator/viralclone</code>
+     * <p><code>POST /api/octoway/generator/viralclone</code>
      */
     public static final class ViralCloneMotion extends TaskCapability<ViralCloneMotion.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("viral-clone/motion", "POST", "/api/cqt/generator/viralclone").queryPath("/api/cqt/info/viralclone?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("viral-clone/motion", "POST", "/api/octoway/generator/viralclone").queryPath("/api/octoway/info/viralclone?id={id}");
 
         ViralCloneMotion(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -4609,10 +4609,10 @@ public final class VideoApi {
     /**
      * Viral Clone — Script clone.
      *
-     * <p><code>POST /api/cqt/generator/viralclone</code>
+     * <p><code>POST /api/octoway/generator/viralclone</code>
      */
     public static final class ViralCloneScript extends TaskCapability<ViralCloneScript.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("viral-clone/script", "POST", "/api/cqt/generator/viralclone").queryPath("/api/cqt/info/viralclone?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("viral-clone/script", "POST", "/api/octoway/generator/viralclone").queryPath("/api/octoway/info/viralclone?id={id}");
 
         ViralCloneScript(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -4804,10 +4804,10 @@ public final class VideoApi {
     /**
      * VPro Video — Image / First-Last Frame Video.
      *
-     * <p><code>POST /api/cqt/generator/vpro</code>
+     * <p><code>POST /api/octoway/generator/vpro</code>
      */
     public static final class VproImageToVideo extends TaskCapability<VproImageToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("vpro/image-to-video", "POST", "/api/cqt/generator/vpro").queryPath("/api/cqt/info/vpro?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("vpro/image-to-video", "POST", "/api/octoway/generator/vpro").queryPath("/api/octoway/info/vpro?id={id}");
 
         VproImageToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -4931,10 +4931,10 @@ public final class VideoApi {
     /**
      * VPro Video — Reference to Video.
      *
-     * <p><code>POST /api/cqt/generator/vpro</code>
+     * <p><code>POST /api/octoway/generator/vpro</code>
      */
     public static final class VproReferenceToVideo extends TaskCapability<VproReferenceToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("vpro/reference-to-video", "POST", "/api/cqt/generator/vpro").queryPath("/api/cqt/info/vpro?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("vpro/reference-to-video", "POST", "/api/octoway/generator/vpro").queryPath("/api/octoway/info/vpro?id={id}");
 
         VproReferenceToVideo(HttpCore http) {
             super(http, DESCRIPTOR);
@@ -5058,10 +5058,10 @@ public final class VideoApi {
     /**
      * VPro Video — Text to Video.
      *
-     * <p><code>POST /api/cqt/generator/vpro</code>
+     * <p><code>POST /api/octoway/generator/vpro</code>
      */
     public static final class VproTextToVideo extends TaskCapability<VproTextToVideo.Request> {
-        private static final Descriptor DESCRIPTOR = Descriptor.of("vpro/text-to-video", "POST", "/api/cqt/generator/vpro").queryPath("/api/cqt/info/vpro?id={id}");
+        private static final Descriptor DESCRIPTOR = Descriptor.of("vpro/text-to-video", "POST", "/api/octoway/generator/vpro").queryPath("/api/octoway/info/vpro?id={id}");
 
         VproTextToVideo(HttpCore http) {
             super(http, DESCRIPTOR);

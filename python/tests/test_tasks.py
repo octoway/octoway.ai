@@ -58,8 +58,8 @@ def test_submit_returns_a_task_and_wait_polls_to_success():
     seen = []
     r = task.wait(poll_interval=0.001, on_update=lambda x: seen.append(x.status))
     assert r.result_url == "https://cdn/x.mp4" and seen == ["running", "running", "succeeded"]
-    assert m.calls[0].url == "https://api.octoway.ai/api/cqt/generator/kling"
-    assert m.calls[1].url == "https://api.octoway.ai/api/cqt/info/kling?id=task-1" and m.calls[1].method == "GET"
+    assert m.calls[0].url == "https://api.octoway.ai/api/octoway/generator/kling"
+    assert m.calls[1].url == "https://api.octoway.ai/api/octoway/info/kling?id=task-1" and m.calls[1].method == "GET"
 
 
 def test_run_is_submit_plus_wait():
@@ -86,10 +86,10 @@ def test_generic_task_api_for_models_without_a_generated_method():
     c, m = make([SUBMITTED, DONE])
     t = c.tasks.submit("brand-new-model", {"prompt": "x"})
     assert t.wait(poll_interval=0.001).result_urls == ["https://cdn/x.mp4"]
-    assert m.calls[1].url == "https://api.octoway.ai/api/cqt/info/brand-new-model?id=task-1"
+    assert m.calls[1].url == "https://api.octoway.ai/api/octoway/info/brand-new-model?id=task-1"
 
 
 def test_rebuild_a_task_from_an_id():
     c, m = make([DONE])
     assert c.video.kling.text_to_video.task("abc/1").get().status == "succeeded"
-    assert m.calls[0].url == "https://api.octoway.ai/api/cqt/info/kling?id=abc%2F1"
+    assert m.calls[0].url == "https://api.octoway.ai/api/octoway/info/kling?id=abc%2F1"

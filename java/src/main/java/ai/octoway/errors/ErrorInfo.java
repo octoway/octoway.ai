@@ -23,7 +23,7 @@ public final class ErrorInfo {
      * Read the error details from a response body. Two shapes exist:
      * <ul>
      *   <li>{@code /v1/*}: {@code {"error": {"message","type","code"}}}</li>
-     *   <li>{@code /api/cqt/*}: {@code {"code","msg","data"}} (a business failure can arrive with HTTP 200)</li>
+     *   <li>{@code /api/octoway/*}: {@code {"code","msg","data"}} (a business failure can arrive with HTTP 200)</li>
      * </ul>
      */
     public static ErrorInfo read(JsonNode body) {

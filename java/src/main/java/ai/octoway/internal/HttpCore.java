@@ -73,7 +73,7 @@ public final class HttpCore {
             ResponseBody body = res.body();
             String text = body == null ? "" : readText(body);
             JsonNode json = Json.parseLenient(text);
-            // `/api/cqt/*` business failure: HTTP 200 + { code: not 200, msg }
+            // `/api/octoway/*` business failure: HTTP 200 + { code: not 200, msg }
             if (json.isObject() && json.get("code") != null && json.get("code").isNumber()
                     && json.get("code").asInt() != 200 && json.get("msg") != null && json.get("msg").isTextual()) {
                 throw ApiException.create(

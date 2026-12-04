@@ -50,8 +50,8 @@ describe('Task polling', () => {
     const r = await task.wait({ pollInterval: 1, maxPollInterval: 2, onUpdate: (x) => seen.push(x.status) });
     expect(r.resultUrl).toBe('https://cdn/x.mp4');
     expect(seen).toEqual(['running', 'running', 'succeeded']);
-    expect(calls[0].url).toBe('https://api.octoway.ai/api/cqt/generator/kling');
-    expect(calls[1].url).toBe('https://api.octoway.ai/api/cqt/info/kling?id=task-1');
+    expect(calls[0].url).toBe('https://api.octoway.ai/api/octoway/generator/kling');
+    expect(calls[1].url).toBe('https://api.octoway.ai/api/octoway/info/kling?id=task-1');
     expect(calls[1].method).toBe('GET');
   });
 
@@ -90,13 +90,13 @@ describe('Task polling', () => {
     const t = await c.tasks.submit('brand-new-model', { prompt: 'x' });
     const r = await t.wait({ pollInterval: 1 });
     expect(r.resultUrls).toEqual(['https://cdn/x.mp4']);
-    expect(calls[1].url).toBe('https://api.octoway.ai/api/cqt/info/brand-new-model?id=task-1');
+    expect(calls[1].url).toBe('https://api.octoway.ai/api/octoway/info/brand-new-model?id=task-1');
   });
 
   it('rebuilds a Task from an id', async () => {
     const { c, calls } = client([done]);
     const r = await c.video.kling.textToVideo.task('abc/1').get();
     expect(r.status).toBe('succeeded');
-    expect(calls[0].url).toBe('https://api.octoway.ai/api/cqt/info/kling?id=abc%2F1');
+    expect(calls[0].url).toBe('https://api.octoway.ai/api/octoway/info/kling?id=abc%2F1');
   });
 });

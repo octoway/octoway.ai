@@ -24,10 +24,10 @@ from ._task import AsyncTask, OnUpdate, Task, TaskResult
 class ElevenlabsSoundEffect(TaskCapability):
     """ElevenLabs SFX — Generate Sound Effect.
 
-    ``POST /api/cqt/generator/elevenlabs``
+    ``POST /api/octoway/generator/elevenlabs``
     """
 
-    D = Descriptor(id="elevenlabs/sound-effect", mode="async", method="POST", path="/api/cqt/generator/elevenlabs", query_path="/api/cqt/info/elevenlabs?id={id}", content_type="application/json")
+    D = Descriptor(id="elevenlabs/sound-effect", mode="async", method="POST", path="/api/octoway/generator/elevenlabs", query_path="/api/octoway/info/elevenlabs?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, duration: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -694,10 +694,10 @@ class FfmpegWatermark(TaskCapability):
 class GrokGrokImagineVideo(TaskCapability):
     """Grok Video — grok-imagine-video.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-imagine-video", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-imagine-video", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -738,10 +738,10 @@ class GrokGrokImagineVideo(TaskCapability):
 class GrokGrokImagineVideo15Preview(TaskCapability):
     """Grok Video — grok-imagine-video-1.5-preview.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-imagine-video-1.5-preview", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-imagine-video-1.5-preview", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -782,10 +782,10 @@ class GrokGrokImagineVideo15Preview(TaskCapability):
 class GrokGrokVideo15Max(TaskCapability):
     """Grok Video — grok-video-1.5-max.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-video-1.5-max", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-video-1.5-max", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -826,10 +826,10 @@ class GrokGrokVideo15Max(TaskCapability):
 class GrokGrokVideo15Pro(TaskCapability):
     """Grok Video — grok-video-1.5-pro.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-video-1.5-pro", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-video-1.5-pro", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -870,10 +870,10 @@ class GrokGrokVideo15Pro(TaskCapability):
 class GrokGrokVideo3Max(TaskCapability):
     """Grok Video — grok-video-3-max.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-video-3-max", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-video-3-max", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -914,10 +914,10 @@ class GrokGrokVideo3Max(TaskCapability):
 class GrokGrokVideo3Pro(TaskCapability):
     """Grok Video — grok-video-3-pro.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-video-3-pro", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-video-3-pro", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -958,10 +958,10 @@ class GrokGrokVideo3Pro(TaskCapability):
 class HunyuanImage3d(TaskCapability):
     """Tencent Hunyuan Image · 3D — 3D Model Generation.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan-image/3d", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan-image/3d", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, seed: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -992,10 +992,10 @@ class HunyuanImage3d(TaskCapability):
 class HunyuanImageImageToImage(TaskCapability):
     """Tencent Hunyuan Image · 3D — Reference to Image.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan-image/image-to-image", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan-image/image-to-image", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: List[Any], aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1032,10 +1032,10 @@ class HunyuanImageImageToImage(TaskCapability):
 class HunyuanImagePanorama(TaskCapability):
     """Tencent Hunyuan Image · 3D — Panorama.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan-image/panorama", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan-image/panorama", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1068,10 +1068,10 @@ class HunyuanImagePanorama(TaskCapability):
 class HunyuanImageTextToImage(TaskCapability):
     """Tencent Hunyuan Image · 3D — Text to Image.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan-image/text-to-image", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan-image/text-to-image", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1106,10 +1106,10 @@ class HunyuanImageTextToImage(TaskCapability):
 class HunyuanImageToVideo(TaskCapability):
     """Tencent HunyuanVideo — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan/image-to-video", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan/image-to-video", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1156,10 +1156,10 @@ class HunyuanImageToVideo(TaskCapability):
 class HunyuanTextToVideo(TaskCapability):
     """Tencent HunyuanVideo — Text to Video.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan/text-to-video", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan/text-to-video", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1204,10 +1204,10 @@ class HunyuanTextToVideo(TaskCapability):
 class KlingImageImageToImage(TaskCapability):
     """Kling Image — Reference to Image.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling-image/image-to-image", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling-image/image-to-image", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: List[Any], resolution: Optional[str] = None, aspectRatio: Optional[str] = None, numImages: Optional[int] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1248,10 +1248,10 @@ class KlingImageImageToImage(TaskCapability):
 class KlingImageTextToImage(TaskCapability):
     """Kling Image — Text to Image.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling-image/text-to-image", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling-image/text-to-image", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, numImages: Optional[int] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1290,10 +1290,10 @@ class KlingImageTextToImage(TaskCapability):
 class KlingImageToVideo(TaskCapability):
     """Kling — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling/image-to-video", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling/image-to-video", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1342,10 +1342,10 @@ class KlingImageToVideo(TaskCapability):
 class KlingReferenceToVideo(TaskCapability):
     """Kling — Reference to Video.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling/reference-to-video", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, videoUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1396,10 +1396,10 @@ class KlingReferenceToVideo(TaskCapability):
 class KlingTextToVideo(TaskCapability):
     """Kling — Text to Video.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling/text-to-video", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling/text-to-video", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1446,10 +1446,10 @@ class KlingTextToVideo(TaskCapability):
 class LyriaMusic(TaskCapability):
     """Lyria Music — Generate Music.
 
-    ``POST /api/cqt/generator/lyria``
+    ``POST /api/octoway/generator/lyria``
     """
 
-    D = Descriptor(id="lyria/music", mode="async", method="POST", path="/api/cqt/generator/lyria", query_path="/api/cqt/info/lyria?id={id}", content_type="application/json")
+    D = Descriptor(id="lyria/music", mode="async", method="POST", path="/api/octoway/generator/lyria", query_path="/api/octoway/info/lyria?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, lyrics: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1478,10 +1478,10 @@ class LyriaMusic(TaskCapability):
 class MingmouImageTextToImage(TaskCapability):
     """Tencent Mingmou Image — Text to Image.
 
-    ``POST /api/cqt/generator/mingmou``
+    ``POST /api/octoway/generator/mingmou``
     """
 
-    D = Descriptor(id="mingmou-image/text-to-image", mode="async", method="POST", path="/api/cqt/generator/mingmou", query_path="/api/cqt/info/mingmou?id={id}", content_type="application/json")
+    D = Descriptor(id="mingmou-image/text-to-image", mode="async", method="POST", path="/api/octoway/generator/mingmou", query_path="/api/octoway/info/mingmou?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1516,10 +1516,10 @@ class MingmouImageTextToImage(TaskCapability):
 class MingmouImageToVideo(TaskCapability):
     """Tencent Mingmou — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/mingmou``
+    ``POST /api/octoway/generator/mingmou``
     """
 
-    D = Descriptor(id="mingmou/image-to-video", mode="async", method="POST", path="/api/cqt/generator/mingmou", query_path="/api/cqt/info/mingmou?id={id}", content_type="application/json")
+    D = Descriptor(id="mingmou/image-to-video", mode="async", method="POST", path="/api/octoway/generator/mingmou", query_path="/api/octoway/info/mingmou?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1566,10 +1566,10 @@ class MingmouImageToVideo(TaskCapability):
 class MingmouTextToVideo(TaskCapability):
     """Tencent Mingmou — Text to Video.
 
-    ``POST /api/cqt/generator/mingmou``
+    ``POST /api/octoway/generator/mingmou``
     """
 
-    D = Descriptor(id="mingmou/text-to-video", mode="async", method="POST", path="/api/cqt/generator/mingmou", query_path="/api/cqt/info/mingmou?id={id}", content_type="application/json")
+    D = Descriptor(id="mingmou/text-to-video", mode="async", method="POST", path="/api/octoway/generator/mingmou", query_path="/api/octoway/info/mingmou?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1614,10 +1614,10 @@ class MingmouTextToVideo(TaskCapability):
 class MinimaxMusicMusic(TaskCapability):
     """MiniMax Music — Generate Music.
 
-    ``POST /api/cqt/generator/minimax-music``
+    ``POST /api/octoway/generator/minimax-music``
     """
 
-    D = Descriptor(id="minimax-music/music", mode="async", method="POST", path="/api/cqt/generator/minimax-music", query_path="/api/cqt/info/minimax-music?id={id}", content_type="application/json")
+    D = Descriptor(id="minimax-music/music", mode="async", method="POST", path="/api/octoway/generator/minimax-music", query_path="/api/octoway/info/minimax-music?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, lyrics: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1868,10 +1868,10 @@ class MinimaxTextToVideo(TaskCapability):
 class MjTextToImage(TaskCapability):
     """Midjourney — Text to Image.
 
-    ``POST /api/cqt/generator/mj``
+    ``POST /api/octoway/generator/mj``
     """
 
-    D = Descriptor(id="mj/text-to-image", mode="async", method="POST", path="/api/cqt/generator/mj", query_path="/api/cqt/info/mj?id={id}", content_type="application/json")
+    D = Descriptor(id="mj/text-to-image", mode="async", method="POST", path="/api/octoway/generator/mj", query_path="/api/octoway/info/mj?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1906,10 +1906,10 @@ class MjTextToImage(TaskCapability):
 class MurekaMusic(TaskCapability):
     """Mureka Music — Generate Music.
 
-    ``POST /api/cqt/generator/mureka``
+    ``POST /api/octoway/generator/mureka``
     """
 
-    D = Descriptor(id="mureka/music", mode="async", method="POST", path="/api/cqt/generator/mureka", query_path="/api/cqt/info/mureka?id={id}", content_type="application/json")
+    D = Descriptor(id="mureka/music", mode="async", method="POST", path="/api/octoway/generator/mureka", query_path="/api/octoway/info/mureka?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, lyrics: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -1938,10 +1938,10 @@ class MurekaMusic(TaskCapability):
 class NanoImageToImage(TaskCapability):
     """Nano Banana — Image to Image.
 
-    ``POST /api/cqt/generator/nano``
+    ``POST /api/octoway/generator/nano``
     """
 
-    D = Descriptor(id="nano/image-to-image", mode="async", method="POST", path="/api/cqt/generator/nano", query_path="/api/cqt/info/nano?id={id}", content_type="application/json")
+    D = Descriptor(id="nano/image-to-image", mode="async", method="POST", path="/api/octoway/generator/nano", query_path="/api/octoway/info/nano?id={id}", content_type="application/json")
 
     def submit(self, *, model: Optional[str] = None, prompt: str, filesUrl: List[str], numImages: Optional[int] = None, aspectRatio: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2013,10 +2013,10 @@ class NanoSyncCallMultipart(DirectCapability):
 class NanoTextToImage(TaskCapability):
     """Nano Banana — Text to Image.
 
-    ``POST /api/cqt/generator/nano``
+    ``POST /api/octoway/generator/nano``
     """
 
-    D = Descriptor(id="nano/text-to-image", mode="async", method="POST", path="/api/cqt/generator/nano", query_path="/api/cqt/info/nano?id={id}", content_type="application/json")
+    D = Descriptor(id="nano/text-to-image", mode="async", method="POST", path="/api/octoway/generator/nano", query_path="/api/octoway/info/nano?id={id}", content_type="application/json")
 
     def submit(self, *, model: Optional[str] = None, prompt: str, numImages: Optional[int] = None, aspectRatio: Optional[str] = None, resolution: Optional[str] = None, outputFormat: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2051,10 +2051,10 @@ class NanoTextToImage(TaskCapability):
 class PixverseImageToVideo(TaskCapability):
     """PixVerse — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/pixverse``
+    ``POST /api/octoway/generator/pixverse``
     """
 
-    D = Descriptor(id="pixverse/image-to-video", mode="async", method="POST", path="/api/cqt/generator/pixverse", query_path="/api/cqt/info/pixverse?id={id}", content_type="application/json")
+    D = Descriptor(id="pixverse/image-to-video", mode="async", method="POST", path="/api/octoway/generator/pixverse", query_path="/api/octoway/info/pixverse?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2103,10 +2103,10 @@ class PixverseImageToVideo(TaskCapability):
 class PixverseTextToVideo(TaskCapability):
     """PixVerse — Text to Video.
 
-    ``POST /api/cqt/generator/pixverse``
+    ``POST /api/octoway/generator/pixverse``
     """
 
-    D = Descriptor(id="pixverse/text-to-video", mode="async", method="POST", path="/api/cqt/generator/pixverse", query_path="/api/cqt/info/pixverse?id={id}", content_type="application/json")
+    D = Descriptor(id="pixverse/text-to-video", mode="async", method="POST", path="/api/octoway/generator/pixverse", query_path="/api/octoway/info/pixverse?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2153,10 +2153,10 @@ class PixverseTextToVideo(TaskCapability):
 class QwenAsrFastRecognition(TaskCapability):
     """Qwen ASR — Fast Recognition (Text).
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-asr/fast-recognition", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-asr/fast-recognition", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, audioUrl: str, duration: int, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2187,10 +2187,10 @@ class QwenAsrFastRecognition(TaskCapability):
 class QwenAsrFileTranscription(TaskCapability):
     """Qwen ASR — File Transcription.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-asr/file-transcription", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-asr/file-transcription", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, audioUrl: str, duration: int, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2221,10 +2221,10 @@ class QwenAsrFileTranscription(TaskCapability):
 class QwenVideoImageToVideo(TaskCapability):
     """Qwen Video — Image to Video.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-video/image-to-video", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-video/image-to-video", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, imageUrls: List[str], lastFrameUrl: Optional[str] = None, prompt: Optional[str] = None, duration: Optional[int] = None, aspectRatio: Optional[str] = None, audio: Optional[bool] = None, audioUrl: Optional[str] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2265,10 +2265,10 @@ class QwenVideoImageToVideo(TaskCapability):
 class QwenVideoReferenceToVideo(TaskCapability):
     """Qwen Video — Reference to Video.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-video/reference-to-video", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-video/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, imageUrls: List[str], prompt: Optional[str] = None, duration: Optional[int] = None, aspectRatio: Optional[str] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2303,10 +2303,10 @@ class QwenVideoReferenceToVideo(TaskCapability):
 class QwenVideoTextToVideo(TaskCapability):
     """Qwen Video — Text to Video.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-video/text-to-video", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-video/text-to-video", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, duration: Optional[int] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, promptExtend: Optional[bool] = None, audioUrl: Optional[str] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2345,10 +2345,10 @@ class QwenVideoTextToVideo(TaskCapability):
 class QwenVideoVideoEdit(TaskCapability):
     """Qwen Video — Video Editing.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-video/video-edit", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-video/video-edit", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, aspectRatio: Optional[str] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2383,10 +2383,10 @@ class QwenVideoVideoEdit(TaskCapability):
 class QwenImageEdit(TaskCapability):
     """Qwen Image — Image Editing.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen/image-edit", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen/image-edit", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, imageUrls: List[str], aspectRatio: Optional[str] = None, numImages: Optional[int] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2421,10 +2421,10 @@ class QwenImageEdit(TaskCapability):
 class QwenTextToImage(TaskCapability):
     """Qwen Image — Text to Image.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen/text-to-image", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen/text-to-image", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, numImages: Optional[int] = None, negativePrompt: Optional[str] = None, promptExtend: Optional[bool] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2461,10 +2461,10 @@ class QwenTextToImage(TaskCapability):
 class Seedance2Frames(TaskCapability):
     """Seedance 2 — First/Last Frame Video.
 
-    ``POST /api/cqt/generator/seedance2``
+    ``POST /api/octoway/generator/seedance2``
     """
 
-    D = Descriptor(id="seedance2/frames", mode="async", method="POST", path="/api/cqt/generator/seedance2", query_path="/api/cqt/info/seedance2?id={id}", content_type="application/json")
+    D = Descriptor(id="seedance2/frames", mode="async", method="POST", path="/api/octoway/generator/seedance2", query_path="/api/octoway/info/seedance2?id={id}", content_type="application/json")
 
     def submit(self, *, model: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, prompt: Optional[str] = None, seconds: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2501,10 +2501,10 @@ class Seedance2Frames(TaskCapability):
 class Seedance2ImageToVideo(TaskCapability):
     """Seedance 2 — Image to Video.
 
-    ``POST /api/cqt/generator/seedance2``
+    ``POST /api/octoway/generator/seedance2``
     """
 
-    D = Descriptor(id="seedance2/image-to-video", mode="async", method="POST", path="/api/cqt/generator/seedance2", query_path="/api/cqt/info/seedance2?id={id}", content_type="application/json")
+    D = Descriptor(id="seedance2/image-to-video", mode="async", method="POST", path="/api/octoway/generator/seedance2", query_path="/api/octoway/info/seedance2?id={id}", content_type="application/json")
 
     def submit(self, *, model: Optional[str] = None, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, seconds: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2539,10 +2539,10 @@ class Seedance2ImageToVideo(TaskCapability):
 class Seedance2Seedance10(TaskCapability):
     """Seedance 2 — Seedance 1.0 (Text / Image).
 
-    ``POST /api/cqt/generator/seedance2``
+    ``POST /api/octoway/generator/seedance2``
     """
 
-    D = Descriptor(id="seedance2/seedance-1.0", mode="async", method="POST", path="/api/cqt/generator/seedance2", query_path="/api/cqt/info/seedance2?id={id}", content_type="application/json")
+    D = Descriptor(id="seedance2/seedance-1.0", mode="async", method="POST", path="/api/octoway/generator/seedance2", query_path="/api/octoway/info/seedance2?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, seconds: Optional[int] = None, resolution: Optional[str] = None, ratio: Optional[str] = None, imageUrls: Optional[List[Any]] = None, firstFrameUrl: Optional[str] = None, lastFrameUrl: Optional[str] = None, seed: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2583,10 +2583,10 @@ class Seedance2Seedance10(TaskCapability):
 class Seedance2TextToVideo(TaskCapability):
     """Seedance 2 — Text to Video.
 
-    ``POST /api/cqt/generator/seedance2``
+    ``POST /api/octoway/generator/seedance2``
     """
 
-    D = Descriptor(id="seedance2/text-to-video", mode="async", method="POST", path="/api/cqt/generator/seedance2", query_path="/api/cqt/info/seedance2?id={id}", content_type="application/json")
+    D = Descriptor(id="seedance2/text-to-video", mode="async", method="POST", path="/api/octoway/generator/seedance2", query_path="/api/octoway/info/seedance2?id={id}", content_type="application/json")
 
     def submit(self, *, model: Optional[str] = None, prompt: str, seconds: Optional[int] = None, resolution: Optional[str] = None, ratio: Optional[str] = None, size: Optional[str] = None, generateAudio: Optional[bool] = None, seed: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2625,10 +2625,10 @@ class Seedance2TextToVideo(TaskCapability):
 class SeedreamImageToImage(TaskCapability):
     """Seedream — Reference to Image.
 
-    ``POST /api/cqt/generator/seedream``
+    ``POST /api/octoway/generator/seedream``
     """
 
-    D = Descriptor(id="seedream/image-to-image", mode="async", method="POST", path="/api/cqt/generator/seedream", query_path="/api/cqt/info/seedream?id={id}", content_type="application/json")
+    D = Descriptor(id="seedream/image-to-image", mode="async", method="POST", path="/api/octoway/generator/seedream", query_path="/api/octoway/info/seedream?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: List[Any], resolution: Optional[str] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2667,10 +2667,10 @@ class SeedreamImageToImage(TaskCapability):
 class SeedreamTextToImage(TaskCapability):
     """Seedream — Text to Image.
 
-    ``POST /api/cqt/generator/seedream``
+    ``POST /api/octoway/generator/seedream``
     """
 
-    D = Descriptor(id="seedream/text-to-image", mode="async", method="POST", path="/api/cqt/generator/seedream", query_path="/api/cqt/info/seedream?id={id}", content_type="application/json")
+    D = Descriptor(id="seedream/text-to-image", mode="async", method="POST", path="/api/octoway/generator/seedream", query_path="/api/octoway/info/seedream?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2707,10 +2707,10 @@ class SeedreamTextToImage(TaskCapability):
 class SoraImageToImage(TaskCapability):
     """GPT-Image — Image to Image.
 
-    ``POST /api/cqt/generator/gpt-image``
+    ``POST /api/octoway/generator/gpt-image``
     """
 
-    D = Descriptor(id="sora/image-to-image", mode="async", method="POST", path="/api/cqt/generator/gpt-image", query_path="/api/cqt/info/gpt-image?id={id}", content_type="application/json")
+    D = Descriptor(id="sora/image-to-image", mode="async", method="POST", path="/api/octoway/generator/gpt-image", query_path="/api/octoway/info/gpt-image?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, filesUrl: List[str], size: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2803,10 +2803,10 @@ class SoraSyncCallVariations(DirectCapability):
 class SoraTextToImage(TaskCapability):
     """GPT-Image — Text to Image.
 
-    ``POST /api/cqt/generator/gpt-image``
+    ``POST /api/octoway/generator/gpt-image``
     """
 
-    D = Descriptor(id="sora/text-to-image", mode="async", method="POST", path="/api/cqt/generator/gpt-image", query_path="/api/cqt/info/gpt-image?id={id}", content_type="application/json")
+    D = Descriptor(id="sora/text-to-image", mode="async", method="POST", path="/api/octoway/generator/gpt-image", query_path="/api/octoway/info/gpt-image?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, size: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2835,10 +2835,10 @@ class SoraTextToImage(TaskCapability):
 class Sora2ImageToVideo(TaskCapability):
     """Sora 2 — Image to Video.
 
-    ``POST /api/cqt/generator/sora2``
+    ``POST /api/octoway/generator/sora2``
     """
 
-    D = Descriptor(id="sora2/image-to-video", mode="async", method="POST", path="/api/cqt/generator/sora2", query_path="/api/cqt/info/sora2?id={id}", content_type="application/json")
+    D = Descriptor(id="sora2/image-to-video", mode="async", method="POST", path="/api/octoway/generator/sora2", query_path="/api/octoway/info/sora2?id={id}", content_type="application/json")
 
     def submit(self, *, model: Optional[str] = None, prompt: str, url: str, aspectRatio: Optional[str] = None, duration: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2871,10 +2871,10 @@ class Sora2ImageToVideo(TaskCapability):
 class Sora2TextToVideo(TaskCapability):
     """Sora 2 — Text to Video.
 
-    ``POST /api/cqt/generator/sora2``
+    ``POST /api/octoway/generator/sora2``
     """
 
-    D = Descriptor(id="sora2/text-to-video", mode="async", method="POST", path="/api/cqt/generator/sora2", query_path="/api/cqt/info/sora2?id={id}", content_type="application/json")
+    D = Descriptor(id="sora2/text-to-video", mode="async", method="POST", path="/api/octoway/generator/sora2", query_path="/api/octoway/info/sora2?id={id}", content_type="application/json")
 
     def submit(self, *, model: Optional[str] = None, prompt: str, aspectRatio: Optional[str] = None, duration: Optional[int] = None, size: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2907,10 +2907,10 @@ class Sora2TextToVideo(TaskCapability):
 class SunoAddInstrumental(TaskCapability):
     """Suno — Add Instrumental.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/add-instrumental", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="add_instrumental")
+    D = Descriptor(id="suno/add-instrumental", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="add_instrumental")
 
     def submit(self, *, model: str, clipId: str, rangeStartS: float, rangeEndS: float, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2941,10 +2941,10 @@ class SunoAddInstrumental(TaskCapability):
 class SunoAddVocals(TaskCapability):
     """Suno — Add Vocals.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/add-vocals", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="add_vocals")
+    D = Descriptor(id="suno/add-vocals", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="add_vocals")
 
     def submit(self, *, model: str, clipId: str, rangeStartS: float, rangeEndS: float, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -2975,10 +2975,10 @@ class SunoAddVocals(TaskCapability):
 class SunoAdjustSpeed(TaskCapability):
     """Suno — Adjust Speed.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/adjust-speed", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="adjustSpeed")
+    D = Descriptor(id="suno/adjust-speed", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="adjustSpeed")
 
     def submit(self, *, clipId: str, speedMultiplier: float, keepPitch: Optional[bool] = None, title: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3009,10 +3009,10 @@ class SunoAdjustSpeed(TaskCapability):
 class SunoAudioCrop(TaskCapability):
     """Suno — Crop.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/audio-crop", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="audioCrop")
+    D = Descriptor(id="suno/audio-crop", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="audioCrop")
 
     def submit(self, *, clipId: str, cropStartS: float, cropEndS: float, isCropRemove: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3043,10 +3043,10 @@ class SunoAudioCrop(TaskCapability):
 class SunoAudioFade(TaskCapability):
     """Suno — Fade In / Out.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/audio-fade", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="audioFade")
+    D = Descriptor(id="suno/audio-fade", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="audioFade")
 
     def submit(self, *, clipId: str, fadeInTime: Optional[float] = None, fadeOutTime: Optional[float] = None, title: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3077,10 +3077,10 @@ class SunoAudioFade(TaskCapability):
 class SunoCover(TaskCapability):
     """Suno — Cover.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/cover", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="cover")
+    D = Descriptor(id="suno/cover", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="cover")
 
     def submit(self, *, model: str, clipId: str, customMode: Optional[bool] = None, prompt: Optional[str] = None, tags: Optional[str] = None, title: Optional[str] = None, vocalGender: Optional[Literal["m", "f"]] = None, makeInstrumental: Optional[bool] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3129,10 +3129,10 @@ class SunoCover(TaskCapability):
 class SunoCreate(TaskCapability):
     """Suno — Create New Music.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/create", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="create")
+    D = Descriptor(id="suno/create", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="create")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, tags: Optional[str] = None, title: Optional[str] = None, customMode: Optional[bool] = None, negativeTags: Optional[Union[str, List[Any]]] = None, vocalGender: Optional[Literal["m", "f"]] = None, makeInstrumental: Optional[bool] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3181,10 +3181,10 @@ class SunoCreate(TaskCapability):
 class SunoCustomModel(TaskCapability):
     """Suno — Custom Model.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/custom-model", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="customModel")
+    D = Descriptor(id="suno/custom-model", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="customModel")
 
     def submit(self, *, audioUrl: List[str], name: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3211,10 +3211,10 @@ class SunoCustomModel(TaskCapability):
 class SunoDownload(DirectCapability):
     """Suno — Song Download.
 
-    ``POST /api/cqt/v2/suno/download``
+    ``POST /api/octoway/v2/suno/download``
     """
 
-    D = Descriptor(id="suno/download", mode="sync", method="POST", path="/api/cqt/v2/suno/download", content_type="application/json", task="download")
+    D = Descriptor(id="suno/download", mode="sync", method="POST", path="/api/octoway/v2/suno/download", content_type="application/json", task="download")
 
     def run(self, *, clipId: Optional[str] = None, url: Optional[str] = None, taskId: Optional[str] = None, clipIndex: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Any:
         """Send the request and return the result directly (no polling).
@@ -3222,7 +3222,7 @@ class SunoDownload(DirectCapability):
         Args:
             clipId: Song clip ID. Exactly one of clipId / url / taskId is required (if several are sent, priority is clipId > url > taskId)
             url: Suno song page URL, e.g. https://suno.com/song/<clipId>; the ID is extracted automatically (one of the three)
-            taskId: One of your suno task IDs (the one returned on submit and used with GET /api/cqt/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used
+            taskId: One of your suno task IDs (the one returned on submit and used with GET /api/octoway/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used
             clipIndex: Used with taskId: a generation task usually yields 2 songs — pick which one (0-based, default 0). One call downloads one song; if out of range, the error tells you how many songs the task actually has
         """
         return self._run(clean({"clipId": clipId, "url": url, "taskId": taskId, "clipIndex": clipIndex}, extra), request_options)
@@ -3231,10 +3231,10 @@ class SunoDownload(DirectCapability):
 class SunoExport(TaskCapability):
     """Suno — Export MP4 / WAV / Timeline / Downbeats.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/export", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="mp4")
+    D = Descriptor(id="suno/export", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="mp4")
 
     def submit(self, *, clipId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3259,10 +3259,10 @@ class SunoExport(TaskCapability):
 class SunoExtend(TaskCapability):
     """Suno — Extend Song.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/extend", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="extend")
+    D = Descriptor(id="suno/extend", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="extend")
 
     def submit(self, *, model: str, clipId: str, continueAt: Optional[float] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3301,10 +3301,10 @@ class SunoExtend(TaskCapability):
 class SunoGenStemAll(TaskCapability):
     """Suno — Get Instrument Stems (MIDI).
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/gen-stem-all", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="gen_stem_all")
+    D = Descriptor(id="suno/gen-stem-all", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="gen_stem_all")
 
     def submit(self, *, clipId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3329,10 +3329,10 @@ class SunoGenStemAll(TaskCapability):
 class SunoGenStemTwo(TaskCapability):
     """Suno — Vocal + Instrumental Split.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/gen-stem-two", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="gen_stem_two")
+    D = Descriptor(id="suno/gen-stem-two", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="gen_stem_two")
 
     def submit(self, *, clipId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3357,10 +3357,10 @@ class SunoGenStemTwo(TaskCapability):
 class SunoImageGenerate(TaskCapability):
     """Suno — Cover Image.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/image-generate", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="imageGenerate")
+    D = Descriptor(id="suno/image-generate", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="imageGenerate")
 
     def submit(self, *, prompt: str, imageGenCategory: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3387,10 +3387,10 @@ class SunoImageGenerate(TaskCapability):
 class SunoInspiration(TaskCapability):
     """Suno — Generate from Inspiration.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/inspiration", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="inspiration")
+    D = Descriptor(id="suno/inspiration", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="inspiration")
 
     def submit(self, *, model: str, playlistId: str, prompt: Optional[str] = None, personaId: Optional[str] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3429,10 +3429,10 @@ class SunoInspiration(TaskCapability):
 class SunoLyrics(TaskCapability):
     """Suno — Generate Lyrics.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/lyrics", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="lyrics")
+    D = Descriptor(id="suno/lyrics", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="lyrics")
 
     def submit(self, *, prompt: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3457,10 +3457,10 @@ class SunoLyrics(TaskCapability):
 class SunoMashup(TaskCapability):
     """Suno — Mashup Two Songs.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/mashup", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="mashup")
+    D = Descriptor(id="suno/mashup", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="mashup")
 
     def submit(self, *, model: str, mashupClipIds: List[Any], request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3487,10 +3487,10 @@ class SunoMashup(TaskCapability):
 class SunoMashupLyrics(TaskCapability):
     """Suno — Merge Two Lyrics.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/mashup-lyrics", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="mashupLyrics")
+    D = Descriptor(id="suno/mashup-lyrics", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="mashupLyrics")
 
     def submit(self, *, lyricsA: str, lyricsB: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3517,10 +3517,10 @@ class SunoMashupLyrics(TaskCapability):
 class SunoMidi(TaskCapability):
     """Suno — MIDI Download.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/midi", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="mdi")
+    D = Descriptor(id="suno/midi", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="mdi")
 
     def submit(self, *, clipId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3545,10 +3545,10 @@ class SunoMidi(TaskCapability):
 class SunoPersona(TaskCapability):
     """Suno — Voice Persona.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/persona", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="persona")
+    D = Descriptor(id="suno/persona", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="persona")
 
     def submit(self, *, clipId: str, name: str, description: Optional[str] = None, is_public: Optional[bool] = None, persona_type: Optional[str] = None, vox_audio_id: Optional[str] = None, vocal_start_s: Optional[float] = None, vocal_end_s: Optional[float] = None, user_input_styles: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3589,10 +3589,10 @@ class SunoPersona(TaskCapability):
 class SunoPlaylistCreate(TaskCapability):
     """Suno — Create Inspiration Playlist.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/playlist-create", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="playlist_create")
+    D = Descriptor(id="suno/playlist-create", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="playlist_create")
 
     def submit(self, *, clipIds: List[Any], name: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3619,10 +3619,10 @@ class SunoPlaylistCreate(TaskCapability):
 class SunoRemaster(TaskCapability):
     """Suno — Remaster.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/remaster", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="remaster")
+    D = Descriptor(id="suno/remaster", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="remaster")
 
     def submit(self, *, clipId: str, modelName: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3649,10 +3649,10 @@ class SunoRemaster(TaskCapability):
 class SunoReplaceAuto(TaskCapability):
     """Suno — Replace & Auto-merge.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/replace-auto", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="replace_auto")
+    D = Descriptor(id="suno/replace-auto", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="replace_auto")
 
     def submit(self, *, taskId: str, clipId: str, rangeStartS: float, rangeEndS: float, infillLyrics: str, tags: Optional[str] = None, title: Optional[str] = None, infillType: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3691,10 +3691,10 @@ class SunoReplaceAuto(TaskCapability):
 class SunoReplaceMerge(TaskCapability):
     """Suno — Merge Clips.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/replace-merge", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="replace_merge")
+    D = Descriptor(id="suno/replace-merge", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="replace_merge")
 
     def submit(self, *, clipId: str, editSessionId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3721,10 +3721,10 @@ class SunoReplaceMerge(TaskCapability):
 class SunoReplaceSection(TaskCapability):
     """Suno — Replace Section.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/replace-section", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="replace_section")
+    D = Descriptor(id="suno/replace-section", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="replace_section")
 
     def submit(self, *, taskId: str, clipId: str, rangeStartS: float, rangeEndS: float, infillLyrics: str, tags: Optional[str] = None, title: Optional[str] = None, infillType: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3763,10 +3763,10 @@ class SunoReplaceSection(TaskCapability):
 class SunoSample(TaskCapability):
     """Suno — Sample.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/sample", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="sample")
+    D = Descriptor(id="suno/sample", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="sample")
 
     def submit(self, *, model: str, clipId: str, rangeStartS: float, rangeEndS: float, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3807,10 +3807,10 @@ class SunoSample(TaskCapability):
 class SunoSound(TaskCapability):
     """Suno — Generate Sound Effect.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/sound", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="sound")
+    D = Descriptor(id="suno/sound", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="sound")
 
     def submit(self, *, model: str, sound: Dict[str, Any], request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3837,10 +3837,10 @@ class SunoSound(TaskCapability):
 class SunoUpload(TaskCapability):
     """Suno — Upload Audio.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/upload", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="upload")
+    D = Descriptor(id="suno/upload", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="upload")
 
     def submit(self, *, audioUrl: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3865,10 +3865,10 @@ class SunoUpload(TaskCapability):
 class SunoUploadCover(TaskCapability):
     """Suno — Cover Uploaded Audio.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/upload-cover", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="upload_cover")
+    D = Descriptor(id="suno/upload-cover", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="upload_cover")
 
     def submit(self, *, model: str, audioUrl: str, customMode: Optional[bool] = None, prompt: Optional[str] = None, tags: Optional[str] = None, title: Optional[str] = None, vocalGender: Optional[Literal["m", "f"]] = None, makeInstrumental: Optional[bool] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3917,10 +3917,10 @@ class SunoUploadCover(TaskCapability):
 class SunoUploadExtend(TaskCapability):
     """Suno — Extend Uploaded Audio.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/upload-extend", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="upload_extend")
+    D = Descriptor(id="suno/upload-extend", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="upload_extend")
 
     def submit(self, *, model: str, audioUrl: str, continueAt: Optional[float] = None, customMode: Optional[bool] = None, prompt: Optional[str] = None, tags: Optional[str] = None, negativeTags: Optional[Union[str, List[Any]]] = None, title: Optional[str] = None, makeInstrumental: Optional[bool] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3971,10 +3971,10 @@ class SunoUploadExtend(TaskCapability):
 class SunoUpsampleTags(TaskCapability):
     """Suno — Enhance Tags.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/upsample-tags", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="upsample_tags")
+    D = Descriptor(id="suno/upsample-tags", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="upsample_tags")
 
     def submit(self, *, prompt: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -3999,10 +3999,10 @@ class SunoUpsampleTags(TaskCapability):
 class SunoUseStylesLyrics(TaskCapability):
     """Suno — Reuse Style with New Lyrics.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/use-styles-lyrics", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="use_styles_lyrics")
+    D = Descriptor(id="suno/use-styles-lyrics", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="use_styles_lyrics")
 
     def submit(self, *, model: str, clipId: str, prompt: str, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4041,10 +4041,10 @@ class SunoUseStylesLyrics(TaskCapability):
 class SunoVideoStandalone(TaskCapability):
     """Suno — Standalone Video.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/video-standalone", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="videoStandaloneGenerate")
+    D = Descriptor(id="suno/video-standalone", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="videoStandaloneGenerate")
 
     def submit(self, *, prompt: str, duration: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4071,10 +4071,10 @@ class SunoVideoStandalone(TaskCapability):
 class SunoVoicePersonaComplete(TaskCapability):
     """Suno — Voice Persona ②: Complete.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/voice-persona-complete", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="voicePersona_complete")
+    D = Descriptor(id="suno/voice-persona-complete", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="voicePersona_complete")
 
     def submit(self, *, taskId: str, verificationAudioUrl: str, name: str, description: Optional[str] = None, isPublic: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4107,10 +4107,10 @@ class SunoVoicePersonaComplete(TaskCapability):
 class SunoVoicePersonaInit(TaskCapability):
     """Suno — Voice Persona ①: Init.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/voice-persona-init", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="voicePersona_init")
+    D = Descriptor(id="suno/voice-persona-init", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="voicePersona_init")
 
     def submit(self, *, voiceAudioUrl: str, language: str, vocalStartS: Optional[float] = None, vocalEndS: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4166,10 +4166,10 @@ class TtsSynthesize(DirectCapability):
 class VeoFast(TaskCapability):
     """Google Veo — Text to Video (Fast).
 
-    ``POST /api/cqt/generator/veo``
+    ``POST /api/octoway/generator/veo``
     """
 
-    D = Descriptor(id="veo/fast", mode="async", method="POST", path="/api/cqt/generator/veo", query_path="/api/cqt/info/veo?id={id}", content_type="application/json")
+    D = Descriptor(id="veo/fast", mode="async", method="POST", path="/api/octoway/generator/veo", query_path="/api/octoway/info/veo?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, duration: Optional[int] = None, hd: Optional[bool] = None, enableTranslation: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4204,10 +4204,10 @@ class VeoFast(TaskCapability):
 class VeoFrames(TaskCapability):
     """Google Veo — First/Last Frame Video.
 
-    ``POST /api/cqt/generator/veo``
+    ``POST /api/octoway/generator/veo``
     """
 
-    D = Descriptor(id="veo/frames", mode="async", method="POST", path="/api/cqt/generator/veo", query_path="/api/cqt/info/veo?id={id}", content_type="application/json")
+    D = Descriptor(id="veo/frames", mode="async", method="POST", path="/api/octoway/generator/veo", query_path="/api/octoway/info/veo?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, firstFrameUrl: str, lastFrameUrl: str, prompt: Optional[str] = None, duration: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4240,10 +4240,10 @@ class VeoFrames(TaskCapability):
 class VeoImageToVideo(TaskCapability):
     """Google Veo — Image to Video.
 
-    ``POST /api/cqt/generator/veo``
+    ``POST /api/octoway/generator/veo``
     """
 
-    D = Descriptor(id="veo/image-to-video", mode="async", method="POST", path="/api/cqt/generator/veo", query_path="/api/cqt/info/veo?id={id}", content_type="application/json")
+    D = Descriptor(id="veo/image-to-video", mode="async", method="POST", path="/api/octoway/generator/veo", query_path="/api/octoway/info/veo?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, imageUrls: List[str], prompt: Optional[str] = None, aspectRatio: Optional[str] = None, duration: Optional[int] = None, enableTranslation: Optional[bool] = None, enableExtendImg: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4280,10 +4280,10 @@ class VeoImageToVideo(TaskCapability):
 class VeoTextToVideo(TaskCapability):
     """Google Veo — Text to Video (Standard).
 
-    ``POST /api/cqt/generator/veo``
+    ``POST /api/octoway/generator/veo``
     """
 
-    D = Descriptor(id="veo/text-to-video", mode="async", method="POST", path="/api/cqt/generator/veo", query_path="/api/cqt/info/veo?id={id}", content_type="application/json")
+    D = Descriptor(id="veo/text-to-video", mode="async", method="POST", path="/api/octoway/generator/veo", query_path="/api/octoway/info/veo?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, duration: Optional[int] = None, hd: Optional[bool] = None, enableTranslation: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4318,10 +4318,10 @@ class VeoTextToVideo(TaskCapability):
 class ViduImageImageToImage(TaskCapability):
     """Vidu Image — Reference to Image.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu-image/image-to-image", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu-image/image-to-image", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: List[Any], resolution: Optional[str] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4360,10 +4360,10 @@ class ViduImageImageToImage(TaskCapability):
 class ViduImageTextToImage(TaskCapability):
     """Vidu Image — Text to Image.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu-image/text-to-image", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu-image/text-to-image", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4400,10 +4400,10 @@ class ViduImageTextToImage(TaskCapability):
 class ViduImageToVideo(TaskCapability):
     """Vidu — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu/image-to-video", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu/image-to-video", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4450,10 +4450,10 @@ class ViduImageToVideo(TaskCapability):
 class ViduReferenceToVideo(TaskCapability):
     """Vidu — Reference to Video.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu/reference-to-video", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4500,10 +4500,10 @@ class ViduReferenceToVideo(TaskCapability):
 class ViduTextToVideo(TaskCapability):
     """Vidu — Text to Video.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu/text-to-video", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu/text-to-video", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4548,10 +4548,10 @@ class ViduTextToVideo(TaskCapability):
 class ViralCloneMotion(TaskCapability):
     """Viral Clone — Motion clone.
 
-    ``POST /api/cqt/generator/viralclone``
+    ``POST /api/octoway/generator/viralclone``
     """
 
-    D = Descriptor(id="viral-clone/motion", mode="async", method="POST", path="/api/cqt/generator/viralclone", query_path="/api/cqt/info/viralclone?id={id}", content_type="application/json")
+    D = Descriptor(id="viral-clone/motion", mode="async", method="POST", path="/api/octoway/generator/viralclone", query_path="/api/octoway/info/viralclone?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, cloneMode: Optional[str] = None, videoUrls: List[str], duration: float, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, productName: Optional[str] = None, productDescription: Optional[str] = None, personaImages: Optional[List[str]] = None, personaGender: Optional[str] = None, personaAge: Optional[str] = None, personaEthnicity: Optional[str] = None, personaBodyType: Optional[str] = None, outfitUrls: Optional[List[str]] = None, backgroundUrls: Optional[List[str]] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4608,10 +4608,10 @@ class ViralCloneMotion(TaskCapability):
 class ViralCloneScript(TaskCapability):
     """Viral Clone — Script clone.
 
-    ``POST /api/cqt/generator/viralclone``
+    ``POST /api/octoway/generator/viralclone``
     """
 
-    D = Descriptor(id="viral-clone/script", mode="async", method="POST", path="/api/cqt/generator/viralclone", query_path="/api/cqt/info/viralclone?id={id}", content_type="application/json")
+    D = Descriptor(id="viral-clone/script", mode="async", method="POST", path="/api/octoway/generator/viralclone", query_path="/api/octoway/info/viralclone?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, cloneMode: Optional[str] = None, videoUrls: List[str], imageUrls: List[str], duration: float, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, prompt: Optional[str] = None, productName: Optional[str] = None, productDescription: Optional[str] = None, personaImages: Optional[List[str]] = None, personaGender: Optional[str] = None, personaAge: Optional[str] = None, personaEthnicity: Optional[str] = None, personaBodyType: Optional[str] = None, language: Optional[str] = None, market: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4668,10 +4668,10 @@ class ViralCloneScript(TaskCapability):
 class VproImageToVideo(TaskCapability):
     """VPro Video — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/vpro``
+    ``POST /api/octoway/generator/vpro``
     """
 
-    D = Descriptor(id="vpro/image-to-video", mode="async", method="POST", path="/api/cqt/generator/vpro", query_path="/api/cqt/info/vpro?id={id}", content_type="application/json")
+    D = Descriptor(id="vpro/image-to-video", mode="async", method="POST", path="/api/octoway/generator/vpro", query_path="/api/octoway/info/vpro?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4718,10 +4718,10 @@ class VproImageToVideo(TaskCapability):
 class VproReferenceToVideo(TaskCapability):
     """VPro Video — Reference to Video.
 
-    ``POST /api/cqt/generator/vpro``
+    ``POST /api/octoway/generator/vpro``
     """
 
-    D = Descriptor(id="vpro/reference-to-video", mode="async", method="POST", path="/api/cqt/generator/vpro", query_path="/api/cqt/info/vpro?id={id}", content_type="application/json")
+    D = Descriptor(id="vpro/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/vpro", query_path="/api/octoway/info/vpro?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -4768,10 +4768,10 @@ class VproReferenceToVideo(TaskCapability):
 class VproTextToVideo(TaskCapability):
     """VPro Video — Text to Video.
 
-    ``POST /api/cqt/generator/vpro``
+    ``POST /api/octoway/generator/vpro``
     """
 
-    D = Descriptor(id="vpro/text-to-video", mode="async", method="POST", path="/api/cqt/generator/vpro", query_path="/api/cqt/info/vpro?id={id}", content_type="application/json")
+    D = Descriptor(id="vpro/text-to-video", mode="async", method="POST", path="/api/octoway/generator/vpro", query_path="/api/octoway/info/vpro?id={id}", content_type="application/json")
 
     def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
@@ -5125,10 +5125,10 @@ class CapabilityNamespaces:
 class AsyncElevenlabsSoundEffect(AsyncTaskCapability):
     """ElevenLabs SFX — Generate Sound Effect.
 
-    ``POST /api/cqt/generator/elevenlabs``
+    ``POST /api/octoway/generator/elevenlabs``
     """
 
-    D = Descriptor(id="elevenlabs/sound-effect", mode="async", method="POST", path="/api/cqt/generator/elevenlabs", query_path="/api/cqt/info/elevenlabs?id={id}", content_type="application/json")
+    D = Descriptor(id="elevenlabs/sound-effect", mode="async", method="POST", path="/api/octoway/generator/elevenlabs", query_path="/api/octoway/info/elevenlabs?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, duration: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -5795,10 +5795,10 @@ class AsyncFfmpegWatermark(AsyncTaskCapability):
 class AsyncGrokGrokImagineVideo(AsyncTaskCapability):
     """Grok Video — grok-imagine-video.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-imagine-video", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-imagine-video", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -5839,10 +5839,10 @@ class AsyncGrokGrokImagineVideo(AsyncTaskCapability):
 class AsyncGrokGrokImagineVideo15Preview(AsyncTaskCapability):
     """Grok Video — grok-imagine-video-1.5-preview.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-imagine-video-1.5-preview", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-imagine-video-1.5-preview", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -5883,10 +5883,10 @@ class AsyncGrokGrokImagineVideo15Preview(AsyncTaskCapability):
 class AsyncGrokGrokVideo15Max(AsyncTaskCapability):
     """Grok Video — grok-video-1.5-max.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-video-1.5-max", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-video-1.5-max", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -5927,10 +5927,10 @@ class AsyncGrokGrokVideo15Max(AsyncTaskCapability):
 class AsyncGrokGrokVideo15Pro(AsyncTaskCapability):
     """Grok Video — grok-video-1.5-pro.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-video-1.5-pro", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-video-1.5-pro", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -5971,10 +5971,10 @@ class AsyncGrokGrokVideo15Pro(AsyncTaskCapability):
 class AsyncGrokGrokVideo3Max(AsyncTaskCapability):
     """Grok Video — grok-video-3-max.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-video-3-max", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-video-3-max", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6015,10 +6015,10 @@ class AsyncGrokGrokVideo3Max(AsyncTaskCapability):
 class AsyncGrokGrokVideo3Pro(AsyncTaskCapability):
     """Grok Video — grok-video-3-pro.
 
-    ``POST /api/cqt/generator/grok``
+    ``POST /api/octoway/generator/grok``
     """
 
-    D = Descriptor(id="grok/grok-video-3-pro", mode="async", method="POST", path="/api/cqt/generator/grok", query_path="/api/cqt/info/grok?id={id}", content_type="application/json")
+    D = Descriptor(id="grok/grok-video-3-pro", mode="async", method="POST", path="/api/octoway/generator/grok", query_path="/api/octoway/info/grok?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, mode: Optional[str] = None, nsfwChecker: Optional[bool] = None, callBackUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6059,10 +6059,10 @@ class AsyncGrokGrokVideo3Pro(AsyncTaskCapability):
 class AsyncHunyuanImage3d(AsyncTaskCapability):
     """Tencent Hunyuan Image · 3D — 3D Model Generation.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan-image/3d", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan-image/3d", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, seed: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6093,10 +6093,10 @@ class AsyncHunyuanImage3d(AsyncTaskCapability):
 class AsyncHunyuanImageImageToImage(AsyncTaskCapability):
     """Tencent Hunyuan Image · 3D — Reference to Image.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan-image/image-to-image", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan-image/image-to-image", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: List[Any], aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6133,10 +6133,10 @@ class AsyncHunyuanImageImageToImage(AsyncTaskCapability):
 class AsyncHunyuanImagePanorama(AsyncTaskCapability):
     """Tencent Hunyuan Image · 3D — Panorama.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan-image/panorama", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan-image/panorama", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6169,10 +6169,10 @@ class AsyncHunyuanImagePanorama(AsyncTaskCapability):
 class AsyncHunyuanImageTextToImage(AsyncTaskCapability):
     """Tencent Hunyuan Image · 3D — Text to Image.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan-image/text-to-image", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan-image/text-to-image", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6207,10 +6207,10 @@ class AsyncHunyuanImageTextToImage(AsyncTaskCapability):
 class AsyncHunyuanImageToVideo(AsyncTaskCapability):
     """Tencent HunyuanVideo — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan/image-to-video", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan/image-to-video", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6257,10 +6257,10 @@ class AsyncHunyuanImageToVideo(AsyncTaskCapability):
 class AsyncHunyuanTextToVideo(AsyncTaskCapability):
     """Tencent HunyuanVideo — Text to Video.
 
-    ``POST /api/cqt/generator/hunyuan``
+    ``POST /api/octoway/generator/hunyuan``
     """
 
-    D = Descriptor(id="hunyuan/text-to-video", mode="async", method="POST", path="/api/cqt/generator/hunyuan", query_path="/api/cqt/info/hunyuan?id={id}", content_type="application/json")
+    D = Descriptor(id="hunyuan/text-to-video", mode="async", method="POST", path="/api/octoway/generator/hunyuan", query_path="/api/octoway/info/hunyuan?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6305,10 +6305,10 @@ class AsyncHunyuanTextToVideo(AsyncTaskCapability):
 class AsyncKlingImageImageToImage(AsyncTaskCapability):
     """Kling Image — Reference to Image.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling-image/image-to-image", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling-image/image-to-image", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: List[Any], resolution: Optional[str] = None, aspectRatio: Optional[str] = None, numImages: Optional[int] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6349,10 +6349,10 @@ class AsyncKlingImageImageToImage(AsyncTaskCapability):
 class AsyncKlingImageTextToImage(AsyncTaskCapability):
     """Kling Image — Text to Image.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling-image/text-to-image", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling-image/text-to-image", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, numImages: Optional[int] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6391,10 +6391,10 @@ class AsyncKlingImageTextToImage(AsyncTaskCapability):
 class AsyncKlingImageToVideo(AsyncTaskCapability):
     """Kling — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling/image-to-video", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling/image-to-video", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6443,10 +6443,10 @@ class AsyncKlingImageToVideo(AsyncTaskCapability):
 class AsyncKlingReferenceToVideo(AsyncTaskCapability):
     """Kling — Reference to Video.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling/reference-to-video", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, videoUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6497,10 +6497,10 @@ class AsyncKlingReferenceToVideo(AsyncTaskCapability):
 class AsyncKlingTextToVideo(AsyncTaskCapability):
     """Kling — Text to Video.
 
-    ``POST /api/cqt/generator/kling``
+    ``POST /api/octoway/generator/kling``
     """
 
-    D = Descriptor(id="kling/text-to-video", mode="async", method="POST", path="/api/cqt/generator/kling", query_path="/api/cqt/info/kling?id={id}", content_type="application/json")
+    D = Descriptor(id="kling/text-to-video", mode="async", method="POST", path="/api/octoway/generator/kling", query_path="/api/octoway/info/kling?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6547,10 +6547,10 @@ class AsyncKlingTextToVideo(AsyncTaskCapability):
 class AsyncLyriaMusic(AsyncTaskCapability):
     """Lyria Music — Generate Music.
 
-    ``POST /api/cqt/generator/lyria``
+    ``POST /api/octoway/generator/lyria``
     """
 
-    D = Descriptor(id="lyria/music", mode="async", method="POST", path="/api/cqt/generator/lyria", query_path="/api/cqt/info/lyria?id={id}", content_type="application/json")
+    D = Descriptor(id="lyria/music", mode="async", method="POST", path="/api/octoway/generator/lyria", query_path="/api/octoway/info/lyria?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, lyrics: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6579,10 +6579,10 @@ class AsyncLyriaMusic(AsyncTaskCapability):
 class AsyncMingmouImageTextToImage(AsyncTaskCapability):
     """Tencent Mingmou Image — Text to Image.
 
-    ``POST /api/cqt/generator/mingmou``
+    ``POST /api/octoway/generator/mingmou``
     """
 
-    D = Descriptor(id="mingmou-image/text-to-image", mode="async", method="POST", path="/api/cqt/generator/mingmou", query_path="/api/cqt/info/mingmou?id={id}", content_type="application/json")
+    D = Descriptor(id="mingmou-image/text-to-image", mode="async", method="POST", path="/api/octoway/generator/mingmou", query_path="/api/octoway/info/mingmou?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6617,10 +6617,10 @@ class AsyncMingmouImageTextToImage(AsyncTaskCapability):
 class AsyncMingmouImageToVideo(AsyncTaskCapability):
     """Tencent Mingmou — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/mingmou``
+    ``POST /api/octoway/generator/mingmou``
     """
 
-    D = Descriptor(id="mingmou/image-to-video", mode="async", method="POST", path="/api/cqt/generator/mingmou", query_path="/api/cqt/info/mingmou?id={id}", content_type="application/json")
+    D = Descriptor(id="mingmou/image-to-video", mode="async", method="POST", path="/api/octoway/generator/mingmou", query_path="/api/octoway/info/mingmou?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6667,10 +6667,10 @@ class AsyncMingmouImageToVideo(AsyncTaskCapability):
 class AsyncMingmouTextToVideo(AsyncTaskCapability):
     """Tencent Mingmou — Text to Video.
 
-    ``POST /api/cqt/generator/mingmou``
+    ``POST /api/octoway/generator/mingmou``
     """
 
-    D = Descriptor(id="mingmou/text-to-video", mode="async", method="POST", path="/api/cqt/generator/mingmou", query_path="/api/cqt/info/mingmou?id={id}", content_type="application/json")
+    D = Descriptor(id="mingmou/text-to-video", mode="async", method="POST", path="/api/octoway/generator/mingmou", query_path="/api/octoway/info/mingmou?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6715,10 +6715,10 @@ class AsyncMingmouTextToVideo(AsyncTaskCapability):
 class AsyncMinimaxMusicMusic(AsyncTaskCapability):
     """MiniMax Music — Generate Music.
 
-    ``POST /api/cqt/generator/minimax-music``
+    ``POST /api/octoway/generator/minimax-music``
     """
 
-    D = Descriptor(id="minimax-music/music", mode="async", method="POST", path="/api/cqt/generator/minimax-music", query_path="/api/cqt/info/minimax-music?id={id}", content_type="application/json")
+    D = Descriptor(id="minimax-music/music", mode="async", method="POST", path="/api/octoway/generator/minimax-music", query_path="/api/octoway/info/minimax-music?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, lyrics: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -6969,10 +6969,10 @@ class AsyncMinimaxTextToVideo(AsyncTaskCapability):
 class AsyncMjTextToImage(AsyncTaskCapability):
     """Midjourney — Text to Image.
 
-    ``POST /api/cqt/generator/mj``
+    ``POST /api/octoway/generator/mj``
     """
 
-    D = Descriptor(id="mj/text-to-image", mode="async", method="POST", path="/api/cqt/generator/mj", query_path="/api/cqt/info/mj?id={id}", content_type="application/json")
+    D = Descriptor(id="mj/text-to-image", mode="async", method="POST", path="/api/octoway/generator/mj", query_path="/api/octoway/info/mj?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7007,10 +7007,10 @@ class AsyncMjTextToImage(AsyncTaskCapability):
 class AsyncMurekaMusic(AsyncTaskCapability):
     """Mureka Music — Generate Music.
 
-    ``POST /api/cqt/generator/mureka``
+    ``POST /api/octoway/generator/mureka``
     """
 
-    D = Descriptor(id="mureka/music", mode="async", method="POST", path="/api/cqt/generator/mureka", query_path="/api/cqt/info/mureka?id={id}", content_type="application/json")
+    D = Descriptor(id="mureka/music", mode="async", method="POST", path="/api/octoway/generator/mureka", query_path="/api/octoway/info/mureka?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, lyrics: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7039,10 +7039,10 @@ class AsyncMurekaMusic(AsyncTaskCapability):
 class AsyncNanoImageToImage(AsyncTaskCapability):
     """Nano Banana — Image to Image.
 
-    ``POST /api/cqt/generator/nano``
+    ``POST /api/octoway/generator/nano``
     """
 
-    D = Descriptor(id="nano/image-to-image", mode="async", method="POST", path="/api/cqt/generator/nano", query_path="/api/cqt/info/nano?id={id}", content_type="application/json")
+    D = Descriptor(id="nano/image-to-image", mode="async", method="POST", path="/api/octoway/generator/nano", query_path="/api/octoway/info/nano?id={id}", content_type="application/json")
 
     async def submit(self, *, model: Optional[str] = None, prompt: str, filesUrl: List[str], numImages: Optional[int] = None, aspectRatio: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7114,10 +7114,10 @@ class AsyncNanoSyncCallMultipart(AsyncDirectCapability):
 class AsyncNanoTextToImage(AsyncTaskCapability):
     """Nano Banana — Text to Image.
 
-    ``POST /api/cqt/generator/nano``
+    ``POST /api/octoway/generator/nano``
     """
 
-    D = Descriptor(id="nano/text-to-image", mode="async", method="POST", path="/api/cqt/generator/nano", query_path="/api/cqt/info/nano?id={id}", content_type="application/json")
+    D = Descriptor(id="nano/text-to-image", mode="async", method="POST", path="/api/octoway/generator/nano", query_path="/api/octoway/info/nano?id={id}", content_type="application/json")
 
     async def submit(self, *, model: Optional[str] = None, prompt: str, numImages: Optional[int] = None, aspectRatio: Optional[str] = None, resolution: Optional[str] = None, outputFormat: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7152,10 +7152,10 @@ class AsyncNanoTextToImage(AsyncTaskCapability):
 class AsyncPixverseImageToVideo(AsyncTaskCapability):
     """PixVerse — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/pixverse``
+    ``POST /api/octoway/generator/pixverse``
     """
 
-    D = Descriptor(id="pixverse/image-to-video", mode="async", method="POST", path="/api/cqt/generator/pixverse", query_path="/api/cqt/info/pixverse?id={id}", content_type="application/json")
+    D = Descriptor(id="pixverse/image-to-video", mode="async", method="POST", path="/api/octoway/generator/pixverse", query_path="/api/octoway/info/pixverse?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7204,10 +7204,10 @@ class AsyncPixverseImageToVideo(AsyncTaskCapability):
 class AsyncPixverseTextToVideo(AsyncTaskCapability):
     """PixVerse — Text to Video.
 
-    ``POST /api/cqt/generator/pixverse``
+    ``POST /api/octoway/generator/pixverse``
     """
 
-    D = Descriptor(id="pixverse/text-to-video", mode="async", method="POST", path="/api/cqt/generator/pixverse", query_path="/api/cqt/info/pixverse?id={id}", content_type="application/json")
+    D = Descriptor(id="pixverse/text-to-video", mode="async", method="POST", path="/api/octoway/generator/pixverse", query_path="/api/octoway/info/pixverse?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7254,10 +7254,10 @@ class AsyncPixverseTextToVideo(AsyncTaskCapability):
 class AsyncQwenAsrFastRecognition(AsyncTaskCapability):
     """Qwen ASR — Fast Recognition (Text).
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-asr/fast-recognition", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-asr/fast-recognition", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, audioUrl: str, duration: int, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7288,10 +7288,10 @@ class AsyncQwenAsrFastRecognition(AsyncTaskCapability):
 class AsyncQwenAsrFileTranscription(AsyncTaskCapability):
     """Qwen ASR — File Transcription.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-asr/file-transcription", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-asr/file-transcription", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, audioUrl: str, duration: int, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7322,10 +7322,10 @@ class AsyncQwenAsrFileTranscription(AsyncTaskCapability):
 class AsyncQwenVideoImageToVideo(AsyncTaskCapability):
     """Qwen Video — Image to Video.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-video/image-to-video", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-video/image-to-video", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, imageUrls: List[str], lastFrameUrl: Optional[str] = None, prompt: Optional[str] = None, duration: Optional[int] = None, aspectRatio: Optional[str] = None, audio: Optional[bool] = None, audioUrl: Optional[str] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7366,10 +7366,10 @@ class AsyncQwenVideoImageToVideo(AsyncTaskCapability):
 class AsyncQwenVideoReferenceToVideo(AsyncTaskCapability):
     """Qwen Video — Reference to Video.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-video/reference-to-video", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-video/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, imageUrls: List[str], prompt: Optional[str] = None, duration: Optional[int] = None, aspectRatio: Optional[str] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7404,10 +7404,10 @@ class AsyncQwenVideoReferenceToVideo(AsyncTaskCapability):
 class AsyncQwenVideoTextToVideo(AsyncTaskCapability):
     """Qwen Video — Text to Video.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-video/text-to-video", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-video/text-to-video", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, duration: Optional[int] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, promptExtend: Optional[bool] = None, audioUrl: Optional[str] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7446,10 +7446,10 @@ class AsyncQwenVideoTextToVideo(AsyncTaskCapability):
 class AsyncQwenVideoVideoEdit(AsyncTaskCapability):
     """Qwen Video — Video Editing.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen-video/video-edit", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen-video/video-edit", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, imageUrls: Optional[List[str]] = None, duration: Optional[int] = None, aspectRatio: Optional[str] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7484,10 +7484,10 @@ class AsyncQwenVideoVideoEdit(AsyncTaskCapability):
 class AsyncQwenImageEdit(AsyncTaskCapability):
     """Qwen Image — Image Editing.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen/image-edit", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen/image-edit", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, imageUrls: List[str], aspectRatio: Optional[str] = None, numImages: Optional[int] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7522,10 +7522,10 @@ class AsyncQwenImageEdit(AsyncTaskCapability):
 class AsyncQwenTextToImage(AsyncTaskCapability):
     """Qwen Image — Text to Image.
 
-    ``POST /api/cqt/generator/qwen``
+    ``POST /api/octoway/generator/qwen``
     """
 
-    D = Descriptor(id="qwen/text-to-image", mode="async", method="POST", path="/api/cqt/generator/qwen", query_path="/api/cqt/info/qwen?id={id}", content_type="application/json")
+    D = Descriptor(id="qwen/text-to-image", mode="async", method="POST", path="/api/octoway/generator/qwen", query_path="/api/octoway/info/qwen?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, numImages: Optional[int] = None, negativePrompt: Optional[str] = None, promptExtend: Optional[bool] = None, webhookUrl: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7562,10 +7562,10 @@ class AsyncQwenTextToImage(AsyncTaskCapability):
 class AsyncSeedance2Frames(AsyncTaskCapability):
     """Seedance 2 — First/Last Frame Video.
 
-    ``POST /api/cqt/generator/seedance2``
+    ``POST /api/octoway/generator/seedance2``
     """
 
-    D = Descriptor(id="seedance2/frames", mode="async", method="POST", path="/api/cqt/generator/seedance2", query_path="/api/cqt/info/seedance2?id={id}", content_type="application/json")
+    D = Descriptor(id="seedance2/frames", mode="async", method="POST", path="/api/octoway/generator/seedance2", query_path="/api/octoway/info/seedance2?id={id}", content_type="application/json")
 
     async def submit(self, *, model: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, prompt: Optional[str] = None, seconds: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7602,10 +7602,10 @@ class AsyncSeedance2Frames(AsyncTaskCapability):
 class AsyncSeedance2ImageToVideo(AsyncTaskCapability):
     """Seedance 2 — Image to Video.
 
-    ``POST /api/cqt/generator/seedance2``
+    ``POST /api/octoway/generator/seedance2``
     """
 
-    D = Descriptor(id="seedance2/image-to-video", mode="async", method="POST", path="/api/cqt/generator/seedance2", query_path="/api/cqt/info/seedance2?id={id}", content_type="application/json")
+    D = Descriptor(id="seedance2/image-to-video", mode="async", method="POST", path="/api/octoway/generator/seedance2", query_path="/api/octoway/info/seedance2?id={id}", content_type="application/json")
 
     async def submit(self, *, model: Optional[str] = None, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, seconds: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7640,10 +7640,10 @@ class AsyncSeedance2ImageToVideo(AsyncTaskCapability):
 class AsyncSeedance2Seedance10(AsyncTaskCapability):
     """Seedance 2 — Seedance 1.0 (Text / Image).
 
-    ``POST /api/cqt/generator/seedance2``
+    ``POST /api/octoway/generator/seedance2``
     """
 
-    D = Descriptor(id="seedance2/seedance-1.0", mode="async", method="POST", path="/api/cqt/generator/seedance2", query_path="/api/cqt/info/seedance2?id={id}", content_type="application/json")
+    D = Descriptor(id="seedance2/seedance-1.0", mode="async", method="POST", path="/api/octoway/generator/seedance2", query_path="/api/octoway/info/seedance2?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, seconds: Optional[int] = None, resolution: Optional[str] = None, ratio: Optional[str] = None, imageUrls: Optional[List[Any]] = None, firstFrameUrl: Optional[str] = None, lastFrameUrl: Optional[str] = None, seed: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7684,10 +7684,10 @@ class AsyncSeedance2Seedance10(AsyncTaskCapability):
 class AsyncSeedance2TextToVideo(AsyncTaskCapability):
     """Seedance 2 — Text to Video.
 
-    ``POST /api/cqt/generator/seedance2``
+    ``POST /api/octoway/generator/seedance2``
     """
 
-    D = Descriptor(id="seedance2/text-to-video", mode="async", method="POST", path="/api/cqt/generator/seedance2", query_path="/api/cqt/info/seedance2?id={id}", content_type="application/json")
+    D = Descriptor(id="seedance2/text-to-video", mode="async", method="POST", path="/api/octoway/generator/seedance2", query_path="/api/octoway/info/seedance2?id={id}", content_type="application/json")
 
     async def submit(self, *, model: Optional[str] = None, prompt: str, seconds: Optional[int] = None, resolution: Optional[str] = None, ratio: Optional[str] = None, size: Optional[str] = None, generateAudio: Optional[bool] = None, seed: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7726,10 +7726,10 @@ class AsyncSeedance2TextToVideo(AsyncTaskCapability):
 class AsyncSeedreamImageToImage(AsyncTaskCapability):
     """Seedream — Reference to Image.
 
-    ``POST /api/cqt/generator/seedream``
+    ``POST /api/octoway/generator/seedream``
     """
 
-    D = Descriptor(id="seedream/image-to-image", mode="async", method="POST", path="/api/cqt/generator/seedream", query_path="/api/cqt/info/seedream?id={id}", content_type="application/json")
+    D = Descriptor(id="seedream/image-to-image", mode="async", method="POST", path="/api/octoway/generator/seedream", query_path="/api/octoway/info/seedream?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: List[Any], resolution: Optional[str] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7768,10 +7768,10 @@ class AsyncSeedreamImageToImage(AsyncTaskCapability):
 class AsyncSeedreamTextToImage(AsyncTaskCapability):
     """Seedream — Text to Image.
 
-    ``POST /api/cqt/generator/seedream``
+    ``POST /api/octoway/generator/seedream``
     """
 
-    D = Descriptor(id="seedream/text-to-image", mode="async", method="POST", path="/api/cqt/generator/seedream", query_path="/api/cqt/info/seedream?id={id}", content_type="application/json")
+    D = Descriptor(id="seedream/text-to-image", mode="async", method="POST", path="/api/octoway/generator/seedream", query_path="/api/octoway/info/seedream?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7808,10 +7808,10 @@ class AsyncSeedreamTextToImage(AsyncTaskCapability):
 class AsyncSoraImageToImage(AsyncTaskCapability):
     """GPT-Image — Image to Image.
 
-    ``POST /api/cqt/generator/gpt-image``
+    ``POST /api/octoway/generator/gpt-image``
     """
 
-    D = Descriptor(id="sora/image-to-image", mode="async", method="POST", path="/api/cqt/generator/gpt-image", query_path="/api/cqt/info/gpt-image?id={id}", content_type="application/json")
+    D = Descriptor(id="sora/image-to-image", mode="async", method="POST", path="/api/octoway/generator/gpt-image", query_path="/api/octoway/info/gpt-image?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, filesUrl: List[str], size: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7904,10 +7904,10 @@ class AsyncSoraSyncCallVariations(AsyncDirectCapability):
 class AsyncSoraTextToImage(AsyncTaskCapability):
     """GPT-Image — Text to Image.
 
-    ``POST /api/cqt/generator/gpt-image``
+    ``POST /api/octoway/generator/gpt-image``
     """
 
-    D = Descriptor(id="sora/text-to-image", mode="async", method="POST", path="/api/cqt/generator/gpt-image", query_path="/api/cqt/info/gpt-image?id={id}", content_type="application/json")
+    D = Descriptor(id="sora/text-to-image", mode="async", method="POST", path="/api/octoway/generator/gpt-image", query_path="/api/octoway/info/gpt-image?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, size: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7936,10 +7936,10 @@ class AsyncSoraTextToImage(AsyncTaskCapability):
 class AsyncSora2ImageToVideo(AsyncTaskCapability):
     """Sora 2 — Image to Video.
 
-    ``POST /api/cqt/generator/sora2``
+    ``POST /api/octoway/generator/sora2``
     """
 
-    D = Descriptor(id="sora2/image-to-video", mode="async", method="POST", path="/api/cqt/generator/sora2", query_path="/api/cqt/info/sora2?id={id}", content_type="application/json")
+    D = Descriptor(id="sora2/image-to-video", mode="async", method="POST", path="/api/octoway/generator/sora2", query_path="/api/octoway/info/sora2?id={id}", content_type="application/json")
 
     async def submit(self, *, model: Optional[str] = None, prompt: str, url: str, aspectRatio: Optional[str] = None, duration: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -7972,10 +7972,10 @@ class AsyncSora2ImageToVideo(AsyncTaskCapability):
 class AsyncSora2TextToVideo(AsyncTaskCapability):
     """Sora 2 — Text to Video.
 
-    ``POST /api/cqt/generator/sora2``
+    ``POST /api/octoway/generator/sora2``
     """
 
-    D = Descriptor(id="sora2/text-to-video", mode="async", method="POST", path="/api/cqt/generator/sora2", query_path="/api/cqt/info/sora2?id={id}", content_type="application/json")
+    D = Descriptor(id="sora2/text-to-video", mode="async", method="POST", path="/api/octoway/generator/sora2", query_path="/api/octoway/info/sora2?id={id}", content_type="application/json")
 
     async def submit(self, *, model: Optional[str] = None, prompt: str, aspectRatio: Optional[str] = None, duration: Optional[int] = None, size: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8008,10 +8008,10 @@ class AsyncSora2TextToVideo(AsyncTaskCapability):
 class AsyncSunoAddInstrumental(AsyncTaskCapability):
     """Suno — Add Instrumental.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/add-instrumental", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="add_instrumental")
+    D = Descriptor(id="suno/add-instrumental", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="add_instrumental")
 
     async def submit(self, *, model: str, clipId: str, rangeStartS: float, rangeEndS: float, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8042,10 +8042,10 @@ class AsyncSunoAddInstrumental(AsyncTaskCapability):
 class AsyncSunoAddVocals(AsyncTaskCapability):
     """Suno — Add Vocals.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/add-vocals", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="add_vocals")
+    D = Descriptor(id="suno/add-vocals", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="add_vocals")
 
     async def submit(self, *, model: str, clipId: str, rangeStartS: float, rangeEndS: float, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8076,10 +8076,10 @@ class AsyncSunoAddVocals(AsyncTaskCapability):
 class AsyncSunoAdjustSpeed(AsyncTaskCapability):
     """Suno — Adjust Speed.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/adjust-speed", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="adjustSpeed")
+    D = Descriptor(id="suno/adjust-speed", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="adjustSpeed")
 
     async def submit(self, *, clipId: str, speedMultiplier: float, keepPitch: Optional[bool] = None, title: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8110,10 +8110,10 @@ class AsyncSunoAdjustSpeed(AsyncTaskCapability):
 class AsyncSunoAudioCrop(AsyncTaskCapability):
     """Suno — Crop.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/audio-crop", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="audioCrop")
+    D = Descriptor(id="suno/audio-crop", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="audioCrop")
 
     async def submit(self, *, clipId: str, cropStartS: float, cropEndS: float, isCropRemove: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8144,10 +8144,10 @@ class AsyncSunoAudioCrop(AsyncTaskCapability):
 class AsyncSunoAudioFade(AsyncTaskCapability):
     """Suno — Fade In / Out.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/audio-fade", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="audioFade")
+    D = Descriptor(id="suno/audio-fade", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="audioFade")
 
     async def submit(self, *, clipId: str, fadeInTime: Optional[float] = None, fadeOutTime: Optional[float] = None, title: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8178,10 +8178,10 @@ class AsyncSunoAudioFade(AsyncTaskCapability):
 class AsyncSunoCover(AsyncTaskCapability):
     """Suno — Cover.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/cover", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="cover")
+    D = Descriptor(id="suno/cover", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="cover")
 
     async def submit(self, *, model: str, clipId: str, customMode: Optional[bool] = None, prompt: Optional[str] = None, tags: Optional[str] = None, title: Optional[str] = None, vocalGender: Optional[Literal["m", "f"]] = None, makeInstrumental: Optional[bool] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8230,10 +8230,10 @@ class AsyncSunoCover(AsyncTaskCapability):
 class AsyncSunoCreate(AsyncTaskCapability):
     """Suno — Create New Music.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/create", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="create")
+    D = Descriptor(id="suno/create", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="create")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, tags: Optional[str] = None, title: Optional[str] = None, customMode: Optional[bool] = None, negativeTags: Optional[Union[str, List[Any]]] = None, vocalGender: Optional[Literal["m", "f"]] = None, makeInstrumental: Optional[bool] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8282,10 +8282,10 @@ class AsyncSunoCreate(AsyncTaskCapability):
 class AsyncSunoCustomModel(AsyncTaskCapability):
     """Suno — Custom Model.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/custom-model", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="customModel")
+    D = Descriptor(id="suno/custom-model", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="customModel")
 
     async def submit(self, *, audioUrl: List[str], name: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8312,10 +8312,10 @@ class AsyncSunoCustomModel(AsyncTaskCapability):
 class AsyncSunoDownload(AsyncDirectCapability):
     """Suno — Song Download.
 
-    ``POST /api/cqt/v2/suno/download``
+    ``POST /api/octoway/v2/suno/download``
     """
 
-    D = Descriptor(id="suno/download", mode="sync", method="POST", path="/api/cqt/v2/suno/download", content_type="application/json", task="download")
+    D = Descriptor(id="suno/download", mode="sync", method="POST", path="/api/octoway/v2/suno/download", content_type="application/json", task="download")
 
     async def run(self, *, clipId: Optional[str] = None, url: Optional[str] = None, taskId: Optional[str] = None, clipIndex: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Any:
         """Send the request and return the result directly (no polling).
@@ -8323,7 +8323,7 @@ class AsyncSunoDownload(AsyncDirectCapability):
         Args:
             clipId: Song clip ID. Exactly one of clipId / url / taskId is required (if several are sent, priority is clipId > url > taskId)
             url: Suno song page URL, e.g. https://suno.com/song/<clipId>; the ID is extracted automatically (one of the three)
-            taskId: One of your suno task IDs (the one returned on submit and used with GET /api/cqt/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used
+            taskId: One of your suno task IDs (the one returned on submit and used with GET /api/octoway/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used
             clipIndex: Used with taskId: a generation task usually yields 2 songs — pick which one (0-based, default 0). One call downloads one song; if out of range, the error tells you how many songs the task actually has
         """
         return await self._run(clean({"clipId": clipId, "url": url, "taskId": taskId, "clipIndex": clipIndex}, extra), request_options)
@@ -8332,10 +8332,10 @@ class AsyncSunoDownload(AsyncDirectCapability):
 class AsyncSunoExport(AsyncTaskCapability):
     """Suno — Export MP4 / WAV / Timeline / Downbeats.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/export", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="mp4")
+    D = Descriptor(id="suno/export", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="mp4")
 
     async def submit(self, *, clipId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8360,10 +8360,10 @@ class AsyncSunoExport(AsyncTaskCapability):
 class AsyncSunoExtend(AsyncTaskCapability):
     """Suno — Extend Song.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/extend", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="extend")
+    D = Descriptor(id="suno/extend", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="extend")
 
     async def submit(self, *, model: str, clipId: str, continueAt: Optional[float] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8402,10 +8402,10 @@ class AsyncSunoExtend(AsyncTaskCapability):
 class AsyncSunoGenStemAll(AsyncTaskCapability):
     """Suno — Get Instrument Stems (MIDI).
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/gen-stem-all", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="gen_stem_all")
+    D = Descriptor(id="suno/gen-stem-all", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="gen_stem_all")
 
     async def submit(self, *, clipId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8430,10 +8430,10 @@ class AsyncSunoGenStemAll(AsyncTaskCapability):
 class AsyncSunoGenStemTwo(AsyncTaskCapability):
     """Suno — Vocal + Instrumental Split.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/gen-stem-two", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="gen_stem_two")
+    D = Descriptor(id="suno/gen-stem-two", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="gen_stem_two")
 
     async def submit(self, *, clipId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8458,10 +8458,10 @@ class AsyncSunoGenStemTwo(AsyncTaskCapability):
 class AsyncSunoImageGenerate(AsyncTaskCapability):
     """Suno — Cover Image.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/image-generate", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="imageGenerate")
+    D = Descriptor(id="suno/image-generate", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="imageGenerate")
 
     async def submit(self, *, prompt: str, imageGenCategory: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8488,10 +8488,10 @@ class AsyncSunoImageGenerate(AsyncTaskCapability):
 class AsyncSunoInspiration(AsyncTaskCapability):
     """Suno — Generate from Inspiration.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/inspiration", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="inspiration")
+    D = Descriptor(id="suno/inspiration", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="inspiration")
 
     async def submit(self, *, model: str, playlistId: str, prompt: Optional[str] = None, personaId: Optional[str] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8530,10 +8530,10 @@ class AsyncSunoInspiration(AsyncTaskCapability):
 class AsyncSunoLyrics(AsyncTaskCapability):
     """Suno — Generate Lyrics.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/lyrics", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="lyrics")
+    D = Descriptor(id="suno/lyrics", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="lyrics")
 
     async def submit(self, *, prompt: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8558,10 +8558,10 @@ class AsyncSunoLyrics(AsyncTaskCapability):
 class AsyncSunoMashup(AsyncTaskCapability):
     """Suno — Mashup Two Songs.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/mashup", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="mashup")
+    D = Descriptor(id="suno/mashup", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="mashup")
 
     async def submit(self, *, model: str, mashupClipIds: List[Any], request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8588,10 +8588,10 @@ class AsyncSunoMashup(AsyncTaskCapability):
 class AsyncSunoMashupLyrics(AsyncTaskCapability):
     """Suno — Merge Two Lyrics.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/mashup-lyrics", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="mashupLyrics")
+    D = Descriptor(id="suno/mashup-lyrics", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="mashupLyrics")
 
     async def submit(self, *, lyricsA: str, lyricsB: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8618,10 +8618,10 @@ class AsyncSunoMashupLyrics(AsyncTaskCapability):
 class AsyncSunoMidi(AsyncTaskCapability):
     """Suno — MIDI Download.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/midi", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="mdi")
+    D = Descriptor(id="suno/midi", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="mdi")
 
     async def submit(self, *, clipId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8646,10 +8646,10 @@ class AsyncSunoMidi(AsyncTaskCapability):
 class AsyncSunoPersona(AsyncTaskCapability):
     """Suno — Voice Persona.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/persona", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="persona")
+    D = Descriptor(id="suno/persona", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="persona")
 
     async def submit(self, *, clipId: str, name: str, description: Optional[str] = None, is_public: Optional[bool] = None, persona_type: Optional[str] = None, vox_audio_id: Optional[str] = None, vocal_start_s: Optional[float] = None, vocal_end_s: Optional[float] = None, user_input_styles: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8690,10 +8690,10 @@ class AsyncSunoPersona(AsyncTaskCapability):
 class AsyncSunoPlaylistCreate(AsyncTaskCapability):
     """Suno — Create Inspiration Playlist.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/playlist-create", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="playlist_create")
+    D = Descriptor(id="suno/playlist-create", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="playlist_create")
 
     async def submit(self, *, clipIds: List[Any], name: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8720,10 +8720,10 @@ class AsyncSunoPlaylistCreate(AsyncTaskCapability):
 class AsyncSunoRemaster(AsyncTaskCapability):
     """Suno — Remaster.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/remaster", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="remaster")
+    D = Descriptor(id="suno/remaster", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="remaster")
 
     async def submit(self, *, clipId: str, modelName: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8750,10 +8750,10 @@ class AsyncSunoRemaster(AsyncTaskCapability):
 class AsyncSunoReplaceAuto(AsyncTaskCapability):
     """Suno — Replace & Auto-merge.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/replace-auto", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="replace_auto")
+    D = Descriptor(id="suno/replace-auto", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="replace_auto")
 
     async def submit(self, *, taskId: str, clipId: str, rangeStartS: float, rangeEndS: float, infillLyrics: str, tags: Optional[str] = None, title: Optional[str] = None, infillType: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8792,10 +8792,10 @@ class AsyncSunoReplaceAuto(AsyncTaskCapability):
 class AsyncSunoReplaceMerge(AsyncTaskCapability):
     """Suno — Merge Clips.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/replace-merge", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="replace_merge")
+    D = Descriptor(id="suno/replace-merge", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="replace_merge")
 
     async def submit(self, *, clipId: str, editSessionId: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8822,10 +8822,10 @@ class AsyncSunoReplaceMerge(AsyncTaskCapability):
 class AsyncSunoReplaceSection(AsyncTaskCapability):
     """Suno — Replace Section.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/replace-section", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="replace_section")
+    D = Descriptor(id="suno/replace-section", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="replace_section")
 
     async def submit(self, *, taskId: str, clipId: str, rangeStartS: float, rangeEndS: float, infillLyrics: str, tags: Optional[str] = None, title: Optional[str] = None, infillType: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8864,10 +8864,10 @@ class AsyncSunoReplaceSection(AsyncTaskCapability):
 class AsyncSunoSample(AsyncTaskCapability):
     """Suno — Sample.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/sample", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="sample")
+    D = Descriptor(id="suno/sample", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="sample")
 
     async def submit(self, *, model: str, clipId: str, rangeStartS: float, rangeEndS: float, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8908,10 +8908,10 @@ class AsyncSunoSample(AsyncTaskCapability):
 class AsyncSunoSound(AsyncTaskCapability):
     """Suno — Generate Sound Effect.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/sound", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="sound")
+    D = Descriptor(id="suno/sound", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="sound")
 
     async def submit(self, *, model: str, sound: Dict[str, Any], request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8938,10 +8938,10 @@ class AsyncSunoSound(AsyncTaskCapability):
 class AsyncSunoUpload(AsyncTaskCapability):
     """Suno — Upload Audio.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/upload", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="upload")
+    D = Descriptor(id="suno/upload", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="upload")
 
     async def submit(self, *, audioUrl: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -8966,10 +8966,10 @@ class AsyncSunoUpload(AsyncTaskCapability):
 class AsyncSunoUploadCover(AsyncTaskCapability):
     """Suno — Cover Uploaded Audio.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/upload-cover", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="upload_cover")
+    D = Descriptor(id="suno/upload-cover", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="upload_cover")
 
     async def submit(self, *, model: str, audioUrl: str, customMode: Optional[bool] = None, prompt: Optional[str] = None, tags: Optional[str] = None, title: Optional[str] = None, vocalGender: Optional[Literal["m", "f"]] = None, makeInstrumental: Optional[bool] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9018,10 +9018,10 @@ class AsyncSunoUploadCover(AsyncTaskCapability):
 class AsyncSunoUploadExtend(AsyncTaskCapability):
     """Suno — Extend Uploaded Audio.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/upload-extend", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="upload_extend")
+    D = Descriptor(id="suno/upload-extend", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="upload_extend")
 
     async def submit(self, *, model: str, audioUrl: str, continueAt: Optional[float] = None, customMode: Optional[bool] = None, prompt: Optional[str] = None, tags: Optional[str] = None, negativeTags: Optional[Union[str, List[Any]]] = None, title: Optional[str] = None, makeInstrumental: Optional[bool] = None, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9072,10 +9072,10 @@ class AsyncSunoUploadExtend(AsyncTaskCapability):
 class AsyncSunoUpsampleTags(AsyncTaskCapability):
     """Suno — Enhance Tags.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/upsample-tags", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="upsample_tags")
+    D = Descriptor(id="suno/upsample-tags", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="upsample_tags")
 
     async def submit(self, *, prompt: str, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9100,10 +9100,10 @@ class AsyncSunoUpsampleTags(AsyncTaskCapability):
 class AsyncSunoUseStylesLyrics(AsyncTaskCapability):
     """Suno — Reuse Style with New Lyrics.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/use-styles-lyrics", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="use_styles_lyrics")
+    D = Descriptor(id="suno/use-styles-lyrics", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="use_styles_lyrics")
 
     async def submit(self, *, model: str, clipId: str, prompt: str, styleWeight: Optional[float] = None, audioWeight: Optional[float] = None, weirdnessConstraint: Optional[float] = None, personaId: Optional[str] = None, artistClipId: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9142,10 +9142,10 @@ class AsyncSunoUseStylesLyrics(AsyncTaskCapability):
 class AsyncSunoVideoStandalone(AsyncTaskCapability):
     """Suno — Standalone Video.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/video-standalone", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="videoStandaloneGenerate")
+    D = Descriptor(id="suno/video-standalone", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="videoStandaloneGenerate")
 
     async def submit(self, *, prompt: str, duration: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9172,10 +9172,10 @@ class AsyncSunoVideoStandalone(AsyncTaskCapability):
 class AsyncSunoVoicePersonaComplete(AsyncTaskCapability):
     """Suno — Voice Persona ②: Complete.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/voice-persona-complete", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="voicePersona_complete")
+    D = Descriptor(id="suno/voice-persona-complete", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="voicePersona_complete")
 
     async def submit(self, *, taskId: str, verificationAudioUrl: str, name: str, description: Optional[str] = None, isPublic: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9208,10 +9208,10 @@ class AsyncSunoVoicePersonaComplete(AsyncTaskCapability):
 class AsyncSunoVoicePersonaInit(AsyncTaskCapability):
     """Suno — Voice Persona ①: Init.
 
-    ``POST /api/cqt/generator/suno``
+    ``POST /api/octoway/generator/suno``
     """
 
-    D = Descriptor(id="suno/voice-persona-init", mode="async", method="POST", path="/api/cqt/generator/suno", query_path="/api/cqt/info/suno?id={id}", content_type="application/json", task="voicePersona_init")
+    D = Descriptor(id="suno/voice-persona-init", mode="async", method="POST", path="/api/octoway/generator/suno", query_path="/api/octoway/info/suno?id={id}", content_type="application/json", task="voicePersona_init")
 
     async def submit(self, *, voiceAudioUrl: str, language: str, vocalStartS: Optional[float] = None, vocalEndS: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9267,10 +9267,10 @@ class AsyncTtsSynthesize(AsyncDirectCapability):
 class AsyncVeoFast(AsyncTaskCapability):
     """Google Veo — Text to Video (Fast).
 
-    ``POST /api/cqt/generator/veo``
+    ``POST /api/octoway/generator/veo``
     """
 
-    D = Descriptor(id="veo/fast", mode="async", method="POST", path="/api/cqt/generator/veo", query_path="/api/cqt/info/veo?id={id}", content_type="application/json")
+    D = Descriptor(id="veo/fast", mode="async", method="POST", path="/api/octoway/generator/veo", query_path="/api/octoway/info/veo?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, duration: Optional[int] = None, hd: Optional[bool] = None, enableTranslation: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9305,10 +9305,10 @@ class AsyncVeoFast(AsyncTaskCapability):
 class AsyncVeoFrames(AsyncTaskCapability):
     """Google Veo — First/Last Frame Video.
 
-    ``POST /api/cqt/generator/veo``
+    ``POST /api/octoway/generator/veo``
     """
 
-    D = Descriptor(id="veo/frames", mode="async", method="POST", path="/api/cqt/generator/veo", query_path="/api/cqt/info/veo?id={id}", content_type="application/json")
+    D = Descriptor(id="veo/frames", mode="async", method="POST", path="/api/octoway/generator/veo", query_path="/api/octoway/info/veo?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, firstFrameUrl: str, lastFrameUrl: str, prompt: Optional[str] = None, duration: Optional[int] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9341,10 +9341,10 @@ class AsyncVeoFrames(AsyncTaskCapability):
 class AsyncVeoImageToVideo(AsyncTaskCapability):
     """Google Veo — Image to Video.
 
-    ``POST /api/cqt/generator/veo``
+    ``POST /api/octoway/generator/veo``
     """
 
-    D = Descriptor(id="veo/image-to-video", mode="async", method="POST", path="/api/cqt/generator/veo", query_path="/api/cqt/info/veo?id={id}", content_type="application/json")
+    D = Descriptor(id="veo/image-to-video", mode="async", method="POST", path="/api/octoway/generator/veo", query_path="/api/octoway/info/veo?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, imageUrls: List[str], prompt: Optional[str] = None, aspectRatio: Optional[str] = None, duration: Optional[int] = None, enableTranslation: Optional[bool] = None, enableExtendImg: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9381,10 +9381,10 @@ class AsyncVeoImageToVideo(AsyncTaskCapability):
 class AsyncVeoTextToVideo(AsyncTaskCapability):
     """Google Veo — Text to Video (Standard).
 
-    ``POST /api/cqt/generator/veo``
+    ``POST /api/octoway/generator/veo``
     """
 
-    D = Descriptor(id="veo/text-to-video", mode="async", method="POST", path="/api/cqt/generator/veo", query_path="/api/cqt/info/veo?id={id}", content_type="application/json")
+    D = Descriptor(id="veo/text-to-video", mode="async", method="POST", path="/api/octoway/generator/veo", query_path="/api/octoway/info/veo?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, aspectRatio: Optional[str] = None, duration: Optional[int] = None, hd: Optional[bool] = None, enableTranslation: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9419,10 +9419,10 @@ class AsyncVeoTextToVideo(AsyncTaskCapability):
 class AsyncViduImageImageToImage(AsyncTaskCapability):
     """Vidu Image — Reference to Image.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu-image/image-to-image", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu-image/image-to-image", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: List[Any], resolution: Optional[str] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9461,10 +9461,10 @@ class AsyncViduImageImageToImage(AsyncTaskCapability):
 class AsyncViduImageTextToImage(AsyncTaskCapability):
     """Vidu Image — Text to Image.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu-image/text-to-image", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu-image/text-to-image", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, negativePrompt: Optional[str] = None, seed: Optional[int] = None, enhancePrompt: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9501,10 +9501,10 @@ class AsyncViduImageTextToImage(AsyncTaskCapability):
 class AsyncViduImageToVideo(AsyncTaskCapability):
     """Vidu — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu/image-to-video", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu/image-to-video", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9551,10 +9551,10 @@ class AsyncViduImageToVideo(AsyncTaskCapability):
 class AsyncViduReferenceToVideo(AsyncTaskCapability):
     """Vidu — Reference to Video.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu/reference-to-video", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9601,10 +9601,10 @@ class AsyncViduReferenceToVideo(AsyncTaskCapability):
 class AsyncViduTextToVideo(AsyncTaskCapability):
     """Vidu — Text to Video.
 
-    ``POST /api/cqt/generator/vidu``
+    ``POST /api/octoway/generator/vidu``
     """
 
-    D = Descriptor(id="vidu/text-to-video", mode="async", method="POST", path="/api/cqt/generator/vidu", query_path="/api/cqt/info/vidu?id={id}", content_type="application/json")
+    D = Descriptor(id="vidu/text-to-video", mode="async", method="POST", path="/api/octoway/generator/vidu", query_path="/api/octoway/info/vidu?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9649,10 +9649,10 @@ class AsyncViduTextToVideo(AsyncTaskCapability):
 class AsyncViralCloneMotion(AsyncTaskCapability):
     """Viral Clone — Motion clone.
 
-    ``POST /api/cqt/generator/viralclone``
+    ``POST /api/octoway/generator/viralclone``
     """
 
-    D = Descriptor(id="viral-clone/motion", mode="async", method="POST", path="/api/cqt/generator/viralclone", query_path="/api/cqt/info/viralclone?id={id}", content_type="application/json")
+    D = Descriptor(id="viral-clone/motion", mode="async", method="POST", path="/api/octoway/generator/viralclone", query_path="/api/octoway/info/viralclone?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, cloneMode: Optional[str] = None, videoUrls: List[str], duration: float, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, prompt: Optional[str] = None, imageUrls: Optional[List[str]] = None, productName: Optional[str] = None, productDescription: Optional[str] = None, personaImages: Optional[List[str]] = None, personaGender: Optional[str] = None, personaAge: Optional[str] = None, personaEthnicity: Optional[str] = None, personaBodyType: Optional[str] = None, outfitUrls: Optional[List[str]] = None, backgroundUrls: Optional[List[str]] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9709,10 +9709,10 @@ class AsyncViralCloneMotion(AsyncTaskCapability):
 class AsyncViralCloneScript(AsyncTaskCapability):
     """Viral Clone — Script clone.
 
-    ``POST /api/cqt/generator/viralclone``
+    ``POST /api/octoway/generator/viralclone``
     """
 
-    D = Descriptor(id="viral-clone/script", mode="async", method="POST", path="/api/cqt/generator/viralclone", query_path="/api/cqt/info/viralclone?id={id}", content_type="application/json")
+    D = Descriptor(id="viral-clone/script", mode="async", method="POST", path="/api/octoway/generator/viralclone", query_path="/api/octoway/info/viralclone?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, cloneMode: Optional[str] = None, videoUrls: List[str], imageUrls: List[str], duration: float, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, prompt: Optional[str] = None, productName: Optional[str] = None, productDescription: Optional[str] = None, personaImages: Optional[List[str]] = None, personaGender: Optional[str] = None, personaAge: Optional[str] = None, personaEthnicity: Optional[str] = None, personaBodyType: Optional[str] = None, language: Optional[str] = None, market: Optional[str] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9769,10 +9769,10 @@ class AsyncViralCloneScript(AsyncTaskCapability):
 class AsyncVproImageToVideo(AsyncTaskCapability):
     """VPro Video — Image / First-Last Frame Video.
 
-    ``POST /api/cqt/generator/vpro``
+    ``POST /api/octoway/generator/vpro``
     """
 
-    D = Descriptor(id="vpro/image-to-video", mode="async", method="POST", path="/api/cqt/generator/vpro", query_path="/api/cqt/info/vpro?id={id}", content_type="application/json")
+    D = Descriptor(id="vpro/image-to-video", mode="async", method="POST", path="/api/octoway/generator/vpro", query_path="/api/octoway/info/vpro?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9819,10 +9819,10 @@ class AsyncVproImageToVideo(AsyncTaskCapability):
 class AsyncVproReferenceToVideo(AsyncTaskCapability):
     """VPro Video — Reference to Video.
 
-    ``POST /api/cqt/generator/vpro``
+    ``POST /api/octoway/generator/vpro``
     """
 
-    D = Descriptor(id="vpro/reference-to-video", mode="async", method="POST", path="/api/cqt/generator/vpro", query_path="/api/cqt/info/vpro?id={id}", content_type="application/json")
+    D = Descriptor(id="vpro/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/vpro", query_path="/api/octoway/info/vpro?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
@@ -9869,10 +9869,10 @@ class AsyncVproReferenceToVideo(AsyncTaskCapability):
 class AsyncVproTextToVideo(AsyncTaskCapability):
     """VPro Video — Text to Video.
 
-    ``POST /api/cqt/generator/vpro``
+    ``POST /api/octoway/generator/vpro``
     """
 
-    D = Descriptor(id="vpro/text-to-video", mode="async", method="POST", path="/api/cqt/generator/vpro", query_path="/api/cqt/info/vpro?id={id}", content_type="application/json")
+    D = Descriptor(id="vpro/text-to-video", mode="async", method="POST", path="/api/octoway/generator/vpro", query_path="/api/octoway/info/vpro?id={id}", content_type="application/json")
 
     async def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).

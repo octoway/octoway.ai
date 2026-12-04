@@ -98,7 +98,7 @@ export function makeAPIError(info: ErrorInfo): APIError {
 /**
  * Read the error details from a response body. Two shapes exist:
  *  - `/v1/*`:      `{ error: { message, type, code } }`
- *  - `/api/cqt/*`: `{ code, msg, data }` (a business failure can arrive with HTTP 200)
+ *  - `/api/octoway/*`: `{ code, msg, data }` (a business failure can arrive with HTTP 200)
  */
 export function readErrorBody(body: unknown): { message?: string; code?: string; type?: string } {
   if (!body || typeof body !== 'object') return {};

@@ -119,7 +119,7 @@ Every capability and its parameters are listed in the [reference](reference/). T
 
 ## Not covered yet
 
-If a model has no generated method, use the generic task API (`client.tasks.submit(model, body)`), which works for every model on the `/api/cqt/generator/{model}` endpoint.
+If a model has no generated method, use the generic task API (`client.tasks.submit(model, body)`), which works for every model on the `/api/octoway/generator/{model}` endpoint.
 
 
 <!-- source: docs/tasks.md -->
@@ -215,7 +215,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Qwen ASR — Fast Recognition (Text)
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -232,7 +232,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Qwen ASR — File Transcription
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -584,7 +584,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Tencent Hunyuan Image · 3D — 3D Model Generation
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -601,7 +601,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Tencent Hunyuan Image · 3D — Reference to Image
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -621,7 +621,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Tencent Hunyuan Image · 3D — Panorama
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -639,7 +639,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Tencent Hunyuan Image · 3D — Text to Image
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -660,7 +660,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Kling Image — Reference to Image
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -682,7 +682,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Kling Image — Text to Image
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -705,7 +705,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Tencent Mingmou Image — Text to Image
 
-`POST /api/cqt/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -726,7 +726,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Midjourney — Text to Image
 
-`POST /api/cqt/generator/mj` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mj` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -747,7 +747,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Nano Banana — Image to Image
 
-`POST /api/cqt/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -798,7 +798,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Nano Banana — Text to Image
 
-`POST /api/cqt/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -819,7 +819,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Qwen Image — Image Editing
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -838,7 +838,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Qwen Image — Text to Image
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -860,7 +860,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Seedream — Reference to Image
 
-`POST /api/cqt/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -881,7 +881,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Seedream — Text to Image
 
-`POST /api/cqt/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -903,7 +903,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### GPT-Image — Image to Image
 
-`POST /api/cqt/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -973,7 +973,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### GPT-Image — Text to Image
 
-`POST /api/cqt/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -991,7 +991,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Vidu Image — Reference to Image
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1012,7 +1012,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Vidu Image — Text to Image
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1041,7 +1041,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### ElevenLabs SFX — Generate Sound Effect
 
-`POST /api/cqt/generator/elevenlabs` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/elevenlabs` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1059,7 +1059,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Lyria Music — Generate Music
 
-`POST /api/cqt/generator/lyria` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/lyria` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1077,7 +1077,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### MiniMax Music — Generate Music
 
-`POST /api/cqt/generator/minimax-music` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/minimax-music` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1095,7 +1095,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Mureka Music — Generate Music
 
-`POST /api/cqt/generator/mureka` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mureka` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1113,7 +1113,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Add Instrumental
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1130,7 +1130,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Add Vocals
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1147,7 +1147,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Adjust Speed
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1164,7 +1164,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Crop
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1181,7 +1181,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Fade In / Out
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1198,7 +1198,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Cover
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1224,7 +1224,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Create New Music
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1250,7 +1250,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Custom Model
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1265,7 +1265,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Song Download
 
-`POST /api/cqt/v2/suno/download` — synchronous; `run` returns the result directly.
+`POST /api/octoway/v2/suno/download` — synchronous; `run` returns the result directly.
 
 | Language | Call |
 | --- | --- |
@@ -1277,12 +1277,12 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 | --- | --- | --- | --- |
 | `clipId` | string | no | Song clip ID. Exactly one of clipId / url / taskId is required (if several are sent, priority is clipId > url > taskId) |
 | `url` | string | no | Suno song page URL, e.g. https://suno.com/song/<clipId>; the ID is extracted automatically (one of the three) |
-| `taskId` | string | no | One of your suno task IDs (the one returned on submit and used with GET /api/cqt/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used |
+| `taskId` | string | no | One of your suno task IDs (the one returned on submit and used with GET /api/octoway/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used |
 | `clipIndex` | number | no | Used with taskId: a generation task usually yields 2 songs — pick which one (0-based, default 0). One call downloads one song; if out of range, the error tells you how many songs the task actually has |
 
 ### Suno — Export MP4 / WAV / Timeline / Downbeats
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1296,7 +1296,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Extend Song
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1317,7 +1317,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Get Instrument Stems (MIDI)
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1331,7 +1331,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Vocal + Instrumental Split
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1345,7 +1345,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Cover Image
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1360,7 +1360,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Generate from Inspiration
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1381,7 +1381,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Generate Lyrics
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1395,7 +1395,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Mashup Two Songs
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1410,7 +1410,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Merge Two Lyrics
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1425,7 +1425,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — MIDI Download
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1439,7 +1439,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Voice Persona
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1461,7 +1461,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Create Inspiration Playlist
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1476,7 +1476,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Remaster
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1491,7 +1491,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Replace & Auto-merge
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1512,7 +1512,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Merge Clips
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1527,7 +1527,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Replace Section
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1548,7 +1548,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Sample
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1570,7 +1570,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Generate Sound Effect
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1585,7 +1585,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Upload Audio
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1599,7 +1599,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Cover Uploaded Audio
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1625,7 +1625,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Extend Uploaded Audio
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1652,7 +1652,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Enhance Tags
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1666,7 +1666,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Reuse Style with New Lyrics
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1687,7 +1687,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Standalone Video
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1702,7 +1702,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Voice Persona ②: Complete
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1720,7 +1720,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Suno — Voice Persona ①: Init
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1775,7 +1775,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Grok Video — grok-imagine-video
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1797,7 +1797,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Grok Video — grok-imagine-video-1.5-preview
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1819,7 +1819,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Grok Video — grok-video-1.5-max
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1841,7 +1841,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Grok Video — grok-video-1.5-pro
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1863,7 +1863,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Grok Video — grok-video-3-max
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1885,7 +1885,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Grok Video — grok-video-3-pro
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1909,7 +1909,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Tencent HunyuanVideo — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1934,7 +1934,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Tencent HunyuanVideo — Text to Video
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1960,7 +1960,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Kling — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -1986,7 +1986,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Kling — Reference to Video
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2013,7 +2013,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Kling — Text to Video
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2040,7 +2040,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Tencent Mingmou — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2065,7 +2065,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Tencent Mingmou — Text to Video
 
-`POST /api/cqt/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2204,7 +2204,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### PixVerse — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2230,7 +2230,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### PixVerse — Text to Video
 
-`POST /api/cqt/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2257,7 +2257,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Qwen Video — Image to Video
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2279,7 +2279,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Qwen Video — Reference to Video
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2298,7 +2298,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Qwen Video — Text to Video
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2319,7 +2319,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Qwen Video — Video Editing
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2340,7 +2340,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Seedance 2 — First/Last Frame Video
 
-`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2360,7 +2360,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Seedance 2 — Image to Video
 
-`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2379,7 +2379,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Seedance 2 — Seedance 1.0 (Text / Image)
 
-`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2401,7 +2401,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Seedance 2 — Text to Video
 
-`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2424,7 +2424,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Sora 2 — Image to Video
 
-`POST /api/cqt/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2442,7 +2442,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Sora 2 — Text to Video
 
-`POST /api/cqt/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2462,7 +2462,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Google Veo — Text to Video (Fast)
 
-`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2481,7 +2481,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Google Veo — First/Last Frame Video
 
-`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2499,7 +2499,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Google Veo — Image to Video
 
-`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2519,7 +2519,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Google Veo — Text to Video (Standard)
 
-`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2540,7 +2540,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Vidu — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2565,7 +2565,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Vidu — Reference to Video
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2590,7 +2590,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Vidu — Text to Video
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2616,7 +2616,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Viral Clone — Motion clone
 
-`POST /api/cqt/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2646,7 +2646,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### Viral Clone — Script clone
 
-`POST /api/cqt/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2678,7 +2678,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### VPro Video — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2703,7 +2703,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### VPro Video — Reference to Video
 
-`POST /api/cqt/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -2728,7 +2728,7 @@ An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event:
 
 ### VPro Video — Text to Video
 
-`POST /api/cqt/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |

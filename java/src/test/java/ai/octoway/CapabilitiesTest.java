@@ -53,7 +53,7 @@ class CapabilitiesTest {
         Task t = client(server).music().suno().create().submit(MusicApi.SunoCreate.Request.builder().model("v6").prompt("lofi").build());
         assertEquals("suno-1", t.getId());
         RecordedRequest r = server.takeRequest();
-        assertEquals("/api/cqt/generator/suno", r.getPath());
+        assertEquals("/api/octoway/generator/suno", r.getPath());
         String body = r.getBody().readUtf8();
         assertTrue(body.contains("\"task\":\"create\""), body);
     }

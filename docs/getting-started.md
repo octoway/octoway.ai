@@ -113,4 +113,4 @@ Every capability and its parameters are listed in the [reference](reference/). T
 
 ## Not covered yet
 
-If a model has no generated method, use the generic task API (`client.tasks.submit(model, body)`), which works for every model on the `/api/cqt/generator/{model}` endpoint.
+If a model has no generated method, use the generic task API (`client.tasks.submit(model, body)`), which works for every model on the `/api/octoway/generator/{model}` endpoint.

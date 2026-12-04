@@ -30,10 +30,10 @@ node scripts/gen/index.mjs python       # or one target: node | python | java | 
 (cd java   && mvn test)
 ```
 
-The spec itself is exported from the platform repo (`cqt-platform/web`), not from here:
+The spec itself is exported from the platform web project (kept in a separate, private repository), not from here:
 
 ```bash
-node scripts/export-sdk-spec.mjs --out <this repo>/spec    # run inside cqt-platform/web
+node scripts/export-sdk-spec.mjs --out <this repo>/spec    # run inside the platform web project
 ```
 
 ## Rules that must hold

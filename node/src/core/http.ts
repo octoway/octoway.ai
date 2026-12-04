@@ -195,7 +195,7 @@ export class HttpClient {
         /* not JSON: keep the text */
       }
     } else body = undefined;
-    // `/api/cqt/*` business failure: HTTP 200 + { code: not 200, msg }
+    // `/api/octoway/*` business failure: HTTP 200 + { code: not 200, msg }
     if (!forError && body && typeof body === 'object') {
       const b = body as Record<string, unknown>;
       if (typeof b.code === 'number' && b.code !== 200 && typeof b.msg === 'string') {

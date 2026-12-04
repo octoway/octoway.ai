@@ -127,7 +127,7 @@ def make_api_error(
 def read_error_body(body: Any) -> Dict[str, Optional[str]]:
     """Read error details from a response body.
 
-    Shapes: ``/v1/*`` -> ``{"error": {"message", "type", "code"}}``; ``/api/cqt/*`` -> ``{"code", "msg", "data"}``
+    Shapes: ``/v1/*`` -> ``{"error": {"message", "type", "code"}}``; ``/api/octoway/*`` -> ``{"code", "msg", "data"}``
     (a business failure can arrive with HTTP 200); RFC 7807-style problem bodies such as Cloudflare's use ``title``/``detail``.
     """
     if not isinstance(body, dict):

@@ -79,7 +79,7 @@ def parse_body(text: str) -> Any:
 
 
 def check_envelope(body: Any, request_id: Optional[str]) -> None:
-    """``/api/cqt/*`` business failure: HTTP 200 + ``{"code": not 200, "msg": ...}``."""
+    """``/api/octoway/*`` business failure: HTTP 200 + ``{"code": not 200, "msg": ...}``."""
     if (
         isinstance(body, dict)
         and isinstance(body.get("code"), int)

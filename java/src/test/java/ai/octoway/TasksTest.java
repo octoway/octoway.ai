@@ -117,9 +117,9 @@ class TasksTest {
         assertEquals("https://cdn/x.mp4", r.getResultUrl());
         assertEquals(Arrays.asList(TaskStatus.RUNNING, TaskStatus.RUNNING, TaskStatus.SUCCEEDED), seen);
         RecordedRequest submit = server.takeRequest();
-        assertEquals("/api/cqt/generator/kling", submit.getPath());
+        assertEquals("/api/octoway/generator/kling", submit.getPath());
         RecordedRequest poll = server.takeRequest();
-        assertEquals("/api/cqt/info/kling?id=task-1", poll.getPath());
+        assertEquals("/api/octoway/info/kling?id=task-1", poll.getPath());
         assertEquals("GET", poll.getMethod());
     }
 
@@ -156,13 +156,13 @@ class TasksTest {
         Task t = client(server).tasks().submit("brand-new-model", Params.of("prompt", "x"));
         assertEquals(Arrays.asList("https://cdn/x.mp4"), t.waitFor(fastWait()).getResultUrls());
         server.takeRequest();
-        assertEquals("/api/cqt/info/brand-new-model?id=task-1", server.takeRequest().getPath());
+        assertEquals("/api/octoway/info/brand-new-model?id=task-1", server.takeRequest().getPath());
     }
 
     @Test
     void rebuildATaskFromAnId() throws Exception {
         server.enqueue(json(DONE));
         assertEquals(TaskStatus.SUCCEEDED, client(server).video().kling().textToVideo().task("abc/1").get().getStatus());
-        assertEquals("/api/cqt/info/kling?id=abc%2F1", server.takeRequest().getPath());
+        assertEquals("/api/octoway/info/kling?id=abc%2F1", server.takeRequest().getPath());
     }
 }

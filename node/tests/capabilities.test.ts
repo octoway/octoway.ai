@@ -6,7 +6,7 @@ describe('generated capabilities against the real spec', () => {
     const { c, calls } = client([json({ code: 200, data: 'suno-1' })]);
     const t = await c.music.suno.create.submit({ prompt: 'lofi' } as any);
     expect(t.id).toBe('suno-1');
-    expect(calls[0].url).toBe('https://api.octoway.ai/api/cqt/generator/suno');
+    expect(calls[0].url).toBe('https://api.octoway.ai/api/octoway/generator/suno');
     expect(calls[0].body.task).toBe('create');
   });
 

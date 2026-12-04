@@ -11,7 +11,7 @@ def test_suno_task_is_injected_from_the_descriptor():
     c, m = make([jr({"code": 200, "data": "suno-1"})])
     t = c.music.suno.create.submit(model="v6", prompt="lofi")
     assert t.id == "suno-1"
-    assert m.calls[0].url == "https://api.octoway.ai/api/cqt/generator/suno"
+    assert m.calls[0].url == "https://api.octoway.ai/api/octoway/generator/suno"
     assert m.calls[0].body["task"] == "create"
 
 

@@ -7,7 +7,7 @@
 
 ### ElevenLabs SFX — Generate Sound Effect
 
-`POST /api/cqt/generator/elevenlabs` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/elevenlabs` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -25,7 +25,7 @@
 
 ### Lyria Music — Generate Music
 
-`POST /api/cqt/generator/lyria` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/lyria` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -43,7 +43,7 @@
 
 ### MiniMax Music — Generate Music
 
-`POST /api/cqt/generator/minimax-music` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/minimax-music` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -61,7 +61,7 @@
 
 ### Mureka Music — Generate Music
 
-`POST /api/cqt/generator/mureka` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mureka` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -79,7 +79,7 @@
 
 ### Suno — Add Instrumental
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -96,7 +96,7 @@
 
 ### Suno — Add Vocals
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -113,7 +113,7 @@
 
 ### Suno — Adjust Speed
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -130,7 +130,7 @@
 
 ### Suno — Crop
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -147,7 +147,7 @@
 
 ### Suno — Fade In / Out
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -164,7 +164,7 @@
 
 ### Suno — Cover
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -190,7 +190,7 @@
 
 ### Suno — Create New Music
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -216,7 +216,7 @@
 
 ### Suno — Custom Model
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -231,7 +231,7 @@
 
 ### Suno — Song Download
 
-`POST /api/cqt/v2/suno/download` — synchronous; `run` returns the result directly.
+`POST /api/octoway/v2/suno/download` — synchronous; `run` returns the result directly.
 
 | Language | Call |
 | --- | --- |
@@ -243,12 +243,12 @@
 | --- | --- | --- | --- |
 | `clipId` | string | no | Song clip ID. Exactly one of clipId / url / taskId is required (if several are sent, priority is clipId > url > taskId) |
 | `url` | string | no | Suno song page URL, e.g. https://suno.com/song/<clipId>; the ID is extracted automatically (one of the three) |
-| `taskId` | string | no | One of your suno task IDs (the one returned on submit and used with GET /api/cqt/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used |
+| `taskId` | string | no | One of your suno task IDs (the one returned on submit and used with GET /api/octoway/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used |
 | `clipIndex` | number | no | Used with taskId: a generation task usually yields 2 songs — pick which one (0-based, default 0). One call downloads one song; if out of range, the error tells you how many songs the task actually has |
 
 ### Suno — Export MP4 / WAV / Timeline / Downbeats
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -262,7 +262,7 @@
 
 ### Suno — Extend Song
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -283,7 +283,7 @@
 
 ### Suno — Get Instrument Stems (MIDI)
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -297,7 +297,7 @@
 
 ### Suno — Vocal + Instrumental Split
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -311,7 +311,7 @@
 
 ### Suno — Cover Image
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -326,7 +326,7 @@
 
 ### Suno — Generate from Inspiration
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -347,7 +347,7 @@
 
 ### Suno — Generate Lyrics
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -361,7 +361,7 @@
 
 ### Suno — Mashup Two Songs
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -376,7 +376,7 @@
 
 ### Suno — Merge Two Lyrics
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -391,7 +391,7 @@
 
 ### Suno — MIDI Download
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -405,7 +405,7 @@
 
 ### Suno — Voice Persona
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -427,7 +427,7 @@
 
 ### Suno — Create Inspiration Playlist
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -442,7 +442,7 @@
 
 ### Suno — Remaster
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -457,7 +457,7 @@
 
 ### Suno — Replace & Auto-merge
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -478,7 +478,7 @@
 
 ### Suno — Merge Clips
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -493,7 +493,7 @@
 
 ### Suno — Replace Section
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -514,7 +514,7 @@
 
 ### Suno — Sample
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -536,7 +536,7 @@
 
 ### Suno — Generate Sound Effect
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -551,7 +551,7 @@
 
 ### Suno — Upload Audio
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -565,7 +565,7 @@
 
 ### Suno — Cover Uploaded Audio
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -591,7 +591,7 @@
 
 ### Suno — Extend Uploaded Audio
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -618,7 +618,7 @@
 
 ### Suno — Enhance Tags
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -632,7 +632,7 @@
 
 ### Suno — Reuse Style with New Lyrics
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -653,7 +653,7 @@
 
 ### Suno — Standalone Video
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -668,7 +668,7 @@
 
 ### Suno — Voice Persona ②: Complete
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -686,7 +686,7 @@
 
 ### Suno — Voice Persona ①: Init
 
-`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |

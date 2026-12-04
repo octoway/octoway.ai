@@ -7,7 +7,7 @@
 
 ### Grok Video — grok-imagine-video
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -29,7 +29,7 @@
 
 ### Grok Video — grok-imagine-video-1.5-preview
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -51,7 +51,7 @@
 
 ### Grok Video — grok-video-1.5-max
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -73,7 +73,7 @@
 
 ### Grok Video — grok-video-1.5-pro
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -95,7 +95,7 @@
 
 ### Grok Video — grok-video-3-max
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -117,7 +117,7 @@
 
 ### Grok Video — grok-video-3-pro
 
-`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -141,7 +141,7 @@
 
 ### Tencent HunyuanVideo — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -166,7 +166,7 @@
 
 ### Tencent HunyuanVideo — Text to Video
 
-`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -192,7 +192,7 @@
 
 ### Kling — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -218,7 +218,7 @@
 
 ### Kling — Reference to Video
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -245,7 +245,7 @@
 
 ### Kling — Text to Video
 
-`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -272,7 +272,7 @@
 
 ### Tencent Mingmou — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -297,7 +297,7 @@
 
 ### Tencent Mingmou — Text to Video
 
-`POST /api/cqt/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -436,7 +436,7 @@
 
 ### PixVerse — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -462,7 +462,7 @@
 
 ### PixVerse — Text to Video
 
-`POST /api/cqt/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -489,7 +489,7 @@
 
 ### Qwen Video — Image to Video
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -511,7 +511,7 @@
 
 ### Qwen Video — Reference to Video
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -530,7 +530,7 @@
 
 ### Qwen Video — Text to Video
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -551,7 +551,7 @@
 
 ### Qwen Video — Video Editing
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -572,7 +572,7 @@
 
 ### Seedance 2 — First/Last Frame Video
 
-`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -592,7 +592,7 @@
 
 ### Seedance 2 — Image to Video
 
-`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -611,7 +611,7 @@
 
 ### Seedance 2 — Seedance 1.0 (Text / Image)
 
-`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -633,7 +633,7 @@
 
 ### Seedance 2 — Text to Video
 
-`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -656,7 +656,7 @@
 
 ### Sora 2 — Image to Video
 
-`POST /api/cqt/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -674,7 +674,7 @@
 
 ### Sora 2 — Text to Video
 
-`POST /api/cqt/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -694,7 +694,7 @@
 
 ### Google Veo — Text to Video (Fast)
 
-`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -713,7 +713,7 @@
 
 ### Google Veo — First/Last Frame Video
 
-`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -731,7 +731,7 @@
 
 ### Google Veo — Image to Video
 
-`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -751,7 +751,7 @@
 
 ### Google Veo — Text to Video (Standard)
 
-`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -772,7 +772,7 @@
 
 ### Vidu — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -797,7 +797,7 @@
 
 ### Vidu — Reference to Video
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -822,7 +822,7 @@
 
 ### Vidu — Text to Video
 
-`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -848,7 +848,7 @@
 
 ### Viral Clone — Motion clone
 
-`POST /api/cqt/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -878,7 +878,7 @@
 
 ### Viral Clone — Script clone
 
-`POST /api/cqt/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -910,7 +910,7 @@
 
 ### VPro Video — Image / First-Last Frame Video
 
-`POST /api/cqt/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -935,7 +935,7 @@
 
 ### VPro Video — Reference to Video
 
-`POST /api/cqt/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -960,7 +960,7 @@
 
 ### VPro Video — Text to Video
 
-`POST /api/cqt/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |

@@ -7,7 +7,7 @@
 
 ### Qwen ASR — Fast Recognition (Text)
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
@@ -24,7 +24,7 @@
 
 ### Qwen ASR — File Transcription
 
-`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+`POST /api/octoway/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
 
 | Language | Call |
 | --- | --- |
