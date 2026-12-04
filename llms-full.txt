@@ -1,0 +1,2751 @@
+# Octoway SDKs: full documentation
+
+
+
+<!-- source: docs/getting-started.md -->
+
+# Getting started
+
+Octoway is one API gateway for chat, image, video, music, speech and media-processing models. These SDKs wrap it for Node.js, Python and Java. All three have the same shape: a client, resources for the chat protocols, and one method per documented model capability.
+
+> **Status:** pre-release. The package names (`octoway` on npm and PyPI, `ai.octoway:octoway-sdk` on Maven) are reserved placeholders until the first release. Until then install from source as shown below.
+
+## 1. Get an API key
+
+Create a key in the [Octoway console](https://octoway.ai) and put it in the environment:
+
+```bash
+export OCTOWAY_API_KEY=sk-...
+```
+
+Every SDK also accepts the key explicitly. `OCTOWAY_BASE_URL` (default `https://api.octoway.ai`) overrides the server; a trailing `/v1` is ignored.
+
+## 2. Install
+
+| Language | From source | Requires |
+| --- | --- | --- |
+| Node.js | `cd node && npm install && npm run build` | Node 18+ |
+| Python | `pip install ./python` | Python 3.9+ |
+| Java | `cd java && mvn install` | Java 8+ |
+
+## 3. First call: chat
+
+**Node.js**
+
+```ts
+import { Octoway } from 'octoway';
+
+const client = new Octoway();
+const res = await client.chat.completions.create({
+  model: 'claude-sonnet-5',
+  messages: [{ role: 'user', content: 'Say hello in one sentence.' }],
+});
+console.log(res.choices[0].message.content);
+```
+
+**Python**
+
+```python
+from octoway import Octoway
+
+client = Octoway()
+res = client.chat.completions.create(
+    model="claude-sonnet-5",
+    messages=[{"role": "user", "content": "Say hello in one sentence."}],
+)
+print(res["choices"][0]["message"]["content"])
+```
+
+**Java**
+
+```java
+try (Octoway client = Octoway.create()) {
+    JsonNode res = client.chat().completions().create(Params.of(
+            "model", "claude-sonnet-5",
+            "messages", Arrays.asList(Params.of("role", "user", "content", "Say hello in one sentence."))));
+    System.out.println(res.get("choices").get(0).get("message").get("content").asText());
+}
+```
+
+Chat is available over three protocols: OpenAI chat completions (`client.chat.completions`), Anthropic messages (`client.messages`) and OpenAI responses (`client.responses`). Any chat model works on any protocol. List models with `client.models.list()`; that call needs no key.
+
+## 4. Second call: generate a video
+
+Media generation is asynchronous: you submit a job, then poll until it finishes. `run` does both.
+
+**Node.js**
+
+```ts
+const result = await client.video.kling.textToVideo.run({
+  model: 'kling-2.6',
+  prompt: 'A paper boat drifting down a rainy street, cinematic',
+});
+console.log(result.resultUrl);
+```
+
+**Python**
+
+```python
+result = client.video.kling.text_to_video.run(
+    model="kling-2.6",
+    prompt="A paper boat drifting down a rainy street, cinematic",
+)
+print(result.result_url)
+```
+
+**Java**
+
+```java
+TaskResult result = client.video().kling().textToVideo().run(
+        VideoApi.KlingTextToVideo.Request.builder()
+                .model("kling-2.6")
+                .prompt("A paper boat drifting down a rainy street, cinematic")
+                .build());
+System.out.println(result.getResultUrl());
+```
+
+Read [Tasks](tasks.md) to understand waiting, timeouts and what happens when a task fails.
+
+## Naming across languages
+
+The same capability has the same name everywhere; only the case style differs.
+
+| Node.js | Python | Java |
+| --- | --- | --- |
+| `client.video.kling.textToVideo.run({...})` | `client.video.kling.text_to_video.run(...)` | `client.video().kling().textToVideo().run(request)` |
+| request parameters keep the API's own names (`negativePrompt`, `imageUrls`) | same | same, as builder methods |
+
+Every capability and its parameters are listed in the [reference](reference/). The [errors](errors.md) page lists what can go wrong.
+
+## Not covered yet
+
+If a model has no generated method, use the generic task API (`client.tasks.submit(model, body)`), which works for every model on the `/api/cqt/generator/{model}` endpoint.
+
+
+<!-- source: docs/tasks.md -->
+
+# Tasks
+
+Image, video, music and FFmpeg jobs take seconds to minutes, so the API is asynchronous: you submit a job, receive a task id, and poll for the result. The SDKs wrap this in three levels.
+
+| You want | Call |
+| --- | --- |
+| Submit and wait in one call | `run(...)` |
+| Submit now, wait later (or elsewhere) | `submit(...)` → `task.wait()` |
+| Resume a task you only have the id of | `capability.task(id)` or `client.tasks.task(model, id)` |
+
+A few capabilities are **synchronous** (GPT-Image generation, Gemini image generation, text to speech): one request returns the result, `run` is a single call and there is nothing to poll. The [reference](reference/) marks each capability as synchronous or asynchronous.
+
+## The result
+
+`run` and `wait` return the same object in every language:
+
+| Field | Meaning |
+| --- | --- |
+| status | `pending`, `running`, `succeeded` or `failed`. The channels use different words (`success`, `queued`, `PROCESSING`...); the SDKs normalize them. |
+| result URL(s) | First result and the full list. A job can produce several files (images, songs). |
+| progress | Whatever the channel reports, if anything (0-100 for most, 0-1 for a few). Do not use it to decide that a task is done; use status. |
+| raw | The complete server response, for channel-specific data (Suno clips, FFmpeg probe data). |
+
+## Waiting
+
+Polling starts at 3 seconds and slows gradually to 15 seconds. The wait gives up after 30 minutes by default. All three are options on `wait` / `run`.
+
+- A **timeout does not cancel the task.** It keeps running on the server and you can query it again with the same id.
+- A **failed task** raises `TaskFailedError` / `TaskFailedException` and is refunded automatically. The error carries the task id and the reason.
+- Use the progress callback (`onUpdate` / `on_update`) to drive a progress bar.
+
+## Retries
+
+Submitting a task creates work and may charge credits, so the SDKs are careful:
+
+- **Submitting requests are retried only on 429** (rejected before processing). After a timeout, a dropped connection or a 5xx the job may already exist; the SDK does not re-send it. If you need at-least-once delivery, retry in your own code and de-duplicate by checking your recent tasks.
+- **Queries (polling) are retried** on network errors, 408, 429 and 5xx. A model that is temporarily offline (503 `model_temporarily_offline`) is never retried; nothing is charged and no task is created.
+
+## Webhooks
+
+Several FFmpeg operations accept a `webhookUrl` and call it when the job ends. Polling still works for those jobs.
+
+
+<!-- source: docs/errors.md -->
+
+# Errors
+
+Every error the SDKs raise extends one base class: `OctowayError` (Node.js, Python) or `OctowayException` (Java). Catch the base class for "anything from this SDK", or a subclass to react to a specific case.
+
+| Situation | Node.js / Python | Java |
+| --- | --- | --- |
+| 400, bad request | `BadRequestError` | `BadRequestException` |
+| 401, missing or invalid API key | `AuthenticationError` | `AuthenticationException` |
+| 402, not enough credits | `InsufficientCreditsError` | `InsufficientCreditsException` |
+| 403, this key may not use the model | `PermissionDeniedError` | `PermissionDeniedException` |
+| 404, unknown or permanently retired model | `NotFoundError` | `NotFoundException` |
+| 429, rate limited (has a retry-after in seconds) | `RateLimitError` | `RateLimitException` |
+| 503 `model_temporarily_offline` | `ModelOfflineError` | `ModelOfflineException` |
+| Other 5xx | `InternalServerError` | `InternalServerException` |
+| Any other API error | `APIError` | `ApiException` |
+| No response (DNS, reset) | `APIConnectionError` | `ApiConnectionException` |
+| Request timed out | `APITimeoutError` | `ApiTimeoutException` |
+| A task ended in failure | `TaskFailedError` | `TaskFailedException` |
+| `wait` ran out of time | `TaskTimeoutError` | `TaskTimeoutException` |
+
+API errors carry `status`, `code` (machine-readable, for example `invalid_api_key` or `insufficient_quota`), `type`, the parsed `body` and the `requestId` (quote it when contacting support).
+
+## Two error shapes, one error type
+
+The gateway answers in two ways: `/v1/*` endpoints return `{"error": {"message", "type", "code"}}` with a non-2xx status, and the generator endpoints return `{"code", "msg", "data"}`, where a business failure can arrive with HTTP 200. The SDKs normalize both: a `{code: 500, msg: ...}` envelope on a 200 response is raised as an API error with that status.
+
+## What is not an error
+
+- A task that is still running. Poll again.
+- A timeout of `wait`. The task is fine; the SDK just stopped watching.
+
+## Streaming
+
+An error event inside a stream (OpenAI `data: {"error": ...}`, Anthropic `event: error`) is raised as an API error from the iterator, after the chunks that arrived before it.
+
+
+<!-- source: docs/reference/asr.md -->
+
+# Speech recognition
+
+2 capabilities. Every method is available in the Node, Python and Java SDKs with the same name (`camelCase` in Node and Java, `snake_case` in Python). Asynchronous capabilities also have `submit` (returns a task) next to `run`. See [Tasks](../tasks.md) for how waiting works.
+
+## qwen-asr
+
+### Qwen ASR — Fast Recognition (Text)
+
+`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.asr.qwenAsr.fastRecognition.run({ ... })` |
+| Python | `client.asr.qwen_asr.fast_recognition.run(...)` |
+| Java | `client.asr().qwenAsr().fastRecognition().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | qwen3-asr-flash |
+| `audioUrl` | string | yes | Input audio file URL (replaces prompt; ASR has no prompt). |
+| `duration` | integer | yes | ⚠️ Input audio duration in seconds — drives billing. Default 5; always pass the real length or billing is badly underestimated. |
+| `webhookUrl` | string | no | Completion webhook URL (optional). |
+
+### Qwen ASR — File Transcription
+
+`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.asr.qwenAsr.fileTranscription.run({ ... })` |
+| Python | `client.asr.qwen_asr.file_transcription.run(...)` |
+| Java | `client.asr().qwenAsr().fileTranscription().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | fun-asr / fun-asr-mtl (multilingual) / qwen3-asr-flash-filetrans |
+| `audioUrl` | string | yes | Input audio file URL (replaces prompt; ASR has no prompt). |
+| `duration` | integer | yes | ⚠️ Input audio duration in seconds — drives billing. Default 5; always pass the real length or billing is badly underestimated. |
+| `webhookUrl` | string | no | Completion webhook URL (optional). |
+
+
+<!-- source: docs/reference/ffmpeg.md -->
+
+# FFmpeg media processing
+
+19 capabilities. Every method is available in the Node, Python and Java SDKs with the same name (`camelCase` in Node and Java, `snake_case` in Python). Asynchronous capabilities also have `submit` (returns a task) next to `run`. See [Tasks](../tasks.md) for how waiting works.
+
+### FFmpeg — Burn Subtitle
+
+`POST /v1/ffmpeg/burn_subtitle` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.burnSubtitle.run({ ... })` |
+| Python | `client.ffmpeg.burn_subtitle.run(...)` |
+| Java | `client.ffmpeg().burnSubtitle().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `subtitleUrl` | string | yes | Subtitle file URL (trusted allowlist domain); recognizes .srt / .ass / .vtt, other extensions treated as .srt |
+| `mode` | string | no | Mode: soft (mov_text switchable track, no re-encode, mp4 output) / hard (burned into pixels, video re-encoded, audio copied), default soft |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Compress
+
+`POST /v1/ffmpeg/compress` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.compress.run({ ... })` |
+| Python | `client.ffmpeg.compress.run(...)` |
+| Java | `client.ffmpeg().compress().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `crf` | integer | no | Quality [18,32], higher = smaller, default 26 |
+| `targetBitrate` | string | no | Target bitrate [100k,8000k]; alternative to crf |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Concat
+
+`POST /v1/ffmpeg/concat` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.concat.run({ ... })` |
+| Python | `client.ffmpeg.concat.run(...)` |
+| Java | `client.ffmpeg().concat().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrls` | string[] | yes | Video URL array, 2-200; order is the concat order; mismatched codec/resolution is auto re-encoded to align |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Concat with Transitions
+
+`POST /v1/ffmpeg/concat_transition` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.concatTransition.run({ ... })` |
+| Python | `client.ffmpeg.concat_transition.run(...)` |
+| Java | `client.ffmpeg().concatTransition().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrls` | string[] | yes | Video URL array, 2-500, in play order |
+| `transitions` | object[] | yes | Per-seam transitions, length exactly inputUrls − 1; each { index: 0..N-2 ascending, kind: none / crossfade / dip, durationMs: ms (0 for none) }. crossfade shortens total length via overlap; dip is dip-to-black and keeps total length |
+| `headFadeInMs` | integer | no | Head fade-in from black (ms), default 0; does not change total length |
+| `tailFadeOutMs` | integer | no | Tail fade-out to black (ms), default 0; does not change total length |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Extract Audio
+
+`POST /v1/ffmpeg/extract_audio` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.extractAudio.run({ ... })` |
+| Python | `client.ffmpeg.extract_audio.run(...)` |
+| Java | `client.ffmpeg().extractAudio().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `format` | string | no | Audio format: mp3 / aac / wav, default mp3 |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Extract Single Frame
+
+`POST /v1/ffmpeg/extract_frame` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.extractFrame.run({ ... })` |
+| Python | `client.ffmpeg.extract_frame.run(...)` |
+| Java | `client.ffmpeg().extractFrame().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `position` | string \| number | no | "last" for the last frame (default), or a number of seconds for that moment; a value past the duration falls back to the last frame |
+| `format` | string | no | Image format: png (default) / jpg |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Extract Frames
+
+`POST /v1/ffmpeg/frames` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.frames.run({ ... })` |
+| Python | `client.ffmpeg.frames.run(...)` |
+| Java | `client.ffmpeg().frames().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `interval` | number | no | Interval (sec) [0.5,60], default 1; or use fps |
+| `fps` | number | no | Frames per sec [0.1,5]; or use interval |
+| `format` | string | no | Image format: jpg / png, default jpg |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Mux Audio
+
+`POST /v1/ffmpeg/mux` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.mux.run({ ... })` |
+| Python | `client.ffmpeg.mux.run(...)` |
+| Java | `client.ffmpeg().mux().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `audioUrl` | string | yes | Audio URL (allowlist domain) |
+| `mode` | string | no | replace / add audio track, default replace |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Timeline Audio Mux
+
+`POST /v1/ffmpeg/mux_timeline` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.muxTimeline.run({ ... })` |
+| Python | `client.ffmpeg.mux_timeline.run(...)` |
+| Java | `client.ffmpeg().muxTimeline().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `audioUrls` | string[] | yes | Audio URL array, 1-100, all on allowlist domains |
+| `offsets` | number[] | yes | Start offset (sec) per audio; length must equal audioUrls, non-negative and non-decreasing |
+| `mode` | string | no | replace drops the original track (default) / add mixes with it (auto-falls back to replace when the video has no audio track) |
+| `keepVideoLength` | boolean | no | Whether output equals the video length: true (default) pads silence if short, trims if long; false leaves it unconstrained |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Character Nameplate
+
+`POST /v1/ffmpeg/overlay_text` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.overlayText.run({ ... })` |
+| Python | `client.ffmpeg.overlay_text.run(...)` |
+| Java | `client.ffmpeg().overlayText().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `overlays` | object[] | yes | Nameplate array, 1-4 items; each { style: style name (currently only nameplate), startMs: appearance time in ms (>=0), durationMs: display length in ms (>0), slot: vertical slot 0-3 (default 0, no duplicates within one request), title: character name (required, single line <=64 chars), subtitle: role subtitle (optional, single line <=64 chars), align: horizontal alignment (optional, left / right / center, default left; title and subtitle align together, right uses the same margin as left) }. A window past the video end is clamped to the tail; an item starting after the end is silently dropped |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Media Probe
+
+`POST /v1/ffmpeg/probe` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.probe.run({ ... })` |
+| Python | `client.ffmpeg.probe.run(...)` |
+| Java | `client.ffmpeg().probe().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+
+### FFmpeg — Deep QC
+
+`POST /v1/ffmpeg/qc` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.qc.run({ ... })` |
+| Python | `client.ffmpeg.qc.run(...)` |
+| Java | `client.ffmpeg().qc().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Scale
+
+`POST /v1/ffmpeg/scale` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.scale.run({ ... })` |
+| Python | `client.ffmpeg.scale.run(...)` |
+| Java | `client.ffmpeg().scale().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `resolution` | string | yes | Target: 480p / 720p / 1080p |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Thumbnail
+
+`POST /v1/ffmpeg/thumbnail` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.thumbnail.run({ ... })` |
+| Python | `client.ffmpeg.thumbnail.run(...)` |
+| Java | `client.ffmpeg().thumbnail().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `time` | number | no | Capture time (sec, >=0), default 0 |
+| `format` | string | no | Image format: jpg / png, default jpg |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Video to GIF
+
+`POST /v1/ffmpeg/to_gif` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.toGif.run({ ... })` |
+| Python | `client.ffmpeg.to_gif.run(...)` |
+| Java | `client.ffmpeg().toGif().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `fps` | integer | no | FPS [5,25], default 12 |
+| `width` | integer | no | Width px [160,720], aspect-kept, default 480 |
+| `start` | number | no | Start sec, default 0 |
+| `duration` | number | no | Clip length (sec), default full length |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Transcode
+
+`POST /v1/ffmpeg/transcode` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.transcode.run({ ... })` |
+| Python | `client.ffmpeg.transcode.run(...)` |
+| Java | `client.ffmpeg().transcode().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `format` | string | no | Container: mp4 / webm / mkv, default mp4 |
+| `vcodec` | string | no | Video codec: h264 / h265 / vp9, default h264 |
+| `acodec` | string | no | Audio codec: aac / opus / copy, default aac |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Trim
+
+`POST /v1/ffmpeg/trim` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.trim.run({ ... })` |
+| Python | `client.ffmpeg.trim.run(...)` |
+| Java | `client.ffmpeg().trim().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `start` | number | yes | Start time (sec, >=0) |
+| `end` | number | yes | End time (sec, >start) |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+### FFmpeg — Upload File
+
+`POST /v1/ffmpeg/upload` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.upload.run({ ... })` |
+| Python | `client.ffmpeg.upload.run(...)` |
+| Java | `client.ffmpeg().upload().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `file` | file | yes | Media file, <=200MB (multipart form field) |
+
+### FFmpeg — Watermark
+
+`POST /v1/ffmpeg/watermark` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.ffmpeg.watermark.run({ ... })` |
+| Python | `client.ffmpeg.watermark.run(...)` |
+| Java | `client.ffmpeg().watermark().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputUrl` | string | yes | Input media URL on a trusted allowlist domain (platform CDN or a trusted-source CDN); upload first to obtain one, or use an asset URL already on a trusted CDN |
+| `imageUrl` | string | yes | Watermark image URL (allowlist domain) |
+| `position` | string | no | Position: tl / tr / bl / br / center, default br |
+| `opacity` | number | no | Opacity [0,1], default 1.0 |
+| `margin` | integer | no | Margin px [0,200], default 10 |
+| `webhookUrl` | string | no | Completion webhook URL (optional) |
+
+
+<!-- source: docs/reference/image.md -->
+
+# Image generation
+
+23 capabilities. Every method is available in the Node, Python and Java SDKs with the same name (`camelCase` in Node and Java, `snake_case` in Python). Asynchronous capabilities also have `submit` (returns a task) next to `run`. See [Tasks](../tasks.md) for how waiting works.
+
+## hunyuan-image
+
+### Tencent Hunyuan Image · 3D — 3D Model Generation
+
+`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.hunyuanImage._3d.run({ ... })` |
+| Python | `client.image.hunyuan_image._3d.run(...)` |
+| Java | `client.image().hunyuanImage()._3d().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | hunyuan-3d-3.1 / hunyuan-3d-3.1-geometry |
+| `prompt` | string | no | Text description (or imageUrls) |
+| `imageUrls` | any[] | no | A single reference image (array with 1 item; or prompt) |
+| `seed` | integer | no | Random seed (optional) |
+
+### Tencent Hunyuan Image · 3D — Reference to Image
+
+`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.hunyuanImage.imageToImage.run({ ... })` |
+| Python | `client.image.hunyuan_image.image_to_image.run(...)` |
+| Java | `client.image().hunyuanImage().imageToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: hunyuan-image-3.5-preview / hunyuan-image-3.0 |
+| `prompt` | string | no | Image description (optional) |
+| `imageUrls` | any[] | yes | Reference image URL array (publicly reachable); limit per the table |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+### Tencent Hunyuan Image · 3D — Panorama
+
+`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.hunyuanImage.panorama.run({ ... })` |
+| Python | `client.image.hunyuan_image.panorama.run(...)` |
+| Java | `client.image().hunyuanImage().panorama().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Fixed hunyuan-world-panorama-2.1 |
+| `prompt` | string | yes | Scene description |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+### Tencent Hunyuan Image · 3D — Text to Image
+
+`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.hunyuanImage.textToImage.run({ ... })` |
+| Python | `client.image.hunyuan_image.text_to_image.run(...)` |
+| Java | `client.image().hunyuanImage().textToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: hunyuan-image-3.5-preview / hunyuan-image-3.0 |
+| `prompt` | string | yes | Image description |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+## kling-image
+
+### Kling Image — Reference to Image
+
+`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.klingImage.imageToImage.run({ ... })` |
+| Python | `client.image.kling_image.image_to_image.run(...)` |
+| Java | `client.image().klingImage().imageToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: kling-image-3.0 / kling-image-3.0-omni / kling-image-o1 / kling-image-2.1 |
+| `prompt` | string | no | Image description (optional) |
+| `imageUrls` | any[] | yes | Reference image URL array (publicly reachable); limit per the table |
+| `resolution` | string | no | 1K / 2K / 4K, only tiers priced in the table, default = lowest tier; accepted only by kling-image-3.0 / kling-image-3.0-omni / kling-image-o1 / kling-image-2.1 (others use the default output and reject it) |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `numImages` | integer | no | Number of images 1-9, billed per image, default 1 (only kling-image-3.0 / kling-image-3.0-omni / kling-image-o1 / kling-image-2.1) |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+### Kling Image — Text to Image
+
+`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.klingImage.textToImage.run({ ... })` |
+| Python | `client.image.kling_image.text_to_image.run(...)` |
+| Java | `client.image().klingImage().textToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: kling-image-3.0 / kling-image-3.0-omni / kling-image-o1 / kling-image-2.1 |
+| `prompt` | string | yes | Image description |
+| `resolution` | string | no | 1K / 2K / 4K, only tiers priced in the table, default = lowest tier; accepted only by kling-image-3.0 / kling-image-3.0-omni / kling-image-o1 / kling-image-2.1 (others use the default output and reject it) |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `numImages` | integer | no | Number of images 1-9, billed per image, default 1 (only kling-image-3.0 / kling-image-3.0-omni / kling-image-o1 / kling-image-2.1) |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+## mingmou-image
+
+### Tencent Mingmou Image — Text to Image
+
+`POST /api/cqt/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.mingmouImage.textToImage.run({ ... })` |
+| Python | `client.image.mingmou_image.text_to_image.run(...)` |
+| Java | `client.image().mingmouImage().textToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: mingmou-image-1.0 |
+| `prompt` | string | yes | Image description |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+## mj
+
+### Midjourney — Text to Image
+
+`POST /api/cqt/generator/mj` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.mj.textToImage.run({ ... })` |
+| Python | `client.image.mj.text_to_image.run(...)` |
+| Java | `client.image().mj().textToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: mj-v8.2 / mj-v8.1 / mj-v7 / mj-niji7 |
+| `prompt` | string | yes | Image description |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+## nano
+
+### Nano Banana — Image to Image
+
+`POST /api/cqt/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.nano.imageToImage.run({ ... })` |
+| Python | `client.image.nano.image_to_image.run(...)` |
+| Java | `client.image().nano().imageToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Same as above |
+| `prompt` | string | yes | Image description |
+| `filesUrl` | string[] | yes | Reference image URL(s) |
+| `numImages` | integer | no | Number of images 1-4 |
+| `aspectRatio` | string | no | Output ratio |
+
+### Nano Banana — Synchronous call (Gemini protocol)
+
+`POST /v1beta/models/{model}:generateContent` — synchronous; `run` returns the result directly.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.nano.syncCall.run({ ... })` |
+| Python | `client.image.nano.sync_call.run(...)` |
+| Java | `client.image().nano().syncCall().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model id in the URL path (tier mapping): gemini-2.5-flash-image (Nano, 1K) / gemini-3-pro-image-preview (Nano Pro, 1K/2K/4K) / gemini-3.1-flash-image-preview (Nano 2, 1K/2K/4K) |
+| `contents` | any[] | yes | Native Gemini contents array; each item has role and parts[]. Text-to-image usually needs a single role="user" item. |
+| `generationConfig` | object | yes | Generation config object; see the sub-fields below |
+
+### Nano Banana — multipart form upload (text-to-image / image-to-image)
+
+`POST /v1beta/models/{model}:generateContent` — synchronous; `run` returns the result directly.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.nano.syncCallMultipart.run({ ... })` |
+| Python | `client.image.nano.sync_call_multipart.run(...)` |
+| Java | `client.image().nano().syncCallMultipart().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model id in the URL path (tier mapping): gemini-2.5-flash-image (Nano, 1K) / gemini-3-pro-image-preview (Nano Pro, 1K/2K/4K) / gemini-3.1-flash-image-preview (Nano 2). model comes from the URL path only, never a form field. |
+| `prompt` | string | yes | Text prompt: describes the image for text-to-image, or the edit instruction for image-to-image |
+| `image` | file | no | Reference image file (for image-to-image). Repeat the field for up to 4 images: -F image=@a.png -F image=@b.png; omit for text-to-image. png / jpg / webp |
+| `n` | number | no | Number of images, max 4 (maps to generationConfig.candidateCount), default 1; charged per image (xN) and settled by the number of successful images |
+
+### Nano Banana — Text to Image
+
+`POST /api/cqt/generator/nano` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.nano.textToImage.run({ ... })` |
+| Python | `client.image.nano.text_to_image.run(...)` |
+| Java | `client.image().nano().textToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | nano-banana / -pro / -2 / -2.1, default nano-banana |
+| `prompt` | string | yes | Image description |
+| `numImages` | integer | no | Number of images 1-4, default 1 |
+| `aspectRatio` | string | no | Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 those four are 1K only) |
+| `resolution` | string | no | Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 support 2K/4K) |
+| `outputFormat` | string | no | Output format (optional) |
+
+## qwen
+
+### Qwen Image — Image Editing
+
+`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.qwen.imageEdit.run({ ... })` |
+| Python | `client.image.qwen.image_edit.run(...)` |
+| Java | `client.image().qwen().imageEdit().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | qwen-image-edit-plus / wan2.5-i2i-preview |
+| `prompt` | string | yes | Edit instruction |
+| `imageUrls` | string[] | yes | Image URL(s) to edit |
+| `aspectRatio` | string | no | Output ratio |
+| `numImages` | integer | no | Number of images, default 1 |
+| `webhookUrl` | string | no | Completion webhook URL |
+
+### Qwen Image — Text to Image
+
+`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.qwen.textToImage.run({ ... })` |
+| Python | `client.image.qwen.text_to_image.run(...)` |
+| Java | `client.image().qwen().textToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | qwen-image / qwen-image-plus / qwen-image-2.0 / qwen-image-2.0-pro / qwen-image-max / qwen-image-plus-2026-01-09 / wan2.7-image / wan2.7-image-pro / wan2.5-t2i-preview |
+| `prompt` | string | yes | Image description |
+| `aspectRatio` | string | no | Output ratio: 1:1 / 16:9 / 9:16 / 4:3 / 3:4 / 2:3 / 3:2 / 21:9 |
+| `numImages` | integer | no | Number of images, default 1 (affects billing) |
+| `negativePrompt` | string | no | Negative prompt |
+| `promptExtend` | boolean | no | Whether to extend the prompt, default true |
+| `webhookUrl` | string | no | Completion webhook URL |
+
+## seedream
+
+### Seedream — Reference to Image
+
+`POST /api/cqt/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.seedream.imageToImage.run({ ... })` |
+| Python | `client.image.seedream.image_to_image.run(...)` |
+| Java | `client.image().seedream().imageToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: seedream-5.0-pro / seedream-5.0-lite / seedream-4.5 / seedream-4.0 |
+| `prompt` | string | no | Image description (optional) |
+| `imageUrls` | any[] | yes | Reference image URL array (publicly reachable); limit per the table |
+| `resolution` | string | no | 1K / 2K / 4K, only tiers priced in the table, default = lowest tier; accepted only by seedream-5.0-pro / seedream-5.0-lite / seedream-4.5 / seedream-4.0 (others use the default output and reject it) |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+### Seedream — Text to Image
+
+`POST /api/cqt/generator/seedream` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.seedream.textToImage.run({ ... })` |
+| Python | `client.image.seedream.text_to_image.run(...)` |
+| Java | `client.image().seedream().textToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: seedream-5.0-pro / seedream-5.0-lite / seedream-4.5 / seedream-4.0 |
+| `prompt` | string | yes | Image description |
+| `resolution` | string | no | 1K / 2K / 4K, only tiers priced in the table, default = lowest tier; accepted only by seedream-5.0-pro / seedream-5.0-lite / seedream-4.5 / seedream-4.0 (others use the default output and reject it) |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+## gpt-image
+
+### GPT-Image — Image to Image
+
+`POST /api/cqt/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.gptImage.imageToImage.run({ ... })` |
+| Python | `client.image.gpt_image.image_to_image.run(...)` |
+| Java | `client.image().gptImage().imageToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | gpt-image-1 / gpt-image-1.5 / gpt-image-2 / gpt-image-2.5-flare / gpt-image-2.5-sunburst |
+| `prompt` | string | yes | Image description (1–4000 chars) |
+| `filesUrl` | string[] | yes | Reference image URL(s) |
+| `size` | string | no | Prefer official pixel sizes (default 1024x1024). Square 1024x1024 / 2048x2048(2K); landscape 1536x1024 / 1792x1024 / 1920x1080 / 2048x1152(2K) / 3840x2160(4K); portrait 1024x1536 / 1024x1792 / 1080x1920 / 2160x3840(4K). Ratio aliases 1:1 / 2:3 / 3:2 / 16:9 / 9:16 are legacy-only (not recommended); invalid/missing falls back to 1024x1024 |
+
+### GPT-Image — Synchronous call (GPT-Image)
+
+`POST /v1/images/generations` — synchronous; `run` returns the result directly.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.gptImage.syncCall.run({ ... })` |
+| Python | `client.image.gpt_image.sync_call.run(...)` |
+| Java | `client.image().gptImage().syncCall().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | gpt-image-1 / gpt-image-1.5 / gpt-image-2 / gpt-image-2.5-flare / gpt-image-2.5-sunburst |
+| `prompt` | string | yes | Image description |
+| `size` | string | no | Output size (official pixels, default 1024x1024) |
+| `response_format` | string | no | url (a stable, long-lived link on our CDN — it does not expire shortly after generation) or b64_json (inline image data; gpt-image-1 often returns this) |
+
+### GPT-Image — Image-to-image (edits)
+
+`POST /v1/images/edits` — synchronous; `run` returns the result directly.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.gptImage.syncCallEdits.run({ ... })` |
+| Python | `client.image.gpt_image.sync_call_edits.run(...)` |
+| Java | `client.image().gptImage().syncCallEdits().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | gpt-image-1 / gpt-image-1.5 / gpt-image-2 / gpt-image-2.5-flare / gpt-image-2.5-sunburst |
+| `image` | file[] | yes | Reference image file(s) (repeat the image[] field for multiple). png / jpg / webp |
+| `prompt` | string | yes | Edit / redraw description |
+| `mask` | file | no | Optional. Inpainting mask (transparent area = region to redraw); must match the reference image size |
+| `size` | string | no | Output size (official pixels, default 1024x1024) |
+| `response_format` | string | no | url (our CDN link) or b64_json (inline image data) |
+
+### GPT-Image — Image variations
+
+`POST /v1/images/variations` — synchronous; `run` returns the result directly.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.gptImage.syncCallVariations.run({ ... })` |
+| Python | `client.image.gpt_image.sync_call_variations.run(...)` |
+| Java | `client.image().gptImage().syncCallVariations().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | gpt-image-1 / gpt-image-1.5 / gpt-image-2 / gpt-image-2.5-flare / gpt-image-2.5-sunburst |
+| `image` | file[] | yes | Reference image file (single). png / jpg / webp |
+| `size` | string | no | Output size (official pixels, default 1024x1024) |
+| `response_format` | string | no | url (our CDN link) or b64_json (inline image data) |
+
+### GPT-Image — Text to Image
+
+`POST /api/cqt/generator/gpt-image` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.gptImage.textToImage.run({ ... })` |
+| Python | `client.image.gpt_image.text_to_image.run(...)` |
+| Java | `client.image().gptImage().textToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | gpt-image-1 / gpt-image-1.5 / gpt-image-2 / gpt-image-2.5-flare / gpt-image-2.5-sunburst |
+| `prompt` | string | yes | Image description (1–4000 chars) |
+| `size` | string | no | Prefer official pixel sizes (default 1024x1024). Square 1024x1024 / 2048x2048(2K); landscape 1536x1024 / 1792x1024 / 1920x1080 / 2048x1152(2K) / 3840x2160(4K); portrait 1024x1536 / 1024x1792 / 1080x1920 / 2160x3840(4K). Ratio aliases 1:1 / 2:3 / 3:2 / 16:9 / 9:16 are legacy-only (not recommended); invalid/missing falls back to 1024x1024 |
+
+## vidu-image
+
+### Vidu Image — Reference to Image
+
+`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.viduImage.imageToImage.run({ ... })` |
+| Python | `client.image.vidu_image.image_to_image.run(...)` |
+| Java | `client.image().viduImage().imageToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: vidu-image-q2 |
+| `prompt` | string | no | Image description (optional) |
+| `imageUrls` | any[] | yes | Reference image URL array (publicly reachable); limit per the table |
+| `resolution` | string | no | 1K / 2K / 4K, only tiers priced in the table, default = lowest tier; accepted only by vidu-image-q2 (others use the default output and reject it) |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+### Vidu Image — Text to Image
+
+`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.image.viduImage.textToImage.run({ ... })` |
+| Python | `client.image.vidu_image.text_to_image.run(...)` |
+| Java | `client.image().viduImage().textToImage().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: vidu-image-q2 |
+| `prompt` | string | yes | Image description |
+| `resolution` | string | no | 1K / 2K / 4K, only tiers priced in the table, default = lowest tier; accepted only by vidu-image-q2 (others use the default output and reject it) |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 1:1 / 16:9 / 9:16 |
+| `negativePrompt` | string | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `seed` | integer | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+| `enhancePrompt` | boolean | no | Negative prompt / random seed / auto-enhance prompt (optional) |
+
+
+<!-- source: docs/reference/music.md -->
+
+# Music generation
+
+39 capabilities. Every method is available in the Node, Python and Java SDKs with the same name (`camelCase` in Node and Java, `snake_case` in Python). Asynchronous capabilities also have `submit` (returns a task) next to `run`. See [Tasks](../tasks.md) for how waiting works.
+
+## elevenlabs
+
+### ElevenLabs SFX — Generate Sound Effect
+
+`POST /api/cqt/generator/elevenlabs` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.elevenlabs.soundEffect.run({ ... })` |
+| Python | `client.music.elevenlabs.sound_effect.run(...)` |
+| Java | `client.music().elevenlabs().soundEffect().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: elevenlabs-sound-v2 |
+| `prompt` | string | yes | Sound effect description |
+| `duration` | integer | no | Duration (sec) 1-30, default 5 |
+
+## lyria
+
+### Lyria Music — Generate Music
+
+`POST /api/cqt/generator/lyria` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.lyria.music.run({ ... })` |
+| Python | `client.music.lyria.music.run(...)` |
+| Java | `client.music().lyria().music().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: lyria-3.0-clip / lyria-3.0-pro |
+| `prompt` | string | yes | Style / mood / instruments (optional when lyrics is given) |
+| `lyrics` | string | no | Lyrics (optional); [verse] / [chorus] section tags supported |
+
+## minimax-music
+
+### MiniMax Music — Generate Music
+
+`POST /api/cqt/generator/minimax-music` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.minimaxMusic.music.run({ ... })` |
+| Python | `client.music.minimax_music.music.run(...)` |
+| Java | `client.music().minimaxMusic().music().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: minimax-music-3.0 / minimax-music-2.6 / minimax-music-2.5 / minimax-music-2.0 |
+| `prompt` | string | yes | Style / mood / instruments (optional when lyrics is given) |
+| `lyrics` | string | no | Lyrics (optional); [verse] / [chorus] section tags supported |
+
+## mureka
+
+### Mureka Music — Generate Music
+
+`POST /api/cqt/generator/mureka` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.mureka.music.run({ ... })` |
+| Python | `client.music.mureka.music.run(...)` |
+| Java | `client.music().mureka().music().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: mureka-song-9 / mureka-song-8 |
+| `prompt` | string | yes | Style / mood / instruments (optional when lyrics is given) |
+| `lyrics` | string | yes | Lyrics (required; generation fails without lyrics); [verse] / [chorus] section tags supported |
+
+## suno
+
+### Suno — Add Instrumental
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.addInstrumental.run({ ... })` |
+| Python | `client.music.suno.add_instrumental.run(...)` |
+| Java | `client.music().suno().addInstrumental().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `clipId` | string | yes | Source clip ID |
+| `rangeStartS` | number | yes | Start second of the section |
+| `rangeEndS` | number | yes | End second of the section |
+
+### Suno — Add Vocals
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.addVocals.run({ ... })` |
+| Python | `client.music.suno.add_vocals.run(...)` |
+| Java | `client.music().suno().addVocals().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `clipId` | string | yes | Source clip ID |
+| `rangeStartS` | number | yes | Start second of the section |
+| `rangeEndS` | number | yes | End second of the section |
+
+### Suno — Adjust Speed
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.adjustSpeed.run({ ... })` |
+| Python | `client.music.suno.adjust_speed.run(...)` |
+| Java | `client.music().suno().adjustSpeed().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | Source clip ID |
+| `speedMultiplier` | number | yes | Speed multiplier, 0.25-4.0 (1.0 = original) |
+| `keepPitch` | boolean | no | Keep original pitch (true recommended) |
+| `title` | string | no | New title (optional) |
+
+### Suno — Crop
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.audioCrop.run({ ... })` |
+| Python | `client.music.suno.audio_crop.run(...)` |
+| Java | `client.music().suno().audioCrop().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | Source clip ID |
+| `cropStartS` | number | yes | Crop start second |
+| `cropEndS` | number | yes | Crop end second |
+| `isCropRemove` | boolean | no | false = keep selection (default) / true = remove selection |
+
+### Suno — Fade In / Out
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.audioFade.run({ ... })` |
+| Python | `client.music.suno.audio_fade.run(...)` |
+| Java | `client.music().suno().audioFade().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | Source clip ID |
+| `fadeInTime` | number | no | Fade-in end time (seconds); either this or fadeOutTime |
+| `fadeOutTime` | number | no | Fade-out start time (seconds); either this or fadeInTime |
+| `title` | string | no | Title after the op (optional) |
+
+### Suno — Cover
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.cover.run({ ... })` |
+| Python | `client.music.suno.cover.run(...)` |
+| Java | `client.music().suno().cover().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `clipId` | string | yes | ID of the clip to cover |
+| `customMode` | boolean | no | Custom mode: when true, prompt is exact lyrics; when false, a style description |
+| `prompt` | string | no | Style / rework description, e.g. "make it a female reggae voice" |
+| `tags` | string | no | Target style tags, e.g. Hip-Hop/Rap, Happy |
+| `title` | string | no | Song title |
+| `vocalGender` | `m` \| `f` | no | Vocal gender: m (male) / f (female) |
+| `makeInstrumental` | boolean | no | Instrumental only (no vocals), default false |
+| `styleWeight` | number | no | Style weight; higher sticks closer to tags |
+| `audioWeight` | number | no | Original-audio influence weight (for audio-based tasks) |
+| `weirdnessConstraint` | number | no | Creativity / weirdness; higher is bolder |
+| `personaId` | string | no | Voice persona ID (sing with a persona) |
+| `artistClipId` | string | no | Reference clip ID for style |
+
+### Suno — Create New Music
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.create.run({ ... })` |
+| Python | `client.music.suno.create.run(...)` |
+| Java | `client.music().suno().create().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version: v6 (v6 Pro — strongest and most balanced, recommended default) / v6-mini (lighter, less resource-hungry) / v6-wild (better for experimental, wilder styles). Legacy v55 / v50 / v45+ / v45 / v45-lite / v40 are still accepted but always run as v6 Pro; to use mini / wild you must pass v6-mini / v6-wild explicitly. |
+| `prompt` | string | no | Style description, or exact lyrics in custom mode |
+| `tags` | string | no | Style tags, e.g. Pop, Upbeat |
+| `title` | string | no | Song title |
+| `customMode` | boolean | no | Custom mode: when true, prompt is exact lyrics; when false, a style description |
+| `negativeTags` | string \| any[] | no | Style tags to exclude |
+| `vocalGender` | `m` \| `f` | no | Vocal gender: m (male) / f (female) |
+| `makeInstrumental` | boolean | no | Instrumental only (no vocals), default false |
+| `styleWeight` | number | no | Style weight; higher sticks closer to tags |
+| `audioWeight` | number | no | Original-audio influence weight (for audio-based tasks) |
+| `weirdnessConstraint` | number | no | Creativity / weirdness; higher is bolder |
+| `personaId` | string | no | Voice persona ID (sing with a persona) |
+| `artistClipId` | string | no | Reference clip ID for style |
+
+### Suno — Custom Model
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.customModel.run({ ... })` |
+| Python | `client.music.suno.custom_model.run(...)` |
+| Java | `client.music().suno().customModel().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `audioUrl` | string[] | yes | Array of training audio URLs (>=6 downloadable links) |
+| `name` | string | yes | Custom model name |
+
+### Suno — Song Download
+
+`POST /api/cqt/v2/suno/download` — synchronous; `run` returns the result directly.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.download.run({ ... })` |
+| Python | `client.music.suno.download.run(...)` |
+| Java | `client.music().suno().download().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | no | Song clip ID. Exactly one of clipId / url / taskId is required (if several are sent, priority is clipId > url > taskId) |
+| `url` | string | no | Suno song page URL, e.g. https://suno.com/song/<clipId>; the ID is extracted automatically (one of the three) |
+| `taskId` | string | no | One of your suno task IDs (the one returned on submit and used with GET /api/cqt/info/suno?id=); the clip ID is resolved from that task automatically (one of the three). If the task result is queryable, it is downloadable — ownership is not checked here either. For export tasks (mp4 / wav / timeline / downbeats) that have no clip list, the clip ID submitted with the task is used |
+| `clipIndex` | number | no | Used with taskId: a generation task usually yields 2 songs — pick which one (0-based, default 0). One call downloads one song; if out of range, the error tells you how many songs the task actually has |
+
+### Suno — Export MP4 / WAV / Timeline / Downbeats
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.export.run({ ... })` |
+| Python | `client.music.suno.export.run(...)` |
+| Java | `client.music().suno().export().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | Source clip ID |
+
+### Suno — Extend Song
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.extend.run({ ... })` |
+| Python | `client.music.suno.extend.run(...)` |
+| Java | `client.music().suno().extend().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `clipId` | string | yes | ID of the clip to extend |
+| `continueAt` | number | no | Second to continue from |
+| `styleWeight` | number | no | Style weight; higher sticks closer to tags |
+| `audioWeight` | number | no | Original-audio influence weight (for audio-based tasks) |
+| `weirdnessConstraint` | number | no | Creativity / weirdness; higher is bolder |
+| `personaId` | string | no | Voice persona ID (sing with a persona) |
+| `artistClipId` | string | no | Reference clip ID for style |
+
+### Suno — Get Instrument Stems (MIDI)
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.genStemAll.run({ ... })` |
+| Python | `client.music.suno.gen_stem_all.run(...)` |
+| Java | `client.music().suno().genStemAll().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | ID of the song clip to split |
+
+### Suno — Vocal + Instrumental Split
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.genStemTwo.run({ ... })` |
+| Python | `client.music.suno.gen_stem_two.run(...)` |
+| Java | `client.music().suno().genStemTwo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | ID of the song clip to split |
+
+### Suno — Cover Image
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.imageGenerate.run({ ... })` |
+| Python | `client.music.suno.image_generate.run(...)` |
+| Java | `client.music().suno().imageGenerate().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prompt` | string | yes | Cover image description |
+| `imageGenCategory` | string | no | basic (default, 2) / advanced (80) |
+
+### Suno — Generate from Inspiration
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.inspiration.run({ ... })` |
+| Python | `client.music.suno.inspiration.run(...)` |
+| Java | `client.music().suno().inspiration().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `playlistId` | string | yes | Inspiration playlist ID (from playlist_create) |
+| `prompt` | string | no | Optional extra style description |
+| `personaId` | string | no | Vox Persona mode (optional): with artistClipId + personaStyle="vox" to sing with a voice persona |
+| `styleWeight` | number | no | Style weight; higher sticks closer to tags |
+| `audioWeight` | number | no | Original-audio influence weight (for audio-based tasks) |
+| `weirdnessConstraint` | number | no | Creativity / weirdness; higher is bolder |
+| `artistClipId` | string | no | Reference clip ID for style |
+
+### Suno — Generate Lyrics
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.lyrics.run({ ... })` |
+| Python | `client.music.suno.lyrics.run(...)` |
+| Java | `client.music().suno().lyrics().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prompt` | string | yes | Lyric theme description |
+
+### Suno — Mashup Two Songs
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.mashup.run({ ... })` |
+| Python | `client.music.suno.mashup.run(...)` |
+| Java | `client.music().suno().mashup().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `mashupClipIds` | any[] | yes | The two clip IDs to mash up (exactly 2) |
+
+### Suno — Merge Two Lyrics
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.mashupLyrics.run({ ... })` |
+| Python | `client.music.suno.mashup_lyrics.run(...)` |
+| Java | `client.music().suno().mashupLyrics().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `lyricsA` | string | yes | First lyrics text |
+| `lyricsB` | string | yes | Second lyrics text |
+
+### Suno — MIDI Download
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.midi.run({ ... })` |
+| Python | `client.music.suno.midi.run(...)` |
+| Java | `client.music().suno().midi().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | Must be a clipId returned by gen_stem_all on your own account |
+
+### Suno — Voice Persona
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.persona.run({ ... })` |
+| Python | `client.music.suno.persona.run(...)` |
+| Java | `client.music().suno().persona().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | Source clip ID providing the voice |
+| `name` | string | yes | Persona name |
+| `description` | string | no | Persona description, e.g. "soulful R&B voice" |
+| `is_public` | boolean | no | Whether the persona is public, default false |
+| `persona_type` | string | no | Persona type, e.g. vox (voice) |
+| `vox_audio_id` | string | no | Vox audio ID (source for extracting the voice) |
+| `vocal_start_s` | number | no | Vocal segment start (seconds) |
+| `vocal_end_s` | number | no | Vocal segment end (seconds) |
+| `user_input_styles` | string | no | Style description, e.g. "soulful vocals, R&B, smooth harmonies" |
+
+### Suno — Create Inspiration Playlist
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.playlistCreate.run({ ... })` |
+| Python | `client.music.suno.playlist_create.run(...)` |
+| Java | `client.music().suno().playlistCreate().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipIds` | any[] | yes | Inspiration clip IDs (1-4, same account; used as account anchor) |
+| `name` | string | no | Playlist name, default "Untitled" |
+
+### Suno — Remaster
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.remaster.run({ ... })` |
+| Python | `client.music.suno.remaster.run(...)` |
+| Java | `client.music().suno().remaster().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | ID of the clip to remaster |
+| `modelName` | string | yes | chirp-carp (V5, recommended) / chirp-bass (V4.5+) |
+
+### Suno — Replace & Auto-merge
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.replaceAuto.run({ ... })` |
+| Python | `client.music.suno.replace_auto.run(...)` |
+| Java | `client.music().suno().replaceAuto().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `taskId` | string | yes | Task ID the source song belongs to — source: the taskId returned by the prior generation task (that response’s data.id) |
+| `clipId` | string | yes | Source song clip ID to edit — source: a song id from that taskId’s result (becomes this edit’s edit_session_id) |
+| `rangeStartS` | number | yes | Start second of the section to replace — source: chosen by you, must fall within the source track |
+| `rangeEndS` | number | yes | End second of the section to replace — source: chosen by you, must be greater than rangeStartS |
+| `infillLyrics` | string | yes | New lyrics for the replaced section — source: your input (echoed to result concat_history.infill_lyrics) |
+| `tags` | string | no | Style tags — source: your input, shapes the replaced section’s style (written to result metadata.tags) |
+| `title` | string | no | New song title — source: your input (echoed in data.param.title; the finished song.title may keep the original name) |
+| `infillType` | string | no | smart (default, smart stitching) / classic / fixed — source: your choice |
+
+### Suno — Merge Clips
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.replaceMerge.run({ ... })` |
+| Python | `client.music.suno.replace_merge.run(...)` |
+| Java | `client.music().suno().replaceMerge().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `clipId` | string | yes | Clip ID to merge |
+| `editSessionId` | string | yes | Edit session ID (from a replace_section task) |
+
+### Suno — Replace Section
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.replaceSection.run({ ... })` |
+| Python | `client.music.suno.replace_section.run(...)` |
+| Java | `client.music().suno().replaceSection().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `taskId` | string | yes | Task ID the source song belongs to |
+| `clipId` | string | yes | Source song clip ID |
+| `rangeStartS` | number | yes | Start second of the section to replace |
+| `rangeEndS` | number | yes | End second of the section to replace |
+| `infillLyrics` | string | yes | New lyrics for the replaced section |
+| `tags` | string | no | Style tags |
+| `title` | string | no | Song title |
+| `infillType` | string | no | smart (default) / classic / fixed |
+
+### Suno — Sample
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.sample.run({ ... })` |
+| Python | `client.music.suno.sample.run(...)` |
+| Java | `client.music().suno().sample().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `clipId` | string | yes | Source clip ID |
+| `rangeStartS` | number | yes | Sample start second |
+| `rangeEndS` | number | yes | Sample end second |
+| `styleWeight` | number | no | Style weight; higher sticks closer to tags |
+| `audioWeight` | number | no | Original-audio influence weight (for audio-based tasks) |
+| `weirdnessConstraint` | number | no | Creativity / weirdness; higher is bolder |
+| `personaId` | string | no | Voice persona ID (sing with a persona) |
+| `artistClipId` | string | no | Reference clip ID for style |
+
+### Suno — Generate Sound Effect
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.sound.run({ ... })` |
+| Python | `client.music.suno.sound.run(...)` |
+| Java | `client.music().suno().sound().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `sound` | object | yes | Sound object with sub-fields description / type / key / bpm (see below) |
+
+### Suno — Upload Audio
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.upload.run({ ... })` |
+| Python | `client.music.suno.upload.run(...)` |
+| Java | `client.music().suno().upload().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `audioUrl` | string | yes | Downloadable audio URL |
+
+### Suno — Cover Uploaded Audio
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.uploadCover.run({ ... })` |
+| Python | `client.music.suno.upload_cover.run(...)` |
+| Java | `client.music().suno().uploadCover().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `audioUrl` | string | yes | Downloadable URL of your uploaded audio |
+| `customMode` | boolean | no | Custom mode: when true, prompt is exact lyrics; when false, a style description |
+| `prompt` | string | no | Style / rework description, e.g. "make it a female reggae voice" |
+| `tags` | string | no | Target style tags, e.g. Hip-Hop/Rap, Happy |
+| `title` | string | no | Song title |
+| `vocalGender` | `m` \| `f` | no | Vocal gender: m (male) / f (female) |
+| `makeInstrumental` | boolean | no | Instrumental only (no vocals), default false |
+| `styleWeight` | number | no | Style weight; higher sticks closer to tags |
+| `audioWeight` | number | no | Original-audio influence weight (for audio-based tasks) |
+| `weirdnessConstraint` | number | no | Creativity / weirdness; higher is bolder |
+| `personaId` | string | no | Voice persona ID (sing with a persona) |
+| `artistClipId` | string | no | Reference clip ID for style |
+
+### Suno — Extend Uploaded Audio
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.uploadExtend.run({ ... })` |
+| Python | `client.music.suno.upload_extend.run(...)` |
+| Java | `client.music().suno().uploadExtend().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `audioUrl` | string | yes | Downloadable URL of your uploaded audio |
+| `continueAt` | number | no | Second in the uploaded audio to continue from |
+| `customMode` | boolean | no | Custom mode: when true, prompt is exact lyrics; when false, a style description |
+| `prompt` | string | no | Style description or lyrics (depends on customMode) |
+| `tags` | string | no | Style tags, e.g. Happy, Party |
+| `negativeTags` | string \| any[] | no | Style tags to exclude |
+| `title` | string | no | Song title |
+| `makeInstrumental` | boolean | no | Instrumental only (no vocals), default false |
+| `styleWeight` | number | no | Style weight; higher sticks closer to tags |
+| `audioWeight` | number | no | Original-audio influence weight (for audio-based tasks) |
+| `weirdnessConstraint` | number | no | Creativity / weirdness; higher is bolder |
+| `personaId` | string | no | Voice persona ID (sing with a persona) |
+| `artistClipId` | string | no | Reference clip ID for style |
+
+### Suno — Enhance Tags
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.upsampleTags.run({ ... })` |
+| Python | `client.music.suno.upsample_tags.run(...)` |
+| Java | `client.music().suno().upsampleTags().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prompt` | string | yes | Style tags/description to enhance |
+
+### Suno — Reuse Style with New Lyrics
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.useStylesLyrics.run({ ... })` |
+| Python | `client.music.suno.use_styles_lyrics.run(...)` |
+| Java | `client.music().suno().useStylesLyrics().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Model version (v6 recommended) |
+| `clipId` | string | yes | Source clip ID providing the style |
+| `prompt` | string | yes | New lyrics |
+| `styleWeight` | number | no | Style weight; higher sticks closer to tags |
+| `audioWeight` | number | no | Original-audio influence weight (for audio-based tasks) |
+| `weirdnessConstraint` | number | no | Creativity / weirdness; higher is bolder |
+| `personaId` | string | no | Voice persona ID (sing with a persona) |
+| `artistClipId` | string | no | Reference clip ID for style |
+
+### Suno — Standalone Video
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.videoStandalone.run({ ... })` |
+| Python | `client.music.suno.video_standalone.run(...)` |
+| Java | `client.music().suno().videoStandalone().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `prompt` | string | yes | Video scene description |
+| `duration` | integer | no | Duration (sec), 5-30, default 5 |
+
+### Suno — Voice Persona ②: Complete
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.voicePersonaComplete.run({ ... })` |
+| Python | `client.music.suno.voice_persona_complete.run(...)` |
+| Java | `client.music().suno().voicePersonaComplete().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `taskId` | string | yes | Session taskId returned by voicePersona_init |
+| `verificationAudioUrl` | string | yes | URL of the recording reading the verification phrase |
+| `name` | string | yes | Persona name |
+| `description` | string | no | Persona description (optional) |
+| `isPublic` | boolean | no | Whether the persona is public, default false |
+
+### Suno — Voice Persona ①: Init
+
+`POST /api/cqt/generator/suno` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.music.suno.voicePersonaInit.run({ ... })` |
+| Python | `client.music.suno.voice_persona_init.run(...)` |
+| Java | `client.music().suno().voicePersonaInit().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `voiceAudioUrl` | string | yes | Downloadable URL of your voice audio (WAV/MP3) |
+| `language` | string | yes | Verification-phrase language: zh/en/ja/ko/es/fr/de/pt/ru/hi |
+| `vocalStartS` | number | no | Vocal extraction start second, default 0 |
+| `vocalEndS` | number | no | Vocal extraction end second, default auto-detected |
+
+
+<!-- source: docs/reference/tts.md -->
+
+# Text to speech
+
+1 capability. Every method is available in the Node, Python and Java SDKs with the same name (`camelCase` in Node and Java, `snake_case` in Python). Asynchronous capabilities also have `submit` (returns a task) next to `run`. See [Tasks](../tasks.md) for how waiting works.
+
+### Text to speech
+
+`POST /v1/tts` — synchronous; `run` returns the result directly.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.tts.synthesize.run({ ... })` |
+| Python | `client.tts.synthesize.run(...)` |
+| Java | `client.tts().synthesize().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `text` | string | no | Text to synthesize (long text is auto-segmented and stitched); up to ~256KB. Mutually exclusive with segments |
+| `segments` | any[] | no | Per-sentence rate / pitch / volume — see “Per-sentence control”. Mutually exclusive with text, max 200 segments |
+| `voice` | string | no | Voice — use a shortName from GET /v1/tts/voices; if set it must be a supported voice |
+| `format` | string | no | Output format: mp3 (default) / mp3-high / webm (web playback, max 2000 chars per request) — see “Output formats” |
+| `rate` | string | no | Rate: x-slow / slow / medium / fast / x-fast / default, or percentage +40% / -20%, or a multiplier like 1.0 |
+| `pitch` | string | no | Pitch: x-low ~ x-high / default, or a signed offset +2st / -5Hz / +10%, or an absolute value like 150Hz |
+| `volume` | string | no | Volume: silent / x-soft / soft / medium / loud / x-loud / default, or +20% / +6dB / 0–100 |
+| `subtitle` | boolean | no | Also return an SRT subtitle strictly aligned to the audio — see “Subtitles”. No extra charge |
+| `model` | string | no | Omit (or edge) for the default channel described in this table; set a Qwen model id to switch — its params are in the “Qwen models” tab. Case-sensitive |
+
+
+<!-- source: docs/reference/video.md -->
+
+# Video generation
+
+42 capabilities. Every method is available in the Node, Python and Java SDKs with the same name (`camelCase` in Node and Java, `snake_case` in Python). Asynchronous capabilities also have `submit` (returns a task) next to `run`. See [Tasks](../tasks.md) for how waiting works.
+
+## grok
+
+### Grok Video — grok-imagine-video
+
+`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.grok.grokImagineVideo.run({ ... })` |
+| Python | `client.video.grok.grok_imagine_video.run(...)` |
+| Java | `client.video().grok().grokImagineVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Fixed: grok-imagine-video |
+| `prompt` | string | no | Video description |
+| `imageUrls` | string[] | no | Image-to-video reference image(s), multiple supported (optional). |
+| `duration` | integer | no | Duration (sec), custom >=1, default 6; directly affects billing. |
+| `resolution` | string | no | 480p / 720p only (invalid falls back to 480p), default 480p. |
+| `aspectRatio` | string | no | Ratio 2:3 / 3:2 / 1:1 / 16:9 / 9:16, default 16:9 |
+| `mode` | string | no | fun / normal / spicy (invalid ignored) |
+| `nsfwChecker` | boolean | no | Enable NSFW check, default false |
+| `callBackUrl` | string | no | Completion callback URL |
+
+### Grok Video — grok-imagine-video-1.5-preview
+
+`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.grok.grokImagineVideo15Preview.run({ ... })` |
+| Python | `client.video.grok.grok_imagine_video_1_5_preview.run(...)` |
+| Java | `client.video().grok().grokImagineVideo15Preview().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Fixed: grok-imagine-video-1.5-preview |
+| `prompt` | string | no | Video description |
+| `imageUrls` | string[] | no | Image-to-video reference image, single only (optional). |
+| `duration` | integer | no | Duration (sec), custom >=1, default 6; directly affects billing. |
+| `resolution` | string | no | 480p / 720p only (invalid falls back to 480p), default 480p. |
+| `aspectRatio` | string | no | Ratio 2:3 / 3:2 / 1:1 / 16:9 / 9:16, default 16:9 |
+| `mode` | string | no | fun / normal / spicy (invalid ignored) |
+| `nsfwChecker` | boolean | no | Enable NSFW check, default false |
+| `callBackUrl` | string | no | Completion callback URL |
+
+### Grok Video — grok-video-1.5-max
+
+`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.grok.grokVideo15Max.run({ ... })` |
+| Python | `client.video.grok.grok_video_1_5_max.run(...)` |
+| Java | `client.video().grok().grokVideo15Max().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Fixed: grok-video-1.5-max |
+| `prompt` | string | no | Video description |
+| `imageUrls` | string[] | no | First-frame reference image for image-to-video (optional). |
+| `duration` | integer | no | Duration (sec), custom >=1, default 6; directly affects billing. |
+| `resolution` | string | no | 480p / 540p / 720p / 1080p, default 480p. |
+| `aspectRatio` | string | no | Ratio 2:3 / 3:2 / 1:1 / 16:9 / 9:16, default 16:9 |
+| `mode` | string | no | fun / normal / spicy (invalid ignored) |
+| `nsfwChecker` | boolean | no | Enable NSFW check, default false |
+| `callBackUrl` | string | no | Completion callback URL |
+
+### Grok Video — grok-video-1.5-pro
+
+`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.grok.grokVideo15Pro.run({ ... })` |
+| Python | `client.video.grok.grok_video_1_5_pro.run(...)` |
+| Java | `client.video().grok().grokVideo15Pro().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Fixed: grok-video-1.5-pro |
+| `prompt` | string | no | Video description |
+| `imageUrls` | string[] | no | First-frame reference image for image-to-video (optional). |
+| `duration` | integer | no | Duration (sec), custom >=1, default 6; directly affects billing. |
+| `resolution` | string | no | 480p / 540p / 720p / 1080p, default 480p. |
+| `aspectRatio` | string | no | Ratio 2:3 / 3:2 / 1:1 / 16:9 / 9:16, default 16:9 |
+| `mode` | string | no | fun / normal / spicy (invalid ignored) |
+| `nsfwChecker` | boolean | no | Enable NSFW check, default false |
+| `callBackUrl` | string | no | Completion callback URL |
+
+### Grok Video — grok-video-3-max
+
+`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.grok.grokVideo3Max.run({ ... })` |
+| Python | `client.video.grok.grok_video_3_max.run(...)` |
+| Java | `client.video().grok().grokVideo3Max().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Fixed: grok-video-3-max |
+| `prompt` | string | no | Video description |
+| `imageUrls` | string[] | no | Optional first-frame reference image. |
+| `duration` | integer | no | Fixed 15s (input ignored). |
+| `resolution` | string | no | 480p / 540p / 720p / 1080p, default 480p. |
+| `aspectRatio` | string | no | Ratio 2:3 / 3:2 / 1:1 / 16:9 / 9:16, default 16:9 |
+| `mode` | string | no | fun / normal / spicy (invalid ignored) |
+| `nsfwChecker` | boolean | no | Enable NSFW check, default false |
+| `callBackUrl` | string | no | Completion callback URL |
+
+### Grok Video — grok-video-3-pro
+
+`POST /api/cqt/generator/grok` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.grok.grokVideo3Pro.run({ ... })` |
+| Python | `client.video.grok.grok_video_3_pro.run(...)` |
+| Java | `client.video().grok().grokVideo3Pro().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Fixed: grok-video-3-pro |
+| `prompt` | string | no | Video description |
+| `imageUrls` | string[] | no | Optional first-frame reference image. |
+| `duration` | integer | no | Fixed 10s (input ignored). |
+| `resolution` | string | no | 480p / 540p / 720p / 1080p, default 480p. |
+| `aspectRatio` | string | no | Ratio 2:3 / 3:2 / 1:1 / 16:9 / 9:16, default 16:9 |
+| `mode` | string | no | fun / normal / spicy (invalid ignored) |
+| `nsfwChecker` | boolean | no | Enable NSFW check, default false |
+| `callBackUrl` | string | no | Completion callback URL |
+
+## hunyuan
+
+### Tencent HunyuanVideo — Image / First-Last Frame Video
+
+`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.hunyuan.imageToVideo.run({ ... })` |
+| Python | `client.video.hunyuan.image_to_video.run(...)` |
+| Java | `client.video().hunyuan().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: hunyuan-video-1.5 (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `firstFrameUrl` | string | yes | First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls |
+| `lastFrameUrl` | string | no | Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### Tencent HunyuanVideo — Text to Video
+
+`POST /api/cqt/generator/hunyuan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.hunyuan.textToVideo.run({ ... })` |
+| Python | `client.video.hunyuan.text_to_video.run(...)` |
+| Java | `client.video().hunyuan().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: hunyuan-video-1.5 (see the sub-model table below) |
+| `prompt` | string | yes | Video description (required for text-to-video) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+## kling
+
+### Kling — Image / First-Last Frame Video
+
+`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.kling.imageToVideo.run({ ... })` |
+| Python | `client.video.kling.image_to_video.run(...)` |
+| Java | `client.video().kling().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: kling-3.0-turbo / kling-3.0-omni / kling-3.0 / kling-o1 / kling-2.6 / kling-2.5-turbo / kling-2.1 / kling-2.0 / kling-1.6 (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `firstFrameUrl` | string | yes | First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls |
+| `lastFrameUrl` | string | no | Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `generateAudio` | boolean | no | Whether to generate audio, default false (only kling-3.0-omni / kling-3.0 / kling-2.6; billed at the audio tier) |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### Kling — Reference to Video
+
+`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.kling.referenceToVideo.run({ ... })` |
+| Python | `client.video.kling.reference_to_video.run(...)` |
+| Java | `client.video().kling().referenceToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: kling-3.0-turbo / kling-3.0-omni / kling-3.0 / kling-o1 / kling-2.6 / kling-2.5-turbo / kling-2.1 / kling-2.0 / kling-1.6 (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `imageUrls` | any[] | no | Reference image URL array (≤7, publicly reachable); send at least one of imageUrls / videoUrls |
+| `videoUrls` | any[] | no | Reference video URL (≤1; only kling-3.0-omni / kling-o1; billed at the "with reference video" tier and cannot be combined with audio) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `generateAudio` | boolean | no | Whether to generate audio, default false (only kling-3.0-omni / kling-3.0 / kling-2.6; billed at the audio tier) |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### Kling — Text to Video
+
+`POST /api/cqt/generator/kling` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.kling.textToVideo.run({ ... })` |
+| Python | `client.video.kling.text_to_video.run(...)` |
+| Java | `client.video().kling().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: kling-3.0-turbo / kling-3.0-omni / kling-3.0 / kling-o1 / kling-2.6 / kling-2.5-turbo / kling-2.1 / kling-2.0 / kling-1.6 (see the sub-model table below) |
+| `prompt` | string | yes | Video description (required for text-to-video) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `generateAudio` | boolean | no | Whether to generate audio, default false (only kling-3.0-omni / kling-3.0 / kling-2.6; billed at the audio tier) |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+## mingmou
+
+### Tencent Mingmou — Image / First-Last Frame Video
+
+`POST /api/cqt/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.mingmou.imageToVideo.run({ ... })` |
+| Python | `client.video.mingmou.image_to_video.run(...)` |
+| Java | `client.video().mingmou().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: mingmou-1.0 (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `firstFrameUrl` | string | yes | First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls |
+| `lastFrameUrl` | string | no | Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### Tencent Mingmou — Text to Video
+
+`POST /api/cqt/generator/mingmou` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.mingmou.textToVideo.run({ ... })` |
+| Python | `client.video.mingmou.text_to_video.run(...)` |
+| Java | `client.video().mingmou().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: mingmou-1.0 (see the sub-model table below) |
+| `prompt` | string | yes | Video description (required for text-to-video) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+## minimax
+
+### MiniMax — CF Super-res
+
+`POST /v1/videos` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.minimax.cf.run({ ... })` |
+| Python | `client.video.minimax.cf.run(...)` |
+| Java | `client.video().minimax().cf().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed minimax-h3 |
+| `workflow_id` | string | yes | Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly |
+| `prompt` | string | yes | Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") |
+| `image_urls` | string[] | no | Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v |
+| `first_image` | string | no | First-frame keyframe image URL (alias: first_frame_image). Only for cf-fl2v, where it is required |
+| `last_image` | string | no | Last-frame keyframe image URL (optional, alias: last_frame_image). Only for cf-fl2v; must accompany first_image — passing last only returns invalid_request |
+| `ratio` | string | no | Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) |
+| `resolution` | string | no | Resolution tier (CF super-res workflow): 2K / 4K, default 2K (480P/768P/1080P not accepted); priced above the standard tiers — see the pricing page |
+| `duration` | integer | no | Duration (sec) integer 4-15, default 4 (alias: seconds); cf-fl2v caps at 10 seconds |
+| `reference_videos` | string[] | no | Reference video URLs, up to 3, as motion/style reference (alias: reference_video). Only for cf-multi-reference / cf-mj |
+| `audio_urls` | string[] | no | Audio URLs, up to 3, for audio-guided generation (alias: reference_audios). Only for cf-multi-reference / cf-mj |
+| `prompt_enhance` | boolean | no | Prompt enhancement (optional, boolean); defaults to on if omitted |
+
+### MiniMax — First/Last Frame Video
+
+`POST /v1/videos` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.minimax.fl2v.run({ ... })` |
+| Python | `client.video.minimax.fl2v.run(...)` |
+| Java | `client.video().minimax().fl2v().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed minimax-h3 |
+| `workflow_id` | string | no | Workflow; this page uses fl2v (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) |
+| `prompt` | string | yes | Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") |
+| `first_image` | string | yes | First-frame keyframe image URL (required, alias: first_frame_image); first-only pins the opening frame, the model free-runs the ending |
+| `last_image` | string | no | Last-frame keyframe image URL (optional, alias: last_frame_image); must accompany first_image — passing last only returns invalid_request |
+| `ratio` | string | no | Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) |
+| `resolution` | string | no | Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page |
+| `duration` | integer | no | Duration (sec) integer 4~10, default 4 (alias: seconds) |
+| `prompt_enhance` | boolean | no | Prompt enhancement (optional, boolean); defaults to on if omitted |
+
+### MiniMax — Flexible Multi-reference
+
+`POST /v1/videos` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.minimax.lhMultiReference.run({ ... })` |
+| Python | `client.video.minimax.lh_multi_reference.run(...)` |
+| Java | `client.video().minimax().lhMultiReference().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed minimax-h3 |
+| `workflow_id` | string | no | Workflow; this page uses lh-multi-reference (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) |
+| `prompt` | string | yes | Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") |
+| `image_urls` | string[] | yes | Reference image URLs, up to 4 (alias: images) |
+| `ratio` | string | no | Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) |
+| `resolution` | string | no | Resolution tier (case-insensitive): 480P / 768P, default 768P; the unit price varies by tier — see the pricing page |
+| `duration` | integer | no | Duration (sec) integer 4~10, default 4 (alias: seconds) |
+| `prompt_enhance` | boolean | no | Prompt enhancement (optional, boolean); defaults to on if omitted |
+
+### MiniMax — Multi-image Reference
+
+`POST /v1/videos` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.minimax.multiReference.run({ ... })` |
+| Python | `client.video.minimax.multi_reference.run(...)` |
+| Java | `client.video().minimax().multiReference().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed minimax-h3 |
+| `workflow_id` | string | no | Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly |
+| `prompt` | string | yes | Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") |
+| `image_urls` | string[] | yes | Reference image URLs, up to 9 (alias: images) |
+| `ratio` | string | no | Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) |
+| `resolution` | string | no | Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page |
+| `duration` | integer | no | Duration (sec) integer 4~15, default 4 (alias: seconds) |
+| `reference_videos` | string[] | no | Reference video URLs, up to 3, as motion/style reference (aliases: reference_video (single) / video_urls / videos) |
+| `audio_urls` | string[] | no | Audio URLs, up to 3, for audio-guided generation (alias: reference_audios) |
+| `prompt_enhance` | boolean | no | Prompt enhancement (optional, boolean); defaults to on if omitted |
+
+### MiniMax — Text to Video
+
+`POST /v1/videos` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.minimax.textToVideo.run({ ... })` |
+| Python | `client.video.minimax.text_to_video.run(...)` |
+| Java | `client.video().minimax().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed minimax-h3 |
+| `workflow_id` | string | no | Workflow; this page uses text-to-video (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) |
+| `prompt` | string | yes | Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") |
+| `ratio` | string | no | Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) |
+| `resolution` | string | no | Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page |
+| `duration` | integer | no | Duration (sec) integer 4~15, default 4 (alias: seconds) |
+| `prompt_enhance` | boolean | no | Prompt enhancement (optional, boolean); defaults to on if omitted |
+
+## pixverse
+
+### PixVerse — Image / First-Last Frame Video
+
+`POST /api/cqt/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.pixverse.imageToVideo.run({ ... })` |
+| Python | `client.video.pixverse.image_to_video.run(...)` |
+| Java | `client.video().pixverse().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: pixverse-v5.6 / pixverse-v6 / pixverse-c1 (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `firstFrameUrl` | string | yes | First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls |
+| `lastFrameUrl` | string | no | Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `generateAudio` | boolean | no | Whether to generate audio, default false (only pixverse-v6 / pixverse-c1; billed at the audio tier) |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### PixVerse — Text to Video
+
+`POST /api/cqt/generator/pixverse` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.pixverse.textToVideo.run({ ... })` |
+| Python | `client.video.pixverse.text_to_video.run(...)` |
+| Java | `client.video().pixverse().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: pixverse-v5.6 / pixverse-v6 / pixverse-c1 (see the sub-model table below) |
+| `prompt` | string | yes | Video description (required for text-to-video) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `generateAudio` | boolean | no | Whether to generate audio, default false (only pixverse-v6 / pixverse-c1; billed at the audio tier) |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+## qwen-video
+
+### Qwen Video — Image to Video
+
+`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.qwenVideo.imageToVideo.run({ ... })` |
+| Python | `client.video.qwen_video.image_to_video.run(...)` |
+| Java | `client.video().qwenVideo().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | wan2.7-i2v / wan2.5-i2v-preview (audio on by default) / happyhorse-1.0-i2v / happyhorse-1.1-i2v / wan3.0-video / wan3.0-video-prime (all-in-one: pass imageUrls for image-to-video, lastFrameUrl for keyframes) / vidu/viduq3-pro_img2video (account not enabled, currently unavailable) |
+| `imageUrls` | string[] | yes | Input image URL(s), usually first image is used as the first frame. Note: jpg / png only, no webp. For wan2.7-i2v continuation the first item may be a .mp4/.mov clip. |
+| `lastFrameUrl` | string | no | Last frame URL (wan2.7-i2v first+last frame / continuation end frame) |
+| `prompt` | string | no | Motion / camera prompt |
+| `duration` | integer | no | Duration in seconds, default 5, affects billing; wan2.5-preview only 5 / 10; happyhorse 3-15; wan3.0-video/prime 2-30 (pass -1 for smart duration) |
+| `aspectRatio` | string | no | Ratio / resolution mapping: 16:9 and 9:16 usually map to 1080P; 1:1 maps to 720P; 4:3/3:4 map to 480P |
+| `audio` | boolean | no | Generate video with audio when supported |
+| `audioUrl` | string | no | Optional audio URL |
+| `webhookUrl` | string | no | Completion webhook URL |
+
+### Qwen Video — Reference to Video
+
+`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.qwenVideo.referenceToVideo.run({ ... })` |
+| Python | `client.video.qwen_video.reference_to_video.run(...)` |
+| Java | `client.video().qwenVideo().referenceToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | wan2.7-r2v / happyhorse-1.0-r2v / happyhorse-1.1-r2v / wan3.0-video / wan3.0-video-prime (all-in-one: pass reference imageUrls for reference-to-video) |
+| `imageUrls` | string[] | yes | Reference image URL(s). Note: jpg / png only, no webp. happyhorse accepts 1-9 images; reference the Nth with [Image N] in the prompt |
+| `prompt` | string | no | Video prompt / guidance instruction |
+| `duration` | integer | no | Duration in seconds, default 5, affects billing; happyhorse 3-15; wan3.0-video/prime 2-30 (pass -1 for smart duration) |
+| `aspectRatio` | string | no | Ratio / resolution mapping; happyhorse also supports 4:5 / 5:4 / 9:21 / 21:9 |
+| `webhookUrl` | string | no | Completion webhook URL |
+
+### Qwen Video — Text to Video
+
+`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.qwenVideo.textToVideo.run({ ... })` |
+| Python | `client.video.qwen_video.text_to_video.run(...)` |
+| Java | `client.video().qwenVideo().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | wan2.7-t2v / wan2.5-t2v-preview / happyhorse-1.0-t2v / happyhorse-1.1-t2v / wan3.0-video / wan3.0-video-prime (all-in-one: no payload = text-to-video) |
+| `prompt` | string | yes | Video prompt |
+| `duration` | integer | no | Duration in seconds, default 5, affects billing; wan2.5-preview supports only 5 / 10; wan3.0-video/prime 2-30 (pass -1 for smart duration) |
+| `aspectRatio` | string | no | Ratio / resolution mapping: 16:9 and 9:16 usually map to 1080P; 1:1 maps to 720P |
+| `negativePrompt` | string | no | Negative prompt |
+| `promptExtend` | boolean | no | Whether to extend the prompt, default true |
+| `audioUrl` | string | no | Optional audio URL when supported |
+| `webhookUrl` | string | no | Completion webhook URL |
+
+### Qwen Video — Video Editing
+
+`POST /api/cqt/generator/qwen` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.qwenVideo.videoEdit.run({ ... })` |
+| Python | `client.video.qwen_video.video_edit.run(...)` |
+| Java | `client.video().qwenVideo().videoEdit().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | wan2.7-videoedit / happyhorse-1.0-video-edit |
+| `prompt` | string | yes | Edit instruction |
+| `imageUrls` | string[] | no | First item is the source video URL (required, 2-10s, mp4/mov, <=100MB); the rest are reference images for local replacement (jpg/png; wan2.7 <=4, happyhorse <=5) |
+| `duration` | integer | no | Output duration in seconds; default = same as input, truncates only within [2,10]. Post-paid: final charge follows real usage, not this value |
+| `aspectRatio` | string | no | Ratio / resolution mapping |
+| `webhookUrl` | string | no | Completion webhook URL |
+
+## seedance2
+
+### Seedance 2 — First/Last Frame Video
+
+`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.seedance2.frames.run({ ... })` |
+| Python | `client.video.seedance2.frames.run(...)` |
+| Java | `client.video().seedance2().frames().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed seedance2 |
+| `firstFrameUrl` | string | yes | First-frame image URL (required) |
+| `lastFrameUrl` | string | no | Last-frame image URL (optional; produces a first-to-last transition) |
+| `prompt` | string | no | Transition / camera description (optional) |
+| `seconds` | integer | no | Duration (sec) 4-15, default 5 (alias duration) |
+| `resolution` | string | no | Resolution 480p / 720p, default 720p |
+| `generateAudio` | boolean | no | Whether to generate audio, default false |
+
+### Seedance 2 — Image to Video
+
+`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.seedance2.imageToVideo.run({ ... })` |
+| Python | `client.video.seedance2.image_to_video.run(...)` |
+| Java | `client.video().seedance2().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed seedance2 |
+| `prompt` | string | no | Video description (optional for image-to-video) |
+| `imageUrls` | any[] | no | Reference image URL array (<=2, must be publicly reachable) |
+| `seconds` | integer | no | Duration (sec) 4-15, default 5 |
+| `resolution` | string | no | Resolution 480p / 720p, default 720p |
+| `generateAudio` | boolean | no | Whether to generate audio, default false |
+
+### Seedance 2 — Seedance 1.0 (Text / Image)
+
+`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.seedance2.seedance10.run({ ... })` |
+| Python | `client.video.seedance2.seedance_1_0.run(...)` |
+| Java | `client.video().seedance2().seedance10().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: seedance-1.0-pro / seedance-1.0-pro-fast |
+| `prompt` | string | no | Video description (required for text-to-video, optional with images) |
+| `seconds` | integer | no | Duration (sec) 3-10, default 5 (alias duration) |
+| `resolution` | string | no | 480P / 720P / 1080P / 2K / 4K, default 720P |
+| `ratio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 (image mode follows the first frame) |
+| `imageUrls` | any[] | no | Image mode: ≤2 images used as first / last frame in order (or pass firstFrameUrl / lastFrameUrl) |
+| `firstFrameUrl` | string | no | First / last frame image URL (optional) |
+| `lastFrameUrl` | string | no | First / last frame image URL (optional) |
+| `seed` | integer | no | Random seed (optional) |
+
+### Seedance 2 — Text to Video
+
+`POST /api/cqt/generator/seedance2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.seedance2.textToVideo.run({ ... })` |
+| Python | `client.video.seedance2.text_to_video.run(...)` |
+| Java | `client.video().seedance2().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed seedance2 (default) |
+| `prompt` | string | yes | Video description |
+| `seconds` | integer | no | Duration (sec) 4-15, default 5 (alias duration) |
+| `resolution` | string | no | Resolution 480p / 720p, default 720p (1080p downgrades to 720p) |
+| `ratio` | string | no | Ratio auto / 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 (or use size) |
+| `size` | string | no | Pixel size e.g. 1280x720 (or use ratio) |
+| `generateAudio` | boolean | no | Whether to generate audio, default false |
+| `seed` | integer | no | Random seed (optional) |
+
+## sora2
+
+### Sora 2 — Image to Video
+
+`POST /api/cqt/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.sora2.imageToVideo.run({ ... })` |
+| Python | `client.video.sora2.image_to_video.run(...)` |
+| Java | `client.video().sora2().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed sora-2 |
+| `prompt` | string | yes | Video description |
+| `url` | string | yes | Input image URL |
+| `aspectRatio` | string | no | Ratio 16:9 / 9:16 |
+| `duration` | integer | no | Duration (sec) 4 / 8 / 12 |
+
+### Sora 2 — Text to Video
+
+`POST /api/cqt/generator/sora2` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.sora2.textToVideo.run({ ... })` |
+| Python | `client.video.sora2.text_to_video.run(...)` |
+| Java | `client.video().sora2().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no | Fixed sora-2 |
+| `prompt` | string | yes | Video description |
+| `aspectRatio` | string | no | Ratio 16:9 / 9:16, default 9:16 |
+| `duration` | integer | no | Duration (sec) 4 / 8 / 12, default 8 |
+| `size` | string | no | small / large (no billing impact) |
+
+## veo
+
+### Google Veo — Text to Video (Fast)
+
+`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.veo.fast.run({ ... })` |
+| Python | `client.video.veo.fast.run(...)` |
+| Java | `client.video().veo().fast().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | veo-3.1-fast |
+| `prompt` | string | yes | Video description |
+| `aspectRatio` | string | no | Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (each maps to a fixed resolution; see the size table; resolution auto-selected, no extra charge) |
+| `duration` | integer | no | Duration (sec) 4 / 6 / 8, default 6 |
+| `hd` | boolean | no | 720P by default; true outputs 1080P (extra +20) |
+| `enableTranslation` | boolean | no | Translate the prompt, default false |
+
+### Google Veo — First/Last Frame Video
+
+`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.veo.frames.run({ ... })` |
+| Python | `client.video.veo.frames.run(...)` |
+| Java | `client.video().veo().frames().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | veo-3.1 / veo-3.1-fast |
+| `firstFrameUrl` | string | yes | First frame image URL |
+| `lastFrameUrl` | string | yes | Last frame image URL |
+| `prompt` | string | no | Transition description |
+| `duration` | integer | no | Duration (sec) 4 / 6 / 8 |
+
+### Google Veo — Image to Video
+
+`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.veo.imageToVideo.run({ ... })` |
+| Python | `client.video.veo.image_to_video.run(...)` |
+| Java | `client.video().veo().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | veo-3.1-standard |
+| `imageUrls` | string[] | yes | Input images (required) |
+| `prompt` | string | no | Video description |
+| `aspectRatio` | string | no | Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (each maps to a fixed resolution; see the size table; resolution auto-selected, no extra charge) |
+| `duration` | integer | no | Duration (sec) 4 / 6 / 8, default 6 |
+| `enableTranslation` | boolean | no | Translate the prompt, default false |
+| `enableExtendImg` | boolean | no | Extend the input image, default false |
+
+### Google Veo — Text to Video (Standard)
+
+`POST /api/cqt/generator/veo` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.veo.textToVideo.run({ ... })` |
+| Python | `client.video.veo.text_to_video.run(...)` |
+| Java | `client.video().veo().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | veo-3.1 |
+| `prompt` | string | yes | Video description |
+| `aspectRatio` | string | no | Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (each maps to a fixed resolution; see the size table; resolution auto-selected, no extra charge) |
+| `duration` | integer | no | Duration (sec) 4 / 6 / 8, default 6 |
+| `hd` | boolean | no | 1080P output (extra +20) |
+| `enableTranslation` | boolean | no | Translate the prompt, default false |
+
+## vidu
+
+### Vidu — Image / First-Last Frame Video
+
+`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.vidu.imageToVideo.run({ ... })` |
+| Python | `client.video.vidu.image_to_video.run(...)` |
+| Java | `client.video().vidu().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: vidu-q4-preview / vidu-q3-pro / vidu-q3-turbo / vidu-q2-pro / vidu-q2-turbo (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `firstFrameUrl` | string | yes | First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls |
+| `lastFrameUrl` | string | no | Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### Vidu — Reference to Video
+
+`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.vidu.referenceToVideo.run({ ... })` |
+| Python | `client.video.vidu.reference_to_video.run(...)` |
+| Java | `client.video().vidu().referenceToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: vidu-q4-preview / vidu-q3 / vidu-q3-turbo / vidu-q3-mix / vidu-q3-ad / vidu-q3-drama / vidu-q2 / vidu-q2-pro (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `imageUrls` | any[] | no | Reference image URL array (≤7, publicly reachable); send at least one of imageUrls / videoUrls |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### Vidu — Text to Video
+
+`POST /api/cqt/generator/vidu` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.vidu.textToVideo.run({ ... })` |
+| Python | `client.video.vidu.text_to_video.run(...)` |
+| Java | `client.video().vidu().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: vidu-q3-pro / vidu-q3-turbo / vidu-q2 (see the sub-model table below) |
+| `prompt` | string | yes | Video description (required for text-to-video) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+## viral-clone
+
+### Viral Clone — Motion clone
+
+`POST /api/cqt/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.viralClone.motion.run({ ... })` |
+| Python | `client.video.viral_clone.motion.run(...)` |
+| Java | `client.video().viralClone().motion().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | viral-clone-flash (advanced) / viral-clone-pro (pro) |
+| `cloneMode` | string | no | Clone type; motion on this page (defaults to script when omitted) |
+| `videoUrls` | string[] | yes | Viral reference video URL, exactly 1 (must be publicly accessible) |
+| `duration` | number | yes | Use the reference video length (seconds, rounded up): the result follows the reference video; this is used for billing only. flash ≤15, pro ≤30 |
+| `resolution` | string | no | 720P (default) / 1080P |
+| `aspectRatio` | string | no | 9:16 / 16:9 / 3:4 / 4:3 / 1:1 / 21:9; pro also accepts adaptive (match the reference video). Omit to auto-pick 9:16 or 16:9 from the reference video |
+| `prompt` | string | no | Extra requirements (optional), e.g. scene, mood, selling points |
+| `imageUrls` | string[] | no | Product image URLs (optional, ≤10); omit for non-commerce videos |
+| `productName` | string | no | Product name (optional) |
+| `productDescription` | string | no | Selling-point description (optional) |
+| `personaImages` | string[] | no | Person reference images (optional, ≤10) to set the on-screen person |
+| `personaGender` | string | no | Model gender: male / female / any |
+| `personaAge` | string | no | Age group: teenager / youth / middle_aged / senior |
+| `personaEthnicity` | string | no | Appearance: caucasian / asian / latino / african / middle_eastern |
+| `personaBodyType` | string | no | Body type: slim / standard / athletic / chubby |
+| `outfitUrls` | string[] | no | Outfit reference images (motion clone only, ≤10). With several outfits they are applied in order as the reference video cuts between shots |
+| `backgroundUrls` | string[] | no | Background / scene reference images (motion clone only, ≤10) |
+
+### Viral Clone — Script clone
+
+`POST /api/cqt/generator/viralclone` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.viralClone.script.run({ ... })` |
+| Python | `client.video.viral_clone.script.run(...)` |
+| Java | `client.video().viralClone().script().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | viral-clone-flash (advanced) / viral-clone-pro (pro) |
+| `cloneMode` | string | no | Clone type; script on this page (defaults to script when omitted) |
+| `videoUrls` | string[] | yes | Viral reference video URL, exactly 1 (must be publicly accessible) |
+| `imageUrls` | string[] | yes | Product image URLs, 1-10 images |
+| `duration` | number | yes | Output length in seconds: flash 2-15, pro 4-30. Also the billed seconds |
+| `resolution` | string | no | 720P (default) / 1080P |
+| `aspectRatio` | string | no | 9:16 / 16:9 / 3:4 / 4:3 / 1:1 / 21:9; pro also accepts adaptive (match the reference video). Omit to auto-pick 9:16 or 16:9 from the reference video |
+| `prompt` | string | no | Extra requirements (optional), e.g. scene, mood, selling points |
+| `productName` | string | no | Product name (optional) |
+| `productDescription` | string | no | Selling-point description (optional) |
+| `personaImages` | string[] | no | Person reference images (optional, ≤10) to set the on-screen person |
+| `personaGender` | string | no | Model gender: male / female / any |
+| `personaAge` | string | no | Age group: teenager / youth / middle_aged / senior |
+| `personaEthnicity` | string | no | Appearance: caucasian / asian / latino / african / middle_eastern |
+| `personaBodyType` | string | no | Body type: slim / standard / athletic / chubby |
+| `language` | string | no | Voice-over language (script clone only): zh / en / ja / ko / es / pt / de / fr / it / pl / instrumental (no voice-over) |
+| `market` | string | no | Target market (script clone only), affects localization: north_america / europe / china / japan / korea / sea / brazil |
+
+## vpro
+
+### VPro Video — Image / First-Last Frame Video
+
+`POST /api/cqt/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.vpro.imageToVideo.run({ ... })` |
+| Python | `client.video.vpro.image_to_video.run(...)` |
+| Java | `client.video().vpro().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: minimax-h3-v / seedance-2.0 / seedance-2.0-fast / seedance-2.5 (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `firstFrameUrl` | string | yes | First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls |
+| `lastFrameUrl` | string | no | Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### VPro Video — Reference to Video
+
+`POST /api/cqt/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.vpro.referenceToVideo.run({ ... })` |
+| Python | `client.video.vpro.reference_to_video.run(...)` |
+| Java | `client.video().vpro().referenceToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: minimax-h3-v / seedance-2.0 / seedance-2.0-fast / seedance-2.5 (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `imageUrls` | any[] | no | Reference image URL array (≤7, publicly reachable); send at least one of imageUrls / videoUrls |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### VPro Video — Text to Video
+
+`POST /api/cqt/generator/vpro` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.vpro.textToVideo.run({ ... })` |
+| Python | `client.video.vpro.text_to_video.run(...)` |
+| Java | `client.video().vpro().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: minimax-h3-v / seedance-2.0 / seedance-2.0-fast / seedance-2.5 (see the sub-model table below) |
+| `prompt` | string | yes | Video description (required for text-to-video) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |

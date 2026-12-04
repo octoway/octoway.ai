@@ -1,0 +1,30 @@
+# Octoway SDKs
+
+> Official Node.js, Python and Java SDKs for the Octoway API gateway: chat (OpenAI, Anthropic and Responses protocols), image, video, music, speech recognition, text-to-speech and FFmpeg processing behind one API key. Authenticate with an API key; the server is https://api.octoway.ai.
+
+## Guides
+
+- [Getting started](https://github.com/octoway/octoway.ai/blob/main/docs/getting-started.md): Install, authenticate, first chat call and first video job in Node.js, Python and Java.
+- [Tasks](https://github.com/octoway/octoway.ai/blob/main/docs/tasks.md): How asynchronous jobs work: submit, poll, wait, timeouts, retries.
+- [Errors](https://github.com/octoway/octoway.ai/blob/main/docs/errors.md): Every error class and what triggers it, in all three languages.
+
+## SDKs
+
+- [Node.js](https://github.com/octoway/octoway.ai/blob/main/node/README.md): `new Octoway()`, ESM and CommonJS, Node 18+
+- [Python](https://github.com/octoway/octoway.ai/blob/main/python/README.md): `Octoway` and `AsyncOctoway`, Python 3.9+
+- [Java](https://github.com/octoway/octoway.ai/blob/main/java/README.md): `Octoway.create()`, Java 8+
+
+## Reference (one page per category, every model capability and parameter)
+
+- [Speech recognition](https://github.com/octoway/octoway.ai/blob/main/docs/reference/asr.md)
+- [FFmpeg media processing](https://github.com/octoway/octoway.ai/blob/main/docs/reference/ffmpeg.md)
+- [Image generation](https://github.com/octoway/octoway.ai/blob/main/docs/reference/image.md)
+- [Music generation](https://github.com/octoway/octoway.ai/blob/main/docs/reference/music.md)
+- [Text to speech](https://github.com/octoway/octoway.ai/blob/main/docs/reference/tts.md)
+- [Video generation](https://github.com/octoway/octoway.ai/blob/main/docs/reference/video.md)
+
+## Optional
+
+- [OpenAPI spec](https://github.com/octoway/octoway.ai/blob/main/spec/openapi.json): the machine-readable source all three SDKs are generated from
+- [Examples](https://github.com/octoway/octoway.ai/tree/main/examples): runnable chat and video examples
+- [Full documentation in one file](https://github.com/octoway/octoway.ai/blob/main/llms-full.txt)
