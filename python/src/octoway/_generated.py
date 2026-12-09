@@ -1,5 +1,5 @@
 # GENERATED FILE — do not edit by hand. Regenerate with `node scripts/gen/index.mjs` after updating spec/openapi.json.
-# Source: spec/openapi.json — 126 capabilities.
+# Source: spec/openapi.json — 129 capabilities.
 # ruff: noqa
 # fmt: off
 """Generated capability classes."""
@@ -951,6 +951,164 @@ class GrokGrokVideo3Pro(TaskCapability):
         """
         return self._run(
             clean({"model": model, "prompt": prompt, "imageUrls": imageUrls, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "mode": mode, "nsfwChecker": nsfwChecker, "callBackUrl": callBackUrl}, extra), request_options,
+            poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
+        )
+
+
+class HappywanImageToVideo(TaskCapability):
+    """HappyWan Video — Image / First-Last Frame Video.
+
+    ``POST /api/octoway/generator/happywan``
+    """
+
+    D = Descriptor(id="happywan/image-to-video", mode="async", method="POST", path="/api/octoway/generator/happywan", query_path="/api/octoway/info/happywan?id={id}", content_type="application/json")
+
+    def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
+        """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (optional; materials can drive generation)
+            firstFrameUrl: First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls
+            lastFrameUrl: Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition)
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return self._submit(clean({"model": model, "prompt": prompt, "firstFrameUrl": firstFrameUrl, "lastFrameUrl": lastFrameUrl, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options)
+
+    def run(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+        """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (optional; materials can drive generation)
+            firstFrameUrl: First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls
+            lastFrameUrl: Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition)
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return self._run(
+            clean({"model": model, "prompt": prompt, "firstFrameUrl": firstFrameUrl, "lastFrameUrl": lastFrameUrl, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options,
+            poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
+        )
+
+
+class HappywanReferenceToVideo(TaskCapability):
+    """HappyWan Video — Reference to Video.
+
+    ``POST /api/octoway/generator/happywan``
+    """
+
+    D = Descriptor(id="happywan/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/happywan", query_path="/api/octoway/info/happywan?id={id}", content_type="application/json")
+
+    def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, videoUrls: Optional[List[Any]] = None, audioUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
+        """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (optional; materials can drive generation)
+            imageUrls: Reference image URL array (≤50, publicly reachable); send at least one of imageUrls / videoUrls
+            videoUrls: Reference video URL (≤10; only happywan-1.0 / happywan-1.0-prime; billed at the "with reference video" tier)
+            audioUrls: Reference audio URL array (≤10, publicly reachable); must be sent together with imageUrls / videoUrls, audio alone cannot drive a video
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame)
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return self._submit(clean({"model": model, "prompt": prompt, "imageUrls": imageUrls, "videoUrls": videoUrls, "audioUrls": audioUrls, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options)
+
+    def run(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, videoUrls: Optional[List[Any]] = None, audioUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+        """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (optional; materials can drive generation)
+            imageUrls: Reference image URL array (≤50, publicly reachable); send at least one of imageUrls / videoUrls
+            videoUrls: Reference video URL (≤10; only happywan-1.0 / happywan-1.0-prime; billed at the "with reference video" tier)
+            audioUrls: Reference audio URL array (≤10, publicly reachable); must be sent together with imageUrls / videoUrls, audio alone cannot drive a video
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame)
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return self._run(
+            clean({"model": model, "prompt": prompt, "imageUrls": imageUrls, "videoUrls": videoUrls, "audioUrls": audioUrls, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options,
+            poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
+        )
+
+
+class HappywanTextToVideo(TaskCapability):
+    """HappyWan Video — Text to Video.
+
+    ``POST /api/octoway/generator/happywan``
+    """
+
+    D = Descriptor(id="happywan/text-to-video", mode="async", method="POST", path="/api/octoway/generator/happywan", query_path="/api/octoway/info/happywan?id={id}", content_type="application/json")
+
+    def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
+        """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (required for text-to-video)
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame)
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return self._submit(clean({"model": model, "prompt": prompt, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options)
+
+    def run(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+        """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (required for text-to-video)
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame)
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return self._run(
+            clean({"model": model, "prompt": prompt, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -4733,7 +4891,7 @@ class VproReferenceToVideo(TaskCapability):
             negativePrompt: Negative prompt (optional)
             duration: Duration (sec), range depends on the sub-model (see table), default 5
             resolution: 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
-            aspectRatio: Aspect ratio, e.g. 16:9 / 9:16 / 1:1
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16
             enhancePrompt: Whether to auto-enhance the prompt (optional)
             seed: Random seed (optional)
             returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
@@ -4752,7 +4910,7 @@ class VproReferenceToVideo(TaskCapability):
             negativePrompt: Negative prompt (optional)
             duration: Duration (sec), range depends on the sub-model (see table), default 5
             resolution: 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
-            aspectRatio: Aspect ratio, e.g. 16:9 / 9:16 / 1:1
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16
             enhancePrompt: Whether to auto-enhance the prompt (optional)
             seed: Random seed (optional)
             returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
@@ -4782,7 +4940,7 @@ class VproTextToVideo(TaskCapability):
             negativePrompt: Negative prompt (optional)
             duration: Duration (sec), range depends on the sub-model (see table), default 5
             resolution: 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
-            aspectRatio: Aspect ratio, e.g. 16:9 / 9:16 / 1:1
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16
             enhancePrompt: Whether to auto-enhance the prompt (optional)
             seed: Random seed (optional)
             returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
@@ -4800,7 +4958,7 @@ class VproTextToVideo(TaskCapability):
             negativePrompt: Negative prompt (optional)
             duration: Duration (sec), range depends on the sub-model (see table), default 5
             resolution: 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
-            aspectRatio: Aspect ratio, e.g. 16:9 / 9:16 / 1:1
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16
             enhancePrompt: Whether to auto-enhance the prompt (optional)
             seed: Random seed (optional)
             returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
@@ -4914,6 +5072,13 @@ class NsVideoGrok:
         self.grok_video_3_pro = GrokGrokVideo3Pro(http)
 
 
+class NsVideoHappywan:
+    def __init__(self, http: SyncHttp) -> None:
+        self.image_to_video = HappywanImageToVideo(http)
+        self.reference_to_video = HappywanReferenceToVideo(http)
+        self.text_to_video = HappywanTextToVideo(http)
+
+
 class NsVideoHunyuan:
     def __init__(self, http: SyncHttp) -> None:
         self.image_to_video = HunyuanImageToVideo(http)
@@ -5001,6 +5166,7 @@ class NsVideoVpro:
 class NsVideo:
     def __init__(self, http: SyncHttp) -> None:
         self.grok = NsVideoGrok(http)
+        self.happywan = NsVideoHappywan(http)
         self.hunyuan = NsVideoHunyuan(http)
         self.kling = NsVideoKling(http)
         self.mingmou = NsVideoMingmou(http)
@@ -6052,6 +6218,164 @@ class AsyncGrokGrokVideo3Pro(AsyncTaskCapability):
         """
         return await self._run(
             clean({"model": model, "prompt": prompt, "imageUrls": imageUrls, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "mode": mode, "nsfwChecker": nsfwChecker, "callBackUrl": callBackUrl}, extra), request_options,
+            poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
+        )
+
+
+class AsyncHappywanImageToVideo(AsyncTaskCapability):
+    """HappyWan Video — Image / First-Last Frame Video.
+
+    ``POST /api/octoway/generator/happywan``
+    """
+
+    D = Descriptor(id="happywan/image-to-video", mode="async", method="POST", path="/api/octoway/generator/happywan", query_path="/api/octoway/info/happywan?id={id}", content_type="application/json")
+
+    async def submit(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
+        """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (optional; materials can drive generation)
+            firstFrameUrl: First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls
+            lastFrameUrl: Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition)
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return await self._submit(clean({"model": model, "prompt": prompt, "firstFrameUrl": firstFrameUrl, "lastFrameUrl": lastFrameUrl, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options)
+
+    async def run(self, *, model: str, prompt: Optional[str] = None, firstFrameUrl: str, lastFrameUrl: Optional[str] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+        """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (optional; materials can drive generation)
+            firstFrameUrl: First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls
+            lastFrameUrl: Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition)
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return await self._run(
+            clean({"model": model, "prompt": prompt, "firstFrameUrl": firstFrameUrl, "lastFrameUrl": lastFrameUrl, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options,
+            poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
+        )
+
+
+class AsyncHappywanReferenceToVideo(AsyncTaskCapability):
+    """HappyWan Video — Reference to Video.
+
+    ``POST /api/octoway/generator/happywan``
+    """
+
+    D = Descriptor(id="happywan/reference-to-video", mode="async", method="POST", path="/api/octoway/generator/happywan", query_path="/api/octoway/info/happywan?id={id}", content_type="application/json")
+
+    async def submit(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, videoUrls: Optional[List[Any]] = None, audioUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
+        """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (optional; materials can drive generation)
+            imageUrls: Reference image URL array (≤50, publicly reachable); send at least one of imageUrls / videoUrls
+            videoUrls: Reference video URL (≤10; only happywan-1.0 / happywan-1.0-prime; billed at the "with reference video" tier)
+            audioUrls: Reference audio URL array (≤10, publicly reachable); must be sent together with imageUrls / videoUrls, audio alone cannot drive a video
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame)
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return await self._submit(clean({"model": model, "prompt": prompt, "imageUrls": imageUrls, "videoUrls": videoUrls, "audioUrls": audioUrls, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options)
+
+    async def run(self, *, model: str, prompt: Optional[str] = None, imageUrls: Optional[List[Any]] = None, videoUrls: Optional[List[Any]] = None, audioUrls: Optional[List[Any]] = None, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+        """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (optional; materials can drive generation)
+            imageUrls: Reference image URL array (≤50, publicly reachable); send at least one of imageUrls / videoUrls
+            videoUrls: Reference video URL (≤10; only happywan-1.0 / happywan-1.0-prime; billed at the "with reference video" tier)
+            audioUrls: Reference audio URL array (≤10, publicly reachable); must be sent together with imageUrls / videoUrls, audio alone cannot drive a video
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame)
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return await self._run(
+            clean({"model": model, "prompt": prompt, "imageUrls": imageUrls, "videoUrls": videoUrls, "audioUrls": audioUrls, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options,
+            poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
+        )
+
+
+class AsyncHappywanTextToVideo(AsyncTaskCapability):
+    """HappyWan Video — Text to Video.
+
+    ``POST /api/octoway/generator/happywan``
+    """
+
+    D = Descriptor(id="happywan/text-to-video", mode="async", method="POST", path="/api/octoway/generator/happywan", query_path="/api/octoway/info/happywan?id={id}", content_type="application/json")
+
+    async def submit(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
+        """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (required for text-to-video)
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame)
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return await self._submit(clean({"model": model, "prompt": prompt, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options)
+
+    async def run(self, *, model: str, prompt: str, negativePrompt: Optional[str] = None, duration: Optional[int] = None, resolution: Optional[str] = None, aspectRatio: Optional[str] = None, generateAudio: Optional[bool] = None, enhancePrompt: Optional[bool] = None, seed: Optional[int] = None, returnFirstFrame: Optional[bool] = None, returnLastFrame: Optional[bool] = None, returnFrameAtSecond: Optional[float] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+        """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
+
+        Args:
+            model: Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below)
+            prompt: Video description (required for text-to-video)
+            negativePrompt: Negative prompt (optional)
+            duration: Duration (sec), range depends on the sub-model (see table), default 5
+            resolution: 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame)
+            generateAudio: Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio)
+            enhancePrompt: Whether to auto-enhance the prompt (optional)
+            seed: Random seed (optional)
+            returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnLastFrame: Also return the first / last / given-second frame image of the result video (optional)
+            returnFrameAtSecond: Also return the first / last / given-second frame image of the result video (optional)
+        """
+        return await self._run(
+            clean({"model": model, "prompt": prompt, "negativePrompt": negativePrompt, "duration": duration, "resolution": resolution, "aspectRatio": aspectRatio, "generateAudio": generateAudio, "enhancePrompt": enhancePrompt, "seed": seed, "returnFirstFrame": returnFirstFrame, "returnLastFrame": returnLastFrame, "returnFrameAtSecond": returnFrameAtSecond}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -9834,7 +10158,7 @@ class AsyncVproReferenceToVideo(AsyncTaskCapability):
             negativePrompt: Negative prompt (optional)
             duration: Duration (sec), range depends on the sub-model (see table), default 5
             resolution: 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
-            aspectRatio: Aspect ratio, e.g. 16:9 / 9:16 / 1:1
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16
             enhancePrompt: Whether to auto-enhance the prompt (optional)
             seed: Random seed (optional)
             returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
@@ -9853,7 +10177,7 @@ class AsyncVproReferenceToVideo(AsyncTaskCapability):
             negativePrompt: Negative prompt (optional)
             duration: Duration (sec), range depends on the sub-model (see table), default 5
             resolution: 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
-            aspectRatio: Aspect ratio, e.g. 16:9 / 9:16 / 1:1
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16
             enhancePrompt: Whether to auto-enhance the prompt (optional)
             seed: Random seed (optional)
             returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
@@ -9883,7 +10207,7 @@ class AsyncVproTextToVideo(AsyncTaskCapability):
             negativePrompt: Negative prompt (optional)
             duration: Duration (sec), range depends on the sub-model (see table), default 5
             resolution: 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
-            aspectRatio: Aspect ratio, e.g. 16:9 / 9:16 / 1:1
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16
             enhancePrompt: Whether to auto-enhance the prompt (optional)
             seed: Random seed (optional)
             returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
@@ -9901,7 +10225,7 @@ class AsyncVproTextToVideo(AsyncTaskCapability):
             negativePrompt: Negative prompt (optional)
             duration: Duration (sec), range depends on the sub-model (see table), default 5
             resolution: 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled
-            aspectRatio: Aspect ratio, e.g. 16:9 / 9:16 / 1:1
+            aspectRatio: Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16
             enhancePrompt: Whether to auto-enhance the prompt (optional)
             seed: Random seed (optional)
             returnFirstFrame: Also return the first / last / given-second frame image of the result video (optional)
@@ -10015,6 +10339,13 @@ class AsyncNsVideoGrok:
         self.grok_video_3_pro = AsyncGrokGrokVideo3Pro(http)
 
 
+class AsyncNsVideoHappywan:
+    def __init__(self, http: AsyncHttp) -> None:
+        self.image_to_video = AsyncHappywanImageToVideo(http)
+        self.reference_to_video = AsyncHappywanReferenceToVideo(http)
+        self.text_to_video = AsyncHappywanTextToVideo(http)
+
+
 class AsyncNsVideoHunyuan:
     def __init__(self, http: AsyncHttp) -> None:
         self.image_to_video = AsyncHunyuanImageToVideo(http)
@@ -10102,6 +10433,7 @@ class AsyncNsVideoVpro:
 class AsyncNsVideo:
     def __init__(self, http: AsyncHttp) -> None:
         self.grok = AsyncNsVideoGrok(http)
+        self.happywan = AsyncNsVideoHappywan(http)
         self.hunyuan = AsyncNsVideoHunyuan(http)
         self.kling = AsyncNsVideoKling(http)
         self.mingmou = AsyncNsVideoMingmou(http)

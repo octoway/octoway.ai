@@ -13,7 +13,7 @@ Official SDKs for the [Octoway](https://octoway.ai) API gateway: chat, image, vi
 ## What you get
 
 - **Chat** over three protocols (OpenAI chat completions, Anthropic messages, OpenAI responses), with streaming.
-- **126 model capabilities** for image, video, music, speech recognition, text to speech and FFmpeg, each a typed method with every documented parameter.
+- **129 model capabilities** for image, video, music, speech recognition, text to speech and FFmpeg, each a typed method with every documented parameter.
 - **Async jobs in one call.** `run` submits a job and waits for the result; `submit` gives you a task you can resume later. Failures and timeouts are typed errors.
 - **Safe retries.** Requests that create paid work are never re-sent after a timeout or a server error; only rate-limit rejections are retried.
 

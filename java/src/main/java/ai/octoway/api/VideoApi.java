@@ -17,6 +17,7 @@ import java.util.Map;
 @SuppressWarnings({"unused", "rawtypes"})
 public final class VideoApi {
     private final GrokNs grok;
+    private final HappywanNs happywan;
     private final HunyuanNs hunyuan;
     private final KlingNs kling;
     private final MingmouNs mingmou;
@@ -33,6 +34,7 @@ public final class VideoApi {
     /** Created by the client; not meant to be called directly. */
     public VideoApi(HttpCore http) {
         this.grok = new GrokNs(http);
+        this.happywan = new HappywanNs(http);
         this.hunyuan = new HunyuanNs(http);
         this.kling = new KlingNs(http);
         this.mingmou = new MingmouNs(http);
@@ -49,6 +51,10 @@ public final class VideoApi {
 
     public GrokNs grok() {
         return grok;
+    }
+
+    public HappywanNs happywan() {
+        return happywan;
     }
 
     public HunyuanNs hunyuan() {
@@ -804,6 +810,437 @@ public final class VideoApi {
 
         public GrokGrokVideo3Pro grokVideo3Pro() {
             return grokVideo3Pro;
+        }
+    }
+
+    /**
+     * HappyWan Video — Image / First-Last Frame Video.
+     *
+     * <p><code>POST /api/octoway/generator/happywan</code>
+     */
+    public static final class HappywanImageToVideo extends TaskCapability<HappywanImageToVideo.Request> {
+        private static final Descriptor DESCRIPTOR = Descriptor.of("happywan/image-to-video", "POST", "/api/octoway/generator/happywan").queryPath("/api/octoway/info/happywan?id={id}");
+
+        HappywanImageToVideo(HttpCore http) {
+            super(http, DESCRIPTOR);
+        }
+
+        /** Parameters of this call. Use {@link #builder()}. */
+        public static final class Request extends RequestParams {
+            private Request(Map<String, Object> values) {
+                super(values);
+            }
+
+            public static Builder builder() {
+                return new Builder();
+            }
+
+            /** Builds a {@link Request}. Unset optional parameters are simply not sent. */
+            public static final class Builder {
+                private final Map<String, Object> values = new LinkedHashMap<String, Object>();
+
+                /** Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below) Required. */
+                public Builder model(String value) {
+                    if (value != null) {
+                        values.put("model", value);
+                    }
+                    return this;
+                }
+
+                /** Video description (optional; materials can drive generation) */
+                public Builder prompt(String value) {
+                    if (value != null) {
+                        values.put("prompt", value);
+                    }
+                    return this;
+                }
+
+                /** First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls Required. */
+                public Builder firstFrameUrl(String value) {
+                    if (value != null) {
+                        values.put("firstFrameUrl", value);
+                    }
+                    return this;
+                }
+
+                /** Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition) */
+                public Builder lastFrameUrl(String value) {
+                    if (value != null) {
+                        values.put("lastFrameUrl", value);
+                    }
+                    return this;
+                }
+
+                /** Negative prompt (optional) */
+                public Builder negativePrompt(String value) {
+                    if (value != null) {
+                        values.put("negativePrompt", value);
+                    }
+                    return this;
+                }
+
+                /** Duration (sec), range depends on the sub-model (see table), default 5 */
+                public Builder duration(long value) {
+                    values.put("duration", value);
+                    return this;
+                }
+
+                /** 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled */
+                public Builder resolution(String value) {
+                    if (value != null) {
+                        values.put("resolution", value);
+                    }
+                    return this;
+                }
+
+                /** Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio) */
+                public Builder generateAudio(boolean value) {
+                    values.put("generateAudio", value);
+                    return this;
+                }
+
+                /** Whether to auto-enhance the prompt (optional) */
+                public Builder enhancePrompt(boolean value) {
+                    values.put("enhancePrompt", value);
+                    return this;
+                }
+
+                /** Random seed (optional) */
+                public Builder seed(long value) {
+                    values.put("seed", value);
+                    return this;
+                }
+
+                /** Also return the first / last / given-second frame image of the result video (optional) */
+                public Builder returnFirstFrame(boolean value) {
+                    values.put("returnFirstFrame", value);
+                    return this;
+                }
+
+                /** Also return the first / last / given-second frame image of the result video (optional) */
+                public Builder returnLastFrame(boolean value) {
+                    values.put("returnLastFrame", value);
+                    return this;
+                }
+
+                /** Also return the first / last / given-second frame image of the result video (optional) */
+                public Builder returnFrameAtSecond(double value) {
+                    values.put("returnFrameAtSecond", value);
+                    return this;
+                }
+
+                /** Sets a parameter that has no typed method yet (for example one added after this SDK was released). */
+                public Builder put(String name, Object value) {
+                    if (value != null) {
+                        values.put(name, value);
+                    }
+                    return this;
+                }
+
+                /** Fails right away (before any request) when a required parameter is missing. */
+                public Request build() {
+                    RequestParams.require(values, "happywan/image-to-video", "model", "firstFrameUrl");
+                    return new Request(values);
+                }
+            }
+        }
+    }
+
+    /**
+     * HappyWan Video — Reference to Video.
+     *
+     * <p><code>POST /api/octoway/generator/happywan</code>
+     */
+    public static final class HappywanReferenceToVideo extends TaskCapability<HappywanReferenceToVideo.Request> {
+        private static final Descriptor DESCRIPTOR = Descriptor.of("happywan/reference-to-video", "POST", "/api/octoway/generator/happywan").queryPath("/api/octoway/info/happywan?id={id}");
+
+        HappywanReferenceToVideo(HttpCore http) {
+            super(http, DESCRIPTOR);
+        }
+
+        /** Parameters of this call. Use {@link #builder()}. */
+        public static final class Request extends RequestParams {
+            private Request(Map<String, Object> values) {
+                super(values);
+            }
+
+            public static Builder builder() {
+                return new Builder();
+            }
+
+            /** Builds a {@link Request}. Unset optional parameters are simply not sent. */
+            public static final class Builder {
+                private final Map<String, Object> values = new LinkedHashMap<String, Object>();
+
+                /** Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below) Required. */
+                public Builder model(String value) {
+                    if (value != null) {
+                        values.put("model", value);
+                    }
+                    return this;
+                }
+
+                /** Video description (optional; materials can drive generation) */
+                public Builder prompt(String value) {
+                    if (value != null) {
+                        values.put("prompt", value);
+                    }
+                    return this;
+                }
+
+                /** Reference image URL array (≤50, publicly reachable); send at least one of imageUrls / videoUrls */
+                public Builder imageUrls(List<?> value) {
+                    if (value != null) {
+                        values.put("imageUrls", value);
+                    }
+                    return this;
+                }
+
+                /** Reference video URL (≤10; only happywan-1.0 / happywan-1.0-prime; billed at the "with reference video" tier) */
+                public Builder videoUrls(List<?> value) {
+                    if (value != null) {
+                        values.put("videoUrls", value);
+                    }
+                    return this;
+                }
+
+                /** Reference audio URL array (≤10, publicly reachable); must be sent together with imageUrls / videoUrls, audio alone cannot drive a video */
+                public Builder audioUrls(List<?> value) {
+                    if (value != null) {
+                        values.put("audioUrls", value);
+                    }
+                    return this;
+                }
+
+                /** Negative prompt (optional) */
+                public Builder negativePrompt(String value) {
+                    if (value != null) {
+                        values.put("negativePrompt", value);
+                    }
+                    return this;
+                }
+
+                /** Duration (sec), range depends on the sub-model (see table), default 5 */
+                public Builder duration(long value) {
+                    values.put("duration", value);
+                    return this;
+                }
+
+                /** 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled */
+                public Builder resolution(String value) {
+                    if (value != null) {
+                        values.put("resolution", value);
+                    }
+                    return this;
+                }
+
+                /** Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame) */
+                public Builder aspectRatio(String value) {
+                    if (value != null) {
+                        values.put("aspectRatio", value);
+                    }
+                    return this;
+                }
+
+                /** Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio) */
+                public Builder generateAudio(boolean value) {
+                    values.put("generateAudio", value);
+                    return this;
+                }
+
+                /** Whether to auto-enhance the prompt (optional) */
+                public Builder enhancePrompt(boolean value) {
+                    values.put("enhancePrompt", value);
+                    return this;
+                }
+
+                /** Random seed (optional) */
+                public Builder seed(long value) {
+                    values.put("seed", value);
+                    return this;
+                }
+
+                /** Also return the first / last / given-second frame image of the result video (optional) */
+                public Builder returnFirstFrame(boolean value) {
+                    values.put("returnFirstFrame", value);
+                    return this;
+                }
+
+                /** Also return the first / last / given-second frame image of the result video (optional) */
+                public Builder returnLastFrame(boolean value) {
+                    values.put("returnLastFrame", value);
+                    return this;
+                }
+
+                /** Also return the first / last / given-second frame image of the result video (optional) */
+                public Builder returnFrameAtSecond(double value) {
+                    values.put("returnFrameAtSecond", value);
+                    return this;
+                }
+
+                /** Sets a parameter that has no typed method yet (for example one added after this SDK was released). */
+                public Builder put(String name, Object value) {
+                    if (value != null) {
+                        values.put(name, value);
+                    }
+                    return this;
+                }
+
+                /** Fails right away (before any request) when a required parameter is missing. */
+                public Request build() {
+                    RequestParams.require(values, "happywan/reference-to-video", "model");
+                    return new Request(values);
+                }
+            }
+        }
+    }
+
+    /**
+     * HappyWan Video — Text to Video.
+     *
+     * <p><code>POST /api/octoway/generator/happywan</code>
+     */
+    public static final class HappywanTextToVideo extends TaskCapability<HappywanTextToVideo.Request> {
+        private static final Descriptor DESCRIPTOR = Descriptor.of("happywan/text-to-video", "POST", "/api/octoway/generator/happywan").queryPath("/api/octoway/info/happywan?id={id}");
+
+        HappywanTextToVideo(HttpCore http) {
+            super(http, DESCRIPTOR);
+        }
+
+        /** Parameters of this call. Use {@link #builder()}. */
+        public static final class Request extends RequestParams {
+            private Request(Map<String, Object> values) {
+                super(values);
+            }
+
+            public static Builder builder() {
+                return new Builder();
+            }
+
+            /** Builds a {@link Request}. Unset optional parameters are simply not sent. */
+            public static final class Builder {
+                private final Map<String, Object> values = new LinkedHashMap<String, Object>();
+
+                /** Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below) Required. */
+                public Builder model(String value) {
+                    if (value != null) {
+                        values.put("model", value);
+                    }
+                    return this;
+                }
+
+                /** Video description (required for text-to-video) Required. */
+                public Builder prompt(String value) {
+                    if (value != null) {
+                        values.put("prompt", value);
+                    }
+                    return this;
+                }
+
+                /** Negative prompt (optional) */
+                public Builder negativePrompt(String value) {
+                    if (value != null) {
+                        values.put("negativePrompt", value);
+                    }
+                    return this;
+                }
+
+                /** Duration (sec), range depends on the sub-model (see table), default 5 */
+                public Builder duration(long value) {
+                    values.put("duration", value);
+                    return this;
+                }
+
+                /** 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled */
+                public Builder resolution(String value) {
+                    if (value != null) {
+                        values.put("resolution", value);
+                    }
+                    return this;
+                }
+
+                /** Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame) */
+                public Builder aspectRatio(String value) {
+                    if (value != null) {
+                        values.put("aspectRatio", value);
+                    }
+                    return this;
+                }
+
+                /** Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio) */
+                public Builder generateAudio(boolean value) {
+                    values.put("generateAudio", value);
+                    return this;
+                }
+
+                /** Whether to auto-enhance the prompt (optional) */
+                public Builder enhancePrompt(boolean value) {
+                    values.put("enhancePrompt", value);
+                    return this;
+                }
+
+                /** Random seed (optional) */
+                public Builder seed(long value) {
+                    values.put("seed", value);
+                    return this;
+                }
+
+                /** Also return the first / last / given-second frame image of the result video (optional) */
+                public Builder returnFirstFrame(boolean value) {
+                    values.put("returnFirstFrame", value);
+                    return this;
+                }
+
+                /** Also return the first / last / given-second frame image of the result video (optional) */
+                public Builder returnLastFrame(boolean value) {
+                    values.put("returnLastFrame", value);
+                    return this;
+                }
+
+                /** Also return the first / last / given-second frame image of the result video (optional) */
+                public Builder returnFrameAtSecond(double value) {
+                    values.put("returnFrameAtSecond", value);
+                    return this;
+                }
+
+                /** Sets a parameter that has no typed method yet (for example one added after this SDK was released). */
+                public Builder put(String name, Object value) {
+                    if (value != null) {
+                        values.put(name, value);
+                    }
+                    return this;
+                }
+
+                /** Fails right away (before any request) when a required parameter is missing. */
+                public Request build() {
+                    RequestParams.require(values, "happywan/text-to-video", "model", "prompt");
+                    return new Request(values);
+                }
+            }
+        }
+    }
+
+    public static final class HappywanNs {
+        private final HappywanImageToVideo imageToVideo;
+        private final HappywanReferenceToVideo referenceToVideo;
+        private final HappywanTextToVideo textToVideo;
+
+        HappywanNs(HttpCore http) {
+            this.imageToVideo = new HappywanImageToVideo(http);
+            this.referenceToVideo = new HappywanReferenceToVideo(http);
+            this.textToVideo = new HappywanTextToVideo(http);
+        }
+
+        public HappywanImageToVideo imageToVideo() {
+            return imageToVideo;
+        }
+
+        public HappywanReferenceToVideo referenceToVideo() {
+            return referenceToVideo;
+        }
+
+        public HappywanTextToVideo textToVideo() {
+            return textToVideo;
         }
     }
 
@@ -5000,7 +5437,7 @@ public final class VideoApi {
                     return this;
                 }
 
-                /** Aspect ratio, e.g. 16:9 / 9:16 / 1:1 */
+                /** Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 */
                 public Builder aspectRatio(String value) {
                     if (value != null) {
                         values.put("aspectRatio", value);
@@ -5119,7 +5556,7 @@ public final class VideoApi {
                     return this;
                 }
 
-                /** Aspect ratio, e.g. 16:9 / 9:16 / 1:1 */
+                /** Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 */
                 public Builder aspectRatio(String value) {
                     if (value != null) {
                         values.put("aspectRatio", value);

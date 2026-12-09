@@ -1,5 +1,5 @@
 // GENERATED FILE — do not edit by hand. Regenerate with `node scripts/gen/index.mjs` after updating spec/openapi.json.
-// Source: spec/openapi.json — 126 capabilities.
+// Source: spec/openapi.json — 129 capabilities.
 /* eslint-disable */
 import { AsyncCapability, SyncCapability, type Descriptor, type Uploadable } from '../core/capability.js';
 import type { HttpClient } from '../core/http.js';
@@ -414,6 +414,104 @@ export interface GrokGrokVideo3ProRequest {
   nsfwChecker?: boolean;
   /** Completion callback URL */
   callBackUrl?: string;
+  /** Fields not listed here are passed through unchanged. */
+  [key: string]: unknown;
+}
+
+/** HappyWan Video — Image / First-Last Frame Video */
+export interface HappywanImageToVideoRequest {
+  /** Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below) */
+  model: string;
+  /** Video description (optional; materials can drive generation) */
+  prompt?: string;
+  /** First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls */
+  firstFrameUrl: string;
+  /** Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition) */
+  lastFrameUrl?: string;
+  /** Negative prompt (optional) */
+  negativePrompt?: string;
+  /** Duration (sec), range depends on the sub-model (see table), default 5 */
+  duration?: number;
+  /** 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled */
+  resolution?: string;
+  /** Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio) */
+  generateAudio?: boolean;
+  /** Whether to auto-enhance the prompt (optional) */
+  enhancePrompt?: boolean;
+  /** Random seed (optional) */
+  seed?: number;
+  /** Also return the first / last / given-second frame image of the result video (optional) */
+  returnFirstFrame?: boolean;
+  /** Also return the first / last / given-second frame image of the result video (optional) */
+  returnLastFrame?: boolean;
+  /** Also return the first / last / given-second frame image of the result video (optional) */
+  returnFrameAtSecond?: number;
+  /** Fields not listed here are passed through unchanged. */
+  [key: string]: unknown;
+}
+
+/** HappyWan Video — Reference to Video */
+export interface HappywanReferenceToVideoRequest {
+  /** Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below) */
+  model: string;
+  /** Video description (optional; materials can drive generation) */
+  prompt?: string;
+  /** Reference image URL array (≤50, publicly reachable); send at least one of imageUrls / videoUrls */
+  imageUrls?: Array<unknown>;
+  /** Reference video URL (≤10; only happywan-1.0 / happywan-1.0-prime; billed at the "with reference video" tier) */
+  videoUrls?: Array<unknown>;
+  /** Reference audio URL array (≤10, publicly reachable); must be sent together with imageUrls / videoUrls, audio alone cannot drive a video */
+  audioUrls?: Array<unknown>;
+  /** Negative prompt (optional) */
+  negativePrompt?: string;
+  /** Duration (sec), range depends on the sub-model (see table), default 5 */
+  duration?: number;
+  /** 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled */
+  resolution?: string;
+  /** Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame) */
+  aspectRatio?: string;
+  /** Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio) */
+  generateAudio?: boolean;
+  /** Whether to auto-enhance the prompt (optional) */
+  enhancePrompt?: boolean;
+  /** Random seed (optional) */
+  seed?: number;
+  /** Also return the first / last / given-second frame image of the result video (optional) */
+  returnFirstFrame?: boolean;
+  /** Also return the first / last / given-second frame image of the result video (optional) */
+  returnLastFrame?: boolean;
+  /** Also return the first / last / given-second frame image of the result video (optional) */
+  returnFrameAtSecond?: number;
+  /** Fields not listed here are passed through unchanged. */
+  [key: string]: unknown;
+}
+
+/** HappyWan Video — Text to Video */
+export interface HappywanTextToVideoRequest {
+  /** Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below) */
+  model: string;
+  /** Video description (required for text-to-video) */
+  prompt: string;
+  /** Negative prompt (optional) */
+  negativePrompt?: string;
+  /** Duration (sec), range depends on the sub-model (see table), default 5 */
+  duration?: number;
+  /** 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled */
+  resolution?: string;
+  /** Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame) */
+  aspectRatio?: string;
+  /** Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio) */
+  generateAudio?: boolean;
+  /** Whether to auto-enhance the prompt (optional) */
+  enhancePrompt?: boolean;
+  /** Random seed (optional) */
+  seed?: number;
+  /** Also return the first / last / given-second frame image of the result video (optional) */
+  returnFirstFrame?: boolean;
+  /** Also return the first / last / given-second frame image of the result video (optional) */
+  returnLastFrame?: boolean;
+  /** Also return the first / last / given-second frame image of the result video (optional) */
+  returnFrameAtSecond?: number;
   /** Fields not listed here are passed through unchanged. */
   [key: string]: unknown;
 }
@@ -2336,7 +2434,7 @@ export interface VproReferenceToVideoRequest {
   duration?: number;
   /** 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled */
   resolution?: string;
-  /** Aspect ratio, e.g. 16:9 / 9:16 / 1:1 */
+  /** Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 */
   aspectRatio?: string;
   /** Whether to auto-enhance the prompt (optional) */
   enhancePrompt?: boolean;
@@ -2364,7 +2462,7 @@ export interface VproTextToVideoRequest {
   duration?: number;
   /** 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled */
   resolution?: string;
-  /** Aspect ratio, e.g. 16:9 / 9:16 / 1:1 */
+  /** Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 */
   aspectRatio?: string;
   /** Whether to auto-enhance the prompt (optional) */
   enhancePrompt?: boolean;
@@ -2526,6 +2624,14 @@ export interface CapabilityTree {
       grokVideo3Max: AsyncCapability<GrokGrokVideo3MaxRequest>;
       /** grok-video-3-pro — `POST /api/octoway/generator/grok` */
       grokVideo3Pro: AsyncCapability<GrokGrokVideo3ProRequest>;
+    };
+    happywan: {
+      /** Image / First-Last Frame Video — `POST /api/octoway/generator/happywan` */
+      imageToVideo: AsyncCapability<HappywanImageToVideoRequest>;
+      /** Reference to Video — `POST /api/octoway/generator/happywan` */
+      referenceToVideo: AsyncCapability<HappywanReferenceToVideoRequest>;
+      /** Text to Video — `POST /api/octoway/generator/happywan` */
+      textToVideo: AsyncCapability<HappywanTextToVideoRequest>;
     };
     hunyuan: {
       /** Image / First-Last Frame Video — `POST /api/octoway/generator/hunyuan` */
@@ -2788,6 +2894,11 @@ export function buildCapabilities(http: HttpClient): CapabilityTree {
         grokVideo15Pro: async({"id":"grok/grok-video-1.5-pro","mode":"async","method":"POST","path":"/api/octoway/generator/grok","queryPath":"/api/octoway/info/grok?id={id}","contentType":"application/json"}),
         grokVideo3Max: async({"id":"grok/grok-video-3-max","mode":"async","method":"POST","path":"/api/octoway/generator/grok","queryPath":"/api/octoway/info/grok?id={id}","contentType":"application/json"}),
         grokVideo3Pro: async({"id":"grok/grok-video-3-pro","mode":"async","method":"POST","path":"/api/octoway/generator/grok","queryPath":"/api/octoway/info/grok?id={id}","contentType":"application/json"}),
+      },
+      happywan: {
+        imageToVideo: async({"id":"happywan/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/happywan","queryPath":"/api/octoway/info/happywan?id={id}","contentType":"application/json"}),
+        referenceToVideo: async({"id":"happywan/reference-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/happywan","queryPath":"/api/octoway/info/happywan?id={id}","contentType":"application/json"}),
+        textToVideo: async({"id":"happywan/text-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/happywan","queryPath":"/api/octoway/info/happywan?id={id}","contentType":"application/json"}),
       },
       hunyuan: {
         imageToVideo: async({"id":"hunyuan/image-to-video","mode":"async","method":"POST","path":"/api/octoway/generator/hunyuan","queryPath":"/api/octoway/info/hunyuan?id={id}","contentType":"application/json"}),

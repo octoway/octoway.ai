@@ -1,7 +1,7 @@
 <!-- GENERATED FILE — do not edit by hand. Regenerate with `node scripts/gen/index.mjs docs`. -->
 # Video generation
 
-42 capabilities. Every method is available in the Node, Python and Java SDKs with the same name (`camelCase` in Node and Java, `snake_case` in Python). Asynchronous capabilities also have `submit` (returns a task) next to `run`. See [Tasks](../tasks.md) for how waiting works.
+45 capabilities. Every method is available in the Node, Python and Java SDKs with the same name (`camelCase` in Node and Java, `snake_case` in Python). Asynchronous capabilities also have `submit` (returns a task) next to `run`. See [Tasks](../tasks.md) for how waiting works.
 
 ## grok
 
@@ -136,6 +136,87 @@
 | `mode` | string | no | fun / normal / spicy (invalid ignored) |
 | `nsfwChecker` | boolean | no | Enable NSFW check, default false |
 | `callBackUrl` | string | no | Completion callback URL |
+
+## happywan
+
+### HappyWan Video — Image / First-Last Frame Video
+
+`POST /api/octoway/generator/happywan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.happywan.imageToVideo.run({ ... })` |
+| Python | `client.video.happywan.image_to_video.run(...)` |
+| Java | `client.video().happywan().imageToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `firstFrameUrl` | string | yes | First-frame image URL (publicly reachable); cannot be combined with imageUrls / videoUrls |
+| `lastFrameUrl` | string | no | Last-frame image URL (optional; requires firstFrameUrl, produces a first-to-last transition) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `generateAudio` | boolean | no | Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio) |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### HappyWan Video — Reference to Video
+
+`POST /api/octoway/generator/happywan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.happywan.referenceToVideo.run({ ... })` |
+| Python | `client.video.happywan.reference_to_video.run(...)` |
+| Java | `client.video().happywan().referenceToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below) |
+| `prompt` | string | no | Video description (optional; materials can drive generation) |
+| `imageUrls` | any[] | no | Reference image URL array (≤50, publicly reachable); send at least one of imageUrls / videoUrls |
+| `videoUrls` | any[] | no | Reference video URL (≤10; only happywan-1.0 / happywan-1.0-prime; billed at the "with reference video" tier) |
+| `audioUrls` | any[] | no | Reference audio URL array (≤10, publicly reachable); must be sent together with imageUrls / videoUrls, audio alone cannot drive a video |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame) |
+| `generateAudio` | boolean | no | Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio) |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
+
+### HappyWan Video — Text to Video
+
+`POST /api/octoway/generator/happywan` — asynchronous (submit, then poll); `run` submits a task and polls until it ends.
+
+| Language | Call |
+| --- | --- |
+| Node | `client.video.happywan.textToVideo.run({ ... })` |
+| Python | `client.video.happywan.text_to_video.run(...)` |
+| Java | `client.video().happywan().textToVideo().run(Request.builder()...build())` |
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | Sub-model: happywan-1.0 / happywan-1.0-prime (see the sub-model table below) |
+| `prompt` | string | yes | Video description (required for text-to-video) |
+| `negativePrompt` | string | no | Negative prompt (optional) |
+| `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
+| `resolution` | string | no | 480P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
+| `aspectRatio` | string | no | Aspect ratio: 21:9 / 16:9 / 9:16 / 3:2 / 2:3 / 3:4 / 4:3 / 1:1 / adaptive (adaptive = the model picks the frame) |
+| `generateAudio` | boolean | no | Whether to generate audio (optional; only happywan-1.0 / happywan-1.0-prime; omitted = the model's default behaviour; same price with or without audio) |
+| `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
+| `seed` | integer | no | Random seed (optional) |
+| `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnLastFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
+| `returnFrameAtSecond` | number | no | Also return the first / last / given-second frame image of the result video (optional) |
 
 ## hunyuan
 
@@ -951,7 +1032,7 @@
 | `negativePrompt` | string | no | Negative prompt (optional) |
 | `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
 | `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
-| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `aspectRatio` | string | no | Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 |
 | `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
 | `seed` | integer | no | Random seed (optional) |
 | `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
@@ -975,7 +1056,7 @@
 | `negativePrompt` | string | no | Negative prompt (optional) |
 | `duration` | integer | no | Duration (sec), range depends on the sub-model (see table), default 5 |
 | `resolution` | string | no | 540P / 720P / 1080P / 2K / 4K (available tiers depend on the sub-model), default 720P (or the lowest tier if 720P is unavailable); 2K / 4K are upscaled |
-| `aspectRatio` | string | no | Aspect ratio, e.g. 16:9 / 9:16 / 1:1 |
+| `aspectRatio` | string | no | Aspect ratio: 21:9 / 16:9 / 4:3 / 1:1 / 3:4 / 9:16 |
 | `enhancePrompt` | boolean | no | Whether to auto-enhance the prompt (optional) |
 | `seed` | integer | no | Random seed (optional) |
 | `returnFirstFrame` | boolean | no | Also return the first / last / given-second frame image of the result video (optional) |
