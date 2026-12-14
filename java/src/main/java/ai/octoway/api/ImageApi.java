@@ -1112,7 +1112,7 @@ public final class ImageApi {
             public static final class Builder {
                 private final Map<String, Object> values = new LinkedHashMap<String, Object>();
 
-                /** nano-banana / -pro / -2 / -2.1, default nano-banana */
+                /** nano-banana / -pro / -2 / -2.1 / -3, default nano-banana */
                 public Builder model(String value) {
                     if (value != null) {
                         values.put("model", value);
@@ -1134,7 +1134,7 @@ public final class ImageApi {
                     return this;
                 }
 
-                /** Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 those four are 1K only) */
+                /** Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 / nano-banana-3 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 / nano-banana-3 those four are 1K only) */
                 public Builder aspectRatio(String value) {
                     if (value != null) {
                         values.put("aspectRatio", value);
@@ -1142,7 +1142,7 @@ public final class ImageApi {
                     return this;
                 }
 
-                /** Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 support 2K/4K) */
+                /** Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3 support 2K/4K) */
                 public Builder resolution(String value) {
                     if (value != null) {
                         values.put("resolution", value);

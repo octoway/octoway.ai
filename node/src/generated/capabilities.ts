@@ -889,27 +889,27 @@ export interface MinimaxCfRequest {
   /** Fixed minimax-h3 */
   model?: string;
   /** Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly */
-  workflow_id: string;
+  workflowId: string;
   /** Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") */
   prompt: string;
   /** Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v */
-  image_urls?: Array<string>;
-  /** First-frame keyframe image URL (alias: first_frame_image). Only for cf-fl2v, where it is required */
-  first_image?: string;
-  /** Last-frame keyframe image URL (optional, alias: last_frame_image). Only for cf-fl2v; must accompany first_image — passing last only returns invalid_request */
-  last_image?: string;
+  imageUrls?: Array<string>;
+  /** First-frame keyframe image URL (alias: firstFrameImage). Only for cf-fl2v, where it is required */
+  firstImage?: string;
+  /** Last-frame keyframe image URL (optional, alias: lastFrameImage). Only for cf-fl2v; must accompany firstImage — passing last only returns invalid_request */
+  lastImage?: string;
   /** Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) */
   ratio?: string;
   /** Resolution tier (CF super-res workflow): 2K / 4K, default 2K (480P/768P/1080P not accepted); priced above the standard tiers — see the pricing page */
   resolution?: string;
   /** Duration (sec) integer 4-15, default 4 (alias: seconds); cf-fl2v caps at 10 seconds */
   duration?: number;
-  /** Reference video URLs, up to 3, as motion/style reference (alias: reference_video). Only for cf-multi-reference / cf-mj */
-  reference_videos?: Array<string>;
-  /** Audio URLs, up to 3, for audio-guided generation (alias: reference_audios). Only for cf-multi-reference / cf-mj */
-  audio_urls?: Array<string>;
+  /** Reference video URLs, up to 3, as motion/style reference (alias: referenceVideo). Only for cf-multi-reference / cf-mj */
+  referenceVideos?: Array<string>;
+  /** Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios). Only for cf-multi-reference / cf-mj */
+  audioUrls?: Array<string>;
   /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-  prompt_enhance?: boolean;
+  promptEnhance?: boolean;
   /** Fields not listed here are passed through unchanged. */
   [key: string]: unknown;
 }
@@ -918,14 +918,14 @@ export interface MinimaxCfRequest {
 export interface MinimaxFl2vRequest {
   /** Fixed minimax-h3 */
   model?: string;
-  /** Workflow; this page uses fl2v (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
-  workflow_id?: string;
+  /** Workflow; this page uses fl2v (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
+  workflowId?: string;
   /** Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") */
   prompt: string;
-  /** First-frame keyframe image URL (required, alias: first_frame_image); first-only pins the opening frame, the model free-runs the ending */
-  first_image: string;
-  /** Last-frame keyframe image URL (optional, alias: last_frame_image); must accompany first_image — passing last only returns invalid_request */
-  last_image?: string;
+  /** First-frame keyframe image URL (required, alias: firstFrameImage); first-only pins the opening frame, the model free-runs the ending */
+  firstImage: string;
+  /** Last-frame keyframe image URL (optional, alias: lastFrameImage); must accompany firstImage — passing last only returns invalid_request */
+  lastImage?: string;
   /** Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) */
   ratio?: string;
   /** Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page */
@@ -933,7 +933,7 @@ export interface MinimaxFl2vRequest {
   /** Duration (sec) integer 4~10, default 4 (alias: seconds) */
   duration?: number;
   /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-  prompt_enhance?: boolean;
+  promptEnhance?: boolean;
   /** Fields not listed here are passed through unchanged. */
   [key: string]: unknown;
 }
@@ -942,12 +942,12 @@ export interface MinimaxFl2vRequest {
 export interface MinimaxLhMultiReferenceRequest {
   /** Fixed minimax-h3 */
   model?: string;
-  /** Workflow; this page uses lh-multi-reference (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
-  workflow_id?: string;
+  /** Workflow; this page uses lh-multi-reference (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
+  workflowId?: string;
   /** Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") */
   prompt: string;
   /** Reference image URLs, up to 4 (alias: images) */
-  image_urls: Array<string>;
+  imageUrls: Array<string>;
   /** Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) */
   ratio?: string;
   /** Resolution tier (case-insensitive): 480P / 768P, default 768P; the unit price varies by tier — see the pricing page */
@@ -955,7 +955,7 @@ export interface MinimaxLhMultiReferenceRequest {
   /** Duration (sec) integer 4~10, default 4 (alias: seconds) */
   duration?: number;
   /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-  prompt_enhance?: boolean;
+  promptEnhance?: boolean;
   /** Fields not listed here are passed through unchanged. */
   [key: string]: unknown;
 }
@@ -965,23 +965,23 @@ export interface MinimaxMultiReferenceRequest {
   /** Fixed minimax-h3 */
   model?: string;
   /** Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly */
-  workflow_id?: string;
+  workflowId?: string;
   /** Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") */
   prompt: string;
   /** Reference image URLs, up to 9 (alias: images) */
-  image_urls: Array<string>;
+  imageUrls: Array<string>;
   /** Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) */
   ratio?: string;
   /** Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page */
   resolution?: string;
   /** Duration (sec) integer 4~15, default 4 (alias: seconds) */
   duration?: number;
-  /** Reference video URLs, up to 3, as motion/style reference (aliases: reference_video (single) / video_urls / videos) */
-  reference_videos?: Array<string>;
-  /** Audio URLs, up to 3, for audio-guided generation (alias: reference_audios) */
-  audio_urls?: Array<string>;
+  /** Reference video URLs, up to 3, as motion/style reference (aliases: referenceVideo (single) / videoUrls / videos) */
+  referenceVideos?: Array<string>;
+  /** Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios) */
+  audioUrls?: Array<string>;
   /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-  prompt_enhance?: boolean;
+  promptEnhance?: boolean;
   /** Fields not listed here are passed through unchanged. */
   [key: string]: unknown;
 }
@@ -990,8 +990,8 @@ export interface MinimaxMultiReferenceRequest {
 export interface MinimaxTextToVideoRequest {
   /** Fixed minimax-h3 */
   model?: string;
-  /** Workflow; this page uses text-to-video (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
-  workflow_id?: string;
+  /** Workflow; this page uses text-to-video (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
+  workflowId?: string;
   /** Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light") */
   prompt: string;
   /** Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table) */
@@ -1001,7 +1001,7 @@ export interface MinimaxTextToVideoRequest {
   /** Duration (sec) integer 4~15, default 4 (alias: seconds) */
   duration?: number;
   /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-  prompt_enhance?: boolean;
+  promptEnhance?: boolean;
   /** Fields not listed here are passed through unchanged. */
   [key: string]: unknown;
 }
@@ -1080,15 +1080,15 @@ export interface NanoSyncCallMultipartRequest {
 
 /** Nano Banana — Text to Image */
 export interface NanoTextToImageRequest {
-  /** nano-banana / -pro / -2 / -2.1, default nano-banana */
+  /** nano-banana / -pro / -2 / -2.1 / -3, default nano-banana */
   model?: string;
   /** Image description */
   prompt: string;
   /** Number of images 1-4, default 1 */
   numImages?: number;
-  /** Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 those four are 1K only) */
+  /** Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 / nano-banana-3 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 / nano-banana-3 those four are 1K only) */
   aspectRatio?: string;
-  /** Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 support 2K/4K) */
+  /** Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3 support 2K/4K) */
   resolution?: string;
   /** Output format (optional) */
   outputFormat?: string;

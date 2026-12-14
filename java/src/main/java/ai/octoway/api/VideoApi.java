@@ -2230,9 +2230,9 @@ public final class VideoApi {
                 }
 
                 /** Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly Required. */
-                public Builder workflow_id(String value) {
+                public Builder workflowId(String value) {
                     if (value != null) {
-                        values.put("workflow_id", value);
+                        values.put("workflowId", value);
                     }
                     return this;
                 }
@@ -2246,25 +2246,25 @@ public final class VideoApi {
                 }
 
                 /** Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v */
-                public Builder image_urls(List<?> value) {
+                public Builder imageUrls(List<?> value) {
                     if (value != null) {
-                        values.put("image_urls", value);
+                        values.put("imageUrls", value);
                     }
                     return this;
                 }
 
-                /** First-frame keyframe image URL (alias: first_frame_image). Only for cf-fl2v, where it is required */
-                public Builder first_image(String value) {
+                /** First-frame keyframe image URL (alias: firstFrameImage). Only for cf-fl2v, where it is required */
+                public Builder firstImage(String value) {
                     if (value != null) {
-                        values.put("first_image", value);
+                        values.put("firstImage", value);
                     }
                     return this;
                 }
 
-                /** Last-frame keyframe image URL (optional, alias: last_frame_image). Only for cf-fl2v; must accompany first_image — passing last only returns invalid_request */
-                public Builder last_image(String value) {
+                /** Last-frame keyframe image URL (optional, alias: lastFrameImage). Only for cf-fl2v; must accompany firstImage — passing last only returns invalid_request */
+                public Builder lastImage(String value) {
                     if (value != null) {
-                        values.put("last_image", value);
+                        values.put("lastImage", value);
                     }
                     return this;
                 }
@@ -2291,25 +2291,25 @@ public final class VideoApi {
                     return this;
                 }
 
-                /** Reference video URLs, up to 3, as motion/style reference (alias: reference_video). Only for cf-multi-reference / cf-mj */
-                public Builder reference_videos(List<?> value) {
+                /** Reference video URLs, up to 3, as motion/style reference (alias: referenceVideo). Only for cf-multi-reference / cf-mj */
+                public Builder referenceVideos(List<?> value) {
                     if (value != null) {
-                        values.put("reference_videos", value);
+                        values.put("referenceVideos", value);
                     }
                     return this;
                 }
 
-                /** Audio URLs, up to 3, for audio-guided generation (alias: reference_audios). Only for cf-multi-reference / cf-mj */
-                public Builder audio_urls(List<?> value) {
+                /** Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios). Only for cf-multi-reference / cf-mj */
+                public Builder audioUrls(List<?> value) {
                     if (value != null) {
-                        values.put("audio_urls", value);
+                        values.put("audioUrls", value);
                     }
                     return this;
                 }
 
                 /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-                public Builder prompt_enhance(boolean value) {
-                    values.put("prompt_enhance", value);
+                public Builder promptEnhance(boolean value) {
+                    values.put("promptEnhance", value);
                     return this;
                 }
 
@@ -2323,7 +2323,7 @@ public final class VideoApi {
 
                 /** Fails right away (before any request) when a required parameter is missing. */
                 public Request build() {
-                    RequestParams.require(values, "minimax/cf", "workflow_id", "prompt");
+                    RequestParams.require(values, "minimax/cf", "workflowId", "prompt");
                     return new Request(values);
                 }
             }
@@ -2364,10 +2364,10 @@ public final class VideoApi {
                     return this;
                 }
 
-                /** Workflow; this page uses fl2v (omit to infer from inputs: first_image-&gt;fl2v, image_urls-&gt;multi-reference, none-&gt;text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
-                public Builder workflow_id(String value) {
+                /** Workflow; this page uses fl2v (omit to infer from inputs: firstImage-&gt;fl2v, imageUrls-&gt;multi-reference, none-&gt;text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
+                public Builder workflowId(String value) {
                     if (value != null) {
-                        values.put("workflow_id", value);
+                        values.put("workflowId", value);
                     }
                     return this;
                 }
@@ -2380,18 +2380,18 @@ public final class VideoApi {
                     return this;
                 }
 
-                /** First-frame keyframe image URL (required, alias: first_frame_image); first-only pins the opening frame, the model free-runs the ending Required. */
-                public Builder first_image(String value) {
+                /** First-frame keyframe image URL (required, alias: firstFrameImage); first-only pins the opening frame, the model free-runs the ending Required. */
+                public Builder firstImage(String value) {
                     if (value != null) {
-                        values.put("first_image", value);
+                        values.put("firstImage", value);
                     }
                     return this;
                 }
 
-                /** Last-frame keyframe image URL (optional, alias: last_frame_image); must accompany first_image — passing last only returns invalid_request */
-                public Builder last_image(String value) {
+                /** Last-frame keyframe image URL (optional, alias: lastFrameImage); must accompany firstImage — passing last only returns invalid_request */
+                public Builder lastImage(String value) {
                     if (value != null) {
-                        values.put("last_image", value);
+                        values.put("lastImage", value);
                     }
                     return this;
                 }
@@ -2419,8 +2419,8 @@ public final class VideoApi {
                 }
 
                 /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-                public Builder prompt_enhance(boolean value) {
-                    values.put("prompt_enhance", value);
+                public Builder promptEnhance(boolean value) {
+                    values.put("promptEnhance", value);
                     return this;
                 }
 
@@ -2434,7 +2434,7 @@ public final class VideoApi {
 
                 /** Fails right away (before any request) when a required parameter is missing. */
                 public Request build() {
-                    RequestParams.require(values, "minimax/fl2v", "prompt", "first_image");
+                    RequestParams.require(values, "minimax/fl2v", "prompt", "firstImage");
                     return new Request(values);
                 }
             }
@@ -2475,10 +2475,10 @@ public final class VideoApi {
                     return this;
                 }
 
-                /** Workflow; this page uses lh-multi-reference (omit to infer from inputs: first_image-&gt;fl2v, image_urls-&gt;multi-reference, none-&gt;text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
-                public Builder workflow_id(String value) {
+                /** Workflow; this page uses lh-multi-reference (omit to infer from inputs: firstImage-&gt;fl2v, imageUrls-&gt;multi-reference, none-&gt;text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
+                public Builder workflowId(String value) {
                     if (value != null) {
-                        values.put("workflow_id", value);
+                        values.put("workflowId", value);
                     }
                     return this;
                 }
@@ -2492,9 +2492,9 @@ public final class VideoApi {
                 }
 
                 /** Reference image URLs, up to 4 (alias: images) Required. */
-                public Builder image_urls(List<?> value) {
+                public Builder imageUrls(List<?> value) {
                     if (value != null) {
-                        values.put("image_urls", value);
+                        values.put("imageUrls", value);
                     }
                     return this;
                 }
@@ -2522,8 +2522,8 @@ public final class VideoApi {
                 }
 
                 /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-                public Builder prompt_enhance(boolean value) {
-                    values.put("prompt_enhance", value);
+                public Builder promptEnhance(boolean value) {
+                    values.put("promptEnhance", value);
                     return this;
                 }
 
@@ -2537,7 +2537,7 @@ public final class VideoApi {
 
                 /** Fails right away (before any request) when a required parameter is missing. */
                 public Request build() {
-                    RequestParams.require(values, "minimax/lh-multi-reference", "prompt", "image_urls");
+                    RequestParams.require(values, "minimax/lh-multi-reference", "prompt", "imageUrls");
                     return new Request(values);
                 }
             }
@@ -2579,9 +2579,9 @@ public final class VideoApi {
                 }
 
                 /** Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly */
-                public Builder workflow_id(String value) {
+                public Builder workflowId(String value) {
                     if (value != null) {
-                        values.put("workflow_id", value);
+                        values.put("workflowId", value);
                     }
                     return this;
                 }
@@ -2595,9 +2595,9 @@ public final class VideoApi {
                 }
 
                 /** Reference image URLs, up to 9 (alias: images) Required. */
-                public Builder image_urls(List<?> value) {
+                public Builder imageUrls(List<?> value) {
                     if (value != null) {
-                        values.put("image_urls", value);
+                        values.put("imageUrls", value);
                     }
                     return this;
                 }
@@ -2624,25 +2624,25 @@ public final class VideoApi {
                     return this;
                 }
 
-                /** Reference video URLs, up to 3, as motion/style reference (aliases: reference_video (single) / video_urls / videos) */
-                public Builder reference_videos(List<?> value) {
+                /** Reference video URLs, up to 3, as motion/style reference (aliases: referenceVideo (single) / videoUrls / videos) */
+                public Builder referenceVideos(List<?> value) {
                     if (value != null) {
-                        values.put("reference_videos", value);
+                        values.put("referenceVideos", value);
                     }
                     return this;
                 }
 
-                /** Audio URLs, up to 3, for audio-guided generation (alias: reference_audios) */
-                public Builder audio_urls(List<?> value) {
+                /** Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios) */
+                public Builder audioUrls(List<?> value) {
                     if (value != null) {
-                        values.put("audio_urls", value);
+                        values.put("audioUrls", value);
                     }
                     return this;
                 }
 
                 /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-                public Builder prompt_enhance(boolean value) {
-                    values.put("prompt_enhance", value);
+                public Builder promptEnhance(boolean value) {
+                    values.put("promptEnhance", value);
                     return this;
                 }
 
@@ -2656,7 +2656,7 @@ public final class VideoApi {
 
                 /** Fails right away (before any request) when a required parameter is missing. */
                 public Request build() {
-                    RequestParams.require(values, "minimax/multi-reference", "prompt", "image_urls");
+                    RequestParams.require(values, "minimax/multi-reference", "prompt", "imageUrls");
                     return new Request(values);
                 }
             }
@@ -2697,10 +2697,10 @@ public final class VideoApi {
                     return this;
                 }
 
-                /** Workflow; this page uses text-to-video (omit to infer from inputs: first_image-&gt;fl2v, image_urls-&gt;multi-reference, none-&gt;text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
-                public Builder workflow_id(String value) {
+                /** Workflow; this page uses text-to-video (omit to infer from inputs: firstImage-&gt;fl2v, imageUrls-&gt;multi-reference, none-&gt;text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly) */
+                public Builder workflowId(String value) {
                     if (value != null) {
-                        values.put("workflow_id", value);
+                        values.put("workflowId", value);
                     }
                     return this;
                 }
@@ -2736,8 +2736,8 @@ public final class VideoApi {
                 }
 
                 /** Prompt enhancement (optional, boolean); defaults to on if omitted */
-                public Builder prompt_enhance(boolean value) {
-                    values.put("prompt_enhance", value);
+                public Builder promptEnhance(boolean value) {
+                    values.put("promptEnhance", value);
                     return this;
                 }
 

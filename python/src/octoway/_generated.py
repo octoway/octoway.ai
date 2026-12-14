@@ -1809,44 +1809,44 @@ class MinimaxCf(TaskCapability):
 
     D = Descriptor(id="minimax/cf", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    def submit(self, *, model: Optional[str] = None, workflow_id: str, prompt: str, image_urls: Optional[List[str]] = None, first_image: Optional[str] = None, last_image: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, reference_videos: Optional[List[str]] = None, audio_urls: Optional[List[str]] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
+    def submit(self, *, model: Optional[str] = None, workflowId: str, prompt: str, imageUrls: Optional[List[str]] = None, firstImage: Optional[str] = None, lastImage: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, referenceVideos: Optional[List[str]] = None, audioUrls: Optional[List[str]] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly
+            workflowId: Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v
-            first_image: First-frame keyframe image URL (alias: first_frame_image). Only for cf-fl2v, where it is required
-            last_image: Last-frame keyframe image URL (optional, alias: last_frame_image). Only for cf-fl2v; must accompany first_image — passing last only returns invalid_request
+            imageUrls: Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v
+            firstImage: First-frame keyframe image URL (alias: firstFrameImage). Only for cf-fl2v, where it is required
+            lastImage: Last-frame keyframe image URL (optional, alias: lastFrameImage). Only for cf-fl2v; must accompany firstImage — passing last only returns invalid_request
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (CF super-res workflow): 2K / 4K, default 2K (480P/768P/1080P not accepted); priced above the standard tiers — see the pricing page
             duration: Duration (sec) integer 4-15, default 4 (alias: seconds); cf-fl2v caps at 10 seconds
-            reference_videos: Reference video URLs, up to 3, as motion/style reference (alias: reference_video). Only for cf-multi-reference / cf-mj
-            audio_urls: Audio URLs, up to 3, for audio-guided generation (alias: reference_audios). Only for cf-multi-reference / cf-mj
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            referenceVideos: Reference video URLs, up to 3, as motion/style reference (alias: referenceVideo). Only for cf-multi-reference / cf-mj
+            audioUrls: Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios). Only for cf-multi-reference / cf-mj
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "first_image": first_image, "last_image": last_image, "ratio": ratio, "resolution": resolution, "duration": duration, "reference_videos": reference_videos, "audio_urls": audio_urls, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "firstImage": firstImage, "lastImage": lastImage, "ratio": ratio, "resolution": resolution, "duration": duration, "referenceVideos": referenceVideos, "audioUrls": audioUrls, "promptEnhance": promptEnhance}, extra), request_options)
 
-    def run(self, *, model: Optional[str] = None, workflow_id: str, prompt: str, image_urls: Optional[List[str]] = None, first_image: Optional[str] = None, last_image: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, reference_videos: Optional[List[str]] = None, audio_urls: Optional[List[str]] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    def run(self, *, model: Optional[str] = None, workflowId: str, prompt: str, imageUrls: Optional[List[str]] = None, firstImage: Optional[str] = None, lastImage: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, referenceVideos: Optional[List[str]] = None, audioUrls: Optional[List[str]] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly
+            workflowId: Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v
-            first_image: First-frame keyframe image URL (alias: first_frame_image). Only for cf-fl2v, where it is required
-            last_image: Last-frame keyframe image URL (optional, alias: last_frame_image). Only for cf-fl2v; must accompany first_image — passing last only returns invalid_request
+            imageUrls: Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v
+            firstImage: First-frame keyframe image URL (alias: firstFrameImage). Only for cf-fl2v, where it is required
+            lastImage: Last-frame keyframe image URL (optional, alias: lastFrameImage). Only for cf-fl2v; must accompany firstImage — passing last only returns invalid_request
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (CF super-res workflow): 2K / 4K, default 2K (480P/768P/1080P not accepted); priced above the standard tiers — see the pricing page
             duration: Duration (sec) integer 4-15, default 4 (alias: seconds); cf-fl2v caps at 10 seconds
-            reference_videos: Reference video URLs, up to 3, as motion/style reference (alias: reference_video). Only for cf-multi-reference / cf-mj
-            audio_urls: Audio URLs, up to 3, for audio-guided generation (alias: reference_audios). Only for cf-multi-reference / cf-mj
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            referenceVideos: Reference video URLs, up to 3, as motion/style reference (alias: referenceVideo). Only for cf-multi-reference / cf-mj
+            audioUrls: Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios). Only for cf-multi-reference / cf-mj
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "first_image": first_image, "last_image": last_image, "ratio": ratio, "resolution": resolution, "duration": duration, "reference_videos": reference_videos, "audio_urls": audio_urls, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "firstImage": firstImage, "lastImage": lastImage, "ratio": ratio, "resolution": resolution, "duration": duration, "referenceVideos": referenceVideos, "audioUrls": audioUrls, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -1859,38 +1859,38 @@ class MinimaxFl2v(TaskCapability):
 
     D = Descriptor(id="minimax/fl2v", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    def submit(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, first_image: str, last_image: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
+    def submit(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, firstImage: str, lastImage: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses fl2v (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses fl2v (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            first_image: First-frame keyframe image URL (required, alias: first_frame_image); first-only pins the opening frame, the model free-runs the ending
-            last_image: Last-frame keyframe image URL (optional, alias: last_frame_image); must accompany first_image — passing last only returns invalid_request
+            firstImage: First-frame keyframe image URL (required, alias: firstFrameImage); first-only pins the opening frame, the model free-runs the ending
+            lastImage: Last-frame keyframe image URL (optional, alias: lastFrameImage); must accompany firstImage — passing last only returns invalid_request
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~10, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "first_image": first_image, "last_image": last_image, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "firstImage": firstImage, "lastImage": lastImage, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options)
 
-    def run(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, first_image: str, last_image: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    def run(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, firstImage: str, lastImage: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses fl2v (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses fl2v (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            first_image: First-frame keyframe image URL (required, alias: first_frame_image); first-only pins the opening frame, the model free-runs the ending
-            last_image: Last-frame keyframe image URL (optional, alias: last_frame_image); must accompany first_image — passing last only returns invalid_request
+            firstImage: First-frame keyframe image URL (required, alias: firstFrameImage); first-only pins the opening frame, the model free-runs the ending
+            lastImage: Last-frame keyframe image URL (optional, alias: lastFrameImage); must accompany firstImage — passing last only returns invalid_request
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~10, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "first_image": first_image, "last_image": last_image, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "firstImage": firstImage, "lastImage": lastImage, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -1903,36 +1903,36 @@ class MinimaxLhMultiReference(TaskCapability):
 
     D = Descriptor(id="minimax/lh-multi-reference", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    def submit(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, image_urls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
+    def submit(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, imageUrls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses lh-multi-reference (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses lh-multi-reference (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 4 (alias: images)
+            imageUrls: Reference image URLs, up to 4 (alias: images)
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P, default 768P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~10, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options)
 
-    def run(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, image_urls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    def run(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, imageUrls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses lh-multi-reference (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses lh-multi-reference (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 4 (alias: images)
+            imageUrls: Reference image URLs, up to 4 (alias: images)
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P, default 768P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~10, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -1945,40 +1945,40 @@ class MinimaxMultiReference(TaskCapability):
 
     D = Descriptor(id="minimax/multi-reference", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    def submit(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, image_urls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, reference_videos: Optional[List[str]] = None, audio_urls: Optional[List[str]] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
+    def submit(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, imageUrls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, referenceVideos: Optional[List[str]] = None, audioUrls: Optional[List[str]] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly
+            workflowId: Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 9 (alias: images)
+            imageUrls: Reference image URLs, up to 9 (alias: images)
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~15, default 4 (alias: seconds)
-            reference_videos: Reference video URLs, up to 3, as motion/style reference (aliases: reference_video (single) / video_urls / videos)
-            audio_urls: Audio URLs, up to 3, for audio-guided generation (alias: reference_audios)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            referenceVideos: Reference video URLs, up to 3, as motion/style reference (aliases: referenceVideo (single) / videoUrls / videos)
+            audioUrls: Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios)
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "ratio": ratio, "resolution": resolution, "duration": duration, "reference_videos": reference_videos, "audio_urls": audio_urls, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "ratio": ratio, "resolution": resolution, "duration": duration, "referenceVideos": referenceVideos, "audioUrls": audioUrls, "promptEnhance": promptEnhance}, extra), request_options)
 
-    def run(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, image_urls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, reference_videos: Optional[List[str]] = None, audio_urls: Optional[List[str]] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    def run(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, imageUrls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, referenceVideos: Optional[List[str]] = None, audioUrls: Optional[List[str]] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly
+            workflowId: Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 9 (alias: images)
+            imageUrls: Reference image URLs, up to 9 (alias: images)
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~15, default 4 (alias: seconds)
-            reference_videos: Reference video URLs, up to 3, as motion/style reference (aliases: reference_video (single) / video_urls / videos)
-            audio_urls: Audio URLs, up to 3, for audio-guided generation (alias: reference_audios)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            referenceVideos: Reference video URLs, up to 3, as motion/style reference (aliases: referenceVideo (single) / videoUrls / videos)
+            audioUrls: Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios)
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "ratio": ratio, "resolution": resolution, "duration": duration, "reference_videos": reference_videos, "audio_urls": audio_urls, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "ratio": ratio, "resolution": resolution, "duration": duration, "referenceVideos": referenceVideos, "audioUrls": audioUrls, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -1991,34 +1991,34 @@ class MinimaxTextToVideo(TaskCapability):
 
     D = Descriptor(id="minimax/text-to-video", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    def submit(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
+    def submit(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> Task:
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses text-to-video (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses text-to-video (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~15, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options)
 
-    def run(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    def run(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses text-to-video (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses text-to-video (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~15, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -2180,11 +2180,11 @@ class NanoTextToImage(TaskCapability):
         """Submit only and return a :class:`Task` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
-            model: nano-banana / -pro / -2 / -2.1, default nano-banana
+            model: nano-banana / -pro / -2 / -2.1 / -3, default nano-banana
             prompt: Image description
             numImages: Number of images 1-4, default 1
-            aspectRatio: Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 those four are 1K only)
-            resolution: Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 support 2K/4K)
+            aspectRatio: Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 / nano-banana-3 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 / nano-banana-3 those four are 1K only)
+            resolution: Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3 support 2K/4K)
             outputFormat: Output format (optional)
         """
         return self._submit(clean({"model": model, "prompt": prompt, "numImages": numImages, "aspectRatio": aspectRatio, "resolution": resolution, "outputFormat": outputFormat}, extra), request_options)
@@ -2193,11 +2193,11 @@ class NanoTextToImage(TaskCapability):
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
-            model: nano-banana / -pro / -2 / -2.1, default nano-banana
+            model: nano-banana / -pro / -2 / -2.1 / -3, default nano-banana
             prompt: Image description
             numImages: Number of images 1-4, default 1
-            aspectRatio: Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 those four are 1K only)
-            resolution: Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 support 2K/4K)
+            aspectRatio: Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 / nano-banana-3 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 / nano-banana-3 those four are 1K only)
+            resolution: Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3 support 2K/4K)
             outputFormat: Output format (optional)
         """
         return self._run(
@@ -7076,44 +7076,44 @@ class AsyncMinimaxCf(AsyncTaskCapability):
 
     D = Descriptor(id="minimax/cf", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    async def submit(self, *, model: Optional[str] = None, workflow_id: str, prompt: str, image_urls: Optional[List[str]] = None, first_image: Optional[str] = None, last_image: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, reference_videos: Optional[List[str]] = None, audio_urls: Optional[List[str]] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
+    async def submit(self, *, model: Optional[str] = None, workflowId: str, prompt: str, imageUrls: Optional[List[str]] = None, firstImage: Optional[str] = None, lastImage: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, referenceVideos: Optional[List[str]] = None, audioUrls: Optional[List[str]] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly
+            workflowId: Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v
-            first_image: First-frame keyframe image URL (alias: first_frame_image). Only for cf-fl2v, where it is required
-            last_image: Last-frame keyframe image URL (optional, alias: last_frame_image). Only for cf-fl2v; must accompany first_image — passing last only returns invalid_request
+            imageUrls: Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v
+            firstImage: First-frame keyframe image URL (alias: firstFrameImage). Only for cf-fl2v, where it is required
+            lastImage: Last-frame keyframe image URL (optional, alias: lastFrameImage). Only for cf-fl2v; must accompany firstImage — passing last only returns invalid_request
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (CF super-res workflow): 2K / 4K, default 2K (480P/768P/1080P not accepted); priced above the standard tiers — see the pricing page
             duration: Duration (sec) integer 4-15, default 4 (alias: seconds); cf-fl2v caps at 10 seconds
-            reference_videos: Reference video URLs, up to 3, as motion/style reference (alias: reference_video). Only for cf-multi-reference / cf-mj
-            audio_urls: Audio URLs, up to 3, for audio-guided generation (alias: reference_audios). Only for cf-multi-reference / cf-mj
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            referenceVideos: Reference video URLs, up to 3, as motion/style reference (alias: referenceVideo). Only for cf-multi-reference / cf-mj
+            audioUrls: Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios). Only for cf-multi-reference / cf-mj
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return await self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "first_image": first_image, "last_image": last_image, "ratio": ratio, "resolution": resolution, "duration": duration, "reference_videos": reference_videos, "audio_urls": audio_urls, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return await self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "firstImage": firstImage, "lastImage": lastImage, "ratio": ratio, "resolution": resolution, "duration": duration, "referenceVideos": referenceVideos, "audioUrls": audioUrls, "promptEnhance": promptEnhance}, extra), request_options)
 
-    async def run(self, *, model: Optional[str] = None, workflow_id: str, prompt: str, image_urls: Optional[List[str]] = None, first_image: Optional[str] = None, last_image: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, reference_videos: Optional[List[str]] = None, audio_urls: Optional[List[str]] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    async def run(self, *, model: Optional[str] = None, workflowId: str, prompt: str, imageUrls: Optional[List[str]] = None, firstImage: Optional[str] = None, lastImage: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, referenceVideos: Optional[List[str]] = None, audioUrls: Optional[List[str]] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly
+            workflowId: Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v
-            first_image: First-frame keyframe image URL (alias: first_frame_image). Only for cf-fl2v, where it is required
-            last_image: Last-frame keyframe image URL (optional, alias: last_frame_image). Only for cf-fl2v; must accompany first_image — passing last only returns invalid_request
+            imageUrls: Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v
+            firstImage: First-frame keyframe image URL (alias: firstFrameImage). Only for cf-fl2v, where it is required
+            lastImage: Last-frame keyframe image URL (optional, alias: lastFrameImage). Only for cf-fl2v; must accompany firstImage — passing last only returns invalid_request
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (CF super-res workflow): 2K / 4K, default 2K (480P/768P/1080P not accepted); priced above the standard tiers — see the pricing page
             duration: Duration (sec) integer 4-15, default 4 (alias: seconds); cf-fl2v caps at 10 seconds
-            reference_videos: Reference video URLs, up to 3, as motion/style reference (alias: reference_video). Only for cf-multi-reference / cf-mj
-            audio_urls: Audio URLs, up to 3, for audio-guided generation (alias: reference_audios). Only for cf-multi-reference / cf-mj
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            referenceVideos: Reference video URLs, up to 3, as motion/style reference (alias: referenceVideo). Only for cf-multi-reference / cf-mj
+            audioUrls: Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios). Only for cf-multi-reference / cf-mj
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return await self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "first_image": first_image, "last_image": last_image, "ratio": ratio, "resolution": resolution, "duration": duration, "reference_videos": reference_videos, "audio_urls": audio_urls, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "firstImage": firstImage, "lastImage": lastImage, "ratio": ratio, "resolution": resolution, "duration": duration, "referenceVideos": referenceVideos, "audioUrls": audioUrls, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -7126,38 +7126,38 @@ class AsyncMinimaxFl2v(AsyncTaskCapability):
 
     D = Descriptor(id="minimax/fl2v", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    async def submit(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, first_image: str, last_image: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
+    async def submit(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, firstImage: str, lastImage: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses fl2v (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses fl2v (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            first_image: First-frame keyframe image URL (required, alias: first_frame_image); first-only pins the opening frame, the model free-runs the ending
-            last_image: Last-frame keyframe image URL (optional, alias: last_frame_image); must accompany first_image — passing last only returns invalid_request
+            firstImage: First-frame keyframe image URL (required, alias: firstFrameImage); first-only pins the opening frame, the model free-runs the ending
+            lastImage: Last-frame keyframe image URL (optional, alias: lastFrameImage); must accompany firstImage — passing last only returns invalid_request
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~10, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return await self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "first_image": first_image, "last_image": last_image, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return await self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "firstImage": firstImage, "lastImage": lastImage, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options)
 
-    async def run(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, first_image: str, last_image: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    async def run(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, firstImage: str, lastImage: Optional[str] = None, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses fl2v (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses fl2v (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            first_image: First-frame keyframe image URL (required, alias: first_frame_image); first-only pins the opening frame, the model free-runs the ending
-            last_image: Last-frame keyframe image URL (optional, alias: last_frame_image); must accompany first_image — passing last only returns invalid_request
+            firstImage: First-frame keyframe image URL (required, alias: firstFrameImage); first-only pins the opening frame, the model free-runs the ending
+            lastImage: Last-frame keyframe image URL (optional, alias: lastFrameImage); must accompany firstImage — passing last only returns invalid_request
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~10, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return await self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "first_image": first_image, "last_image": last_image, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "firstImage": firstImage, "lastImage": lastImage, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -7170,36 +7170,36 @@ class AsyncMinimaxLhMultiReference(AsyncTaskCapability):
 
     D = Descriptor(id="minimax/lh-multi-reference", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    async def submit(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, image_urls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
+    async def submit(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, imageUrls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses lh-multi-reference (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses lh-multi-reference (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 4 (alias: images)
+            imageUrls: Reference image URLs, up to 4 (alias: images)
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P, default 768P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~10, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return await self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return await self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options)
 
-    async def run(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, image_urls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    async def run(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, imageUrls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses lh-multi-reference (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses lh-multi-reference (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 4 (alias: images)
+            imageUrls: Reference image URLs, up to 4 (alias: images)
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P, default 768P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~10, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return await self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -7212,40 +7212,40 @@ class AsyncMinimaxMultiReference(AsyncTaskCapability):
 
     D = Descriptor(id="minimax/multi-reference", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    async def submit(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, image_urls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, reference_videos: Optional[List[str]] = None, audio_urls: Optional[List[str]] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
+    async def submit(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, imageUrls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, referenceVideos: Optional[List[str]] = None, audioUrls: Optional[List[str]] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly
+            workflowId: Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 9 (alias: images)
+            imageUrls: Reference image URLs, up to 9 (alias: images)
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~15, default 4 (alias: seconds)
-            reference_videos: Reference video URLs, up to 3, as motion/style reference (aliases: reference_video (single) / video_urls / videos)
-            audio_urls: Audio URLs, up to 3, for audio-guided generation (alias: reference_audios)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            referenceVideos: Reference video URLs, up to 3, as motion/style reference (aliases: referenceVideo (single) / videoUrls / videos)
+            audioUrls: Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios)
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return await self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "ratio": ratio, "resolution": resolution, "duration": duration, "reference_videos": reference_videos, "audio_urls": audio_urls, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return await self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "ratio": ratio, "resolution": resolution, "duration": duration, "referenceVideos": referenceVideos, "audioUrls": audioUrls, "promptEnhance": promptEnhance}, extra), request_options)
 
-    async def run(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, image_urls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, reference_videos: Optional[List[str]] = None, audio_urls: Optional[List[str]] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    async def run(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, imageUrls: List[str], ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, referenceVideos: Optional[List[str]] = None, audioUrls: Optional[List[str]] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly
+            workflowId: Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
-            image_urls: Reference image URLs, up to 9 (alias: images)
+            imageUrls: Reference image URLs, up to 9 (alias: images)
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~15, default 4 (alias: seconds)
-            reference_videos: Reference video URLs, up to 3, as motion/style reference (aliases: reference_video (single) / video_urls / videos)
-            audio_urls: Audio URLs, up to 3, for audio-guided generation (alias: reference_audios)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            referenceVideos: Reference video URLs, up to 3, as motion/style reference (aliases: referenceVideo (single) / videoUrls / videos)
+            audioUrls: Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios)
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return await self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "image_urls": image_urls, "ratio": ratio, "resolution": resolution, "duration": duration, "reference_videos": reference_videos, "audio_urls": audio_urls, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "imageUrls": imageUrls, "ratio": ratio, "resolution": resolution, "duration": duration, "referenceVideos": referenceVideos, "audioUrls": audioUrls, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -7258,34 +7258,34 @@ class AsyncMinimaxTextToVideo(AsyncTaskCapability):
 
     D = Descriptor(id="minimax/text-to-video", mode="raw-async", method="POST", path="/v1/videos", query_path="/v1/videos/{id}", content_type="application/json")
 
-    async def submit(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
+    async def submit(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, **extra: Any) -> AsyncTask:
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses text-to-video (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses text-to-video (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~15, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
-        return await self._submit(clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options)
+        return await self._submit(clean({"model": model, "workflowId": workflowId, "prompt": prompt, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options)
 
-    async def run(self, *, model: Optional[str] = None, workflow_id: Optional[str] = None, prompt: str, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, prompt_enhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
+    async def run(self, *, model: Optional[str] = None, workflowId: Optional[str] = None, prompt: str, ratio: Optional[str] = None, resolution: Optional[str] = None, duration: Optional[int] = None, promptEnhance: Optional[bool] = None, request_options: Optional[RequestOptions] = None, poll_interval: float = 3.0, max_poll_interval: float = 15.0, wait_timeout: float = 1800.0, on_update: Optional[OnUpdate] = None, **extra: Any) -> TaskResult:
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
             model: Fixed minimax-h3
-            workflow_id: Workflow; this page uses text-to-video (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
+            workflowId: Workflow; this page uses text-to-video (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)
             prompt: Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. "gentle camera push-in, soft light")
             ratio: Aspect ratio, 1 of 8: 16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 3:2 / 2:3 / 21:9, default 16:9 (ratio x resolution tier determine the output size; see the size table)
             resolution: Resolution tier (case-insensitive): 480P / 768P / 1080P, default 1080P; the unit price varies by tier — see the pricing page
             duration: Duration (sec) integer 4~15, default 4 (alias: seconds)
-            prompt_enhance: Prompt enhancement (optional, boolean); defaults to on if omitted
+            promptEnhance: Prompt enhancement (optional, boolean); defaults to on if omitted
         """
         return await self._run(
-            clean({"model": model, "workflow_id": workflow_id, "prompt": prompt, "ratio": ratio, "resolution": resolution, "duration": duration, "prompt_enhance": prompt_enhance}, extra), request_options,
+            clean({"model": model, "workflowId": workflowId, "prompt": prompt, "ratio": ratio, "resolution": resolution, "duration": duration, "promptEnhance": promptEnhance}, extra), request_options,
             poll_interval=poll_interval, max_poll_interval=max_poll_interval, timeout=wait_timeout, on_update=on_update,
         )
 
@@ -7447,11 +7447,11 @@ class AsyncNanoTextToImage(AsyncTaskCapability):
         """Submit only and return a :class:`AsyncTask` right away (use ``task.wait()`` / ``task.get()``).
 
         Args:
-            model: nano-banana / -pro / -2 / -2.1, default nano-banana
+            model: nano-banana / -pro / -2 / -2.1 / -3, default nano-banana
             prompt: Image description
             numImages: Number of images 1-4, default 1
-            aspectRatio: Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 those four are 1K only)
-            resolution: Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 support 2K/4K)
+            aspectRatio: Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 / nano-banana-3 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 / nano-banana-3 those four are 1K only)
+            resolution: Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3 support 2K/4K)
             outputFormat: Output format (optional)
         """
         return await self._submit(clean({"model": model, "prompt": prompt, "numImages": numImages, "aspectRatio": aspectRatio, "resolution": resolution, "outputFormat": outputFormat}, extra), request_options)
@@ -7460,11 +7460,11 @@ class AsyncNanoTextToImage(AsyncTaskCapability):
         """Submit and wait for completion (the common case). Raises ``TaskFailedError`` if the task fails.
 
         Args:
-            model: nano-banana / -pro / -2 / -2.1, default nano-banana
+            model: nano-banana / -pro / -2 / -2.1 / -3, default nano-banana
             prompt: Image description
             numImages: Number of images 1-4, default 1
-            aspectRatio: Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 those four are 1K only)
-            resolution: Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 support 2K/4K)
+            aspectRatio: Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 / nano-banana-3 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 / nano-banana-3 those four are 1K only)
+            resolution: Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3 support 2K/4K)
             outputFormat: Output format (optional)
         """
         return await self._run(

@@ -2646,10 +2646,10 @@
             "description": "Fixed minimax-h3",
             "x-description-zh": "固定 minimax-h3"
           },
-          "workflow_id": {
+          "workflowId": {
             "type": "string",
-            "description": "Workflow; this page uses text-to-video (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)",
-            "x-description-zh": "工作流，本页固定 text-to-video（不传时按素材推断：给 first_image→fl2v、给 image_urls→multi-reference、都没有→text-to-video；CF 超分 / 4 图 / 灵活多参考 / MJ 无法推断，需显式指定）"
+            "description": "Workflow; this page uses text-to-video (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)",
+            "x-description-zh": "工作流，本页固定 text-to-video（不传时按素材推断：给 firstImage→fl2v、给 imageUrls→multi-reference、都没有→text-to-video；CF 超分 / 4 图 / 灵活多参考 / MJ 无法推断，需显式指定）"
           },
           "prompt": {
             "type": "string",
@@ -2671,7 +2671,7 @@
             "description": "Duration (sec) integer 4~15, default 4 (alias: seconds)",
             "x-description-zh": "时长（秒）整数 4~15，默认 4（别名 seconds）"
           },
-          "prompt_enhance": {
+          "promptEnhance": {
             "type": "boolean",
             "description": "Prompt enhancement (optional, boolean); defaults to on if omitted",
             "x-description-zh": "提示词增强（可选，布尔）；不传用默认（开启）"
@@ -2684,7 +2684,7 @@
         "examples": [
           {
             "model": "minimax-h3",
-            "workflow_id": "text-to-video",
+            "workflowId": "text-to-video",
             "prompt": "a red fox running through a snowy forest at dawn, cinematic",
             "ratio": "16:9",
             "resolution": "1080P",
@@ -2701,7 +2701,7 @@
             "description": "Fixed minimax-h3",
             "x-description-zh": "固定 minimax-h3"
           },
-          "workflow_id": {
+          "workflowId": {
             "type": "string",
             "description": "Workflow; 1 of 3 on this page: multi-reference / multi-reference-4 / mj. See the table below for what each does; omit it and inputs are inferred as multi-reference; the other values must be set explicitly",
             "x-description-zh": "工作流，本页 3 选 1：multi-reference / multi-reference-4 / mj。各取值用途见下方对照表；不传时按素材推断为 multi-reference；要用其它取值必须显式传"
@@ -2711,7 +2711,7 @@
             "description": "Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. \"gentle camera push-in, soft light\")",
             "x-description-zh": "必填，文本描述（新引擎任何情况下都要求 prompt——图生视频/首尾帧也必须给，如「镜头缓缓推进，光线柔和」）"
           },
-          "image_urls": {
+          "imageUrls": {
             "type": "array",
             "items": {
               "type": "string"
@@ -2734,23 +2734,23 @@
             "description": "Duration (sec) integer 4~15, default 4 (alias: seconds)",
             "x-description-zh": "时长（秒）整数 4~15，默认 4（别名 seconds）"
           },
-          "reference_videos": {
+          "referenceVideos": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Reference video URLs, up to 3, as motion/style reference (aliases: reference_video (single) / video_urls / videos)",
-            "x-description-zh": "参考视频 URL，最多 3 条，作为运动/风格参考（别名 reference_video 单条 / video_urls / videos）"
+            "description": "Reference video URLs, up to 3, as motion/style reference (aliases: referenceVideo (single) / videoUrls / videos)",
+            "x-description-zh": "参考视频 URL，最多 3 条，作为运动/风格参考（别名 referenceVideo 单条 / videoUrls / videos）"
           },
-          "audio_urls": {
+          "audioUrls": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Audio URLs, up to 3, for audio-guided generation (alias: reference_audios)",
-            "x-description-zh": "音频 URL，最多 3 条，用于音频引导（别名 reference_audios）"
+            "description": "Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios)",
+            "x-description-zh": "音频 URL，最多 3 条，用于音频引导（别名 referenceAudios）"
           },
-          "prompt_enhance": {
+          "promptEnhance": {
             "type": "boolean",
             "description": "Prompt enhancement (optional, boolean); defaults to on if omitted",
             "x-description-zh": "提示词增强（可选，布尔）；不传用默认（开启）"
@@ -2759,14 +2759,14 @@
         "additionalProperties": true,
         "required": [
           "prompt",
-          "image_urls"
+          "imageUrls"
         ],
         "examples": [
           {
             "model": "minimax-h3",
-            "workflow_id": "multi-reference",
+            "workflowId": "multi-reference",
             "prompt": "gentle camera push-in, soft light",
-            "image_urls": [
+            "imageUrls": [
               "https://cdn.octoway.ai/your/frame.png"
             ],
             "ratio": "9:16",
@@ -2784,17 +2784,17 @@
             "description": "Fixed minimax-h3",
             "x-description-zh": "固定 minimax-h3"
           },
-          "workflow_id": {
+          "workflowId": {
             "type": "string",
-            "description": "Workflow; this page uses lh-multi-reference (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)",
-            "x-description-zh": "工作流，本页固定 lh-multi-reference（不传时按素材推断：给 first_image→fl2v、给 image_urls→multi-reference、都没有→text-to-video；CF 超分 / 4 图 / 灵活多参考 / MJ 无法推断，需显式指定）"
+            "description": "Workflow; this page uses lh-multi-reference (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)",
+            "x-description-zh": "工作流，本页固定 lh-multi-reference（不传时按素材推断：给 firstImage→fl2v、给 imageUrls→multi-reference、都没有→text-to-video；CF 超分 / 4 图 / 灵活多参考 / MJ 无法推断，需显式指定）"
           },
           "prompt": {
             "type": "string",
             "description": "Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. \"gentle camera push-in, soft light\")",
             "x-description-zh": "必填，文本描述（新引擎任何情况下都要求 prompt——图生视频/首尾帧也必须给，如「镜头缓缓推进，光线柔和」）"
           },
-          "image_urls": {
+          "imageUrls": {
             "type": "array",
             "items": {
               "type": "string"
@@ -2817,7 +2817,7 @@
             "description": "Duration (sec) integer 4~10, default 4 (alias: seconds)",
             "x-description-zh": "时长（秒）整数 4~10，默认 4（别名 seconds）"
           },
-          "prompt_enhance": {
+          "promptEnhance": {
             "type": "boolean",
             "description": "Prompt enhancement (optional, boolean); defaults to on if omitted",
             "x-description-zh": "提示词增强（可选，布尔）；不传用默认（开启）"
@@ -2826,14 +2826,14 @@
         "additionalProperties": true,
         "required": [
           "prompt",
-          "image_urls"
+          "imageUrls"
         ],
         "examples": [
           {
             "model": "minimax-h3",
-            "workflow_id": "lh-multi-reference",
+            "workflowId": "lh-multi-reference",
             "prompt": "flexible reference composition",
-            "image_urls": [
+            "imageUrls": [
               "https://cdn.octoway.ai/a.png",
               "https://cdn.octoway.ai/b.png"
             ],
@@ -2852,25 +2852,25 @@
             "description": "Fixed minimax-h3",
             "x-description-zh": "固定 minimax-h3"
           },
-          "workflow_id": {
+          "workflowId": {
             "type": "string",
-            "description": "Workflow; this page uses fl2v (omit to infer from inputs: first_image->fl2v, image_urls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)",
-            "x-description-zh": "工作流，本页固定 fl2v（不传时按素材推断：给 first_image→fl2v、给 image_urls→multi-reference、都没有→text-to-video；CF 超分 / 4 图 / 灵活多参考 / MJ 无法推断，需显式指定）"
+            "description": "Workflow; this page uses fl2v (omit to infer from inputs: firstImage->fl2v, imageUrls->multi-reference, none->text-to-video; CF super-res / 4-image / flexible-multi-ref / MJ cannot be inferred and must be set explicitly)",
+            "x-description-zh": "工作流，本页固定 fl2v（不传时按素材推断：给 firstImage→fl2v、给 imageUrls→multi-reference、都没有→text-to-video；CF 超分 / 4 图 / 灵活多参考 / MJ 无法推断，需显式指定）"
           },
           "prompt": {
             "type": "string",
             "description": "Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. \"gentle camera push-in, soft light\")",
             "x-description-zh": "必填，文本描述（新引擎任何情况下都要求 prompt——图生视频/首尾帧也必须给，如「镜头缓缓推进，光线柔和」）"
           },
-          "first_image": {
+          "firstImage": {
             "type": "string",
-            "description": "First-frame keyframe image URL (required, alias: first_frame_image); first-only pins the opening frame, the model free-runs the ending",
-            "x-description-zh": "首帧关键帧图 URL（必填，别名 first_frame_image）；只给首帧＝指定起始画面，尾帧由模型发挥"
+            "description": "First-frame keyframe image URL (required, alias: firstFrameImage); first-only pins the opening frame, the model free-runs the ending",
+            "x-description-zh": "首帧关键帧图 URL（必填，别名 firstFrameImage）；只给首帧＝指定起始画面，尾帧由模型发挥"
           },
-          "last_image": {
+          "lastImage": {
             "type": "string",
-            "description": "Last-frame keyframe image URL (optional, alias: last_frame_image); must accompany first_image — passing last only returns invalid_request",
-            "x-description-zh": "尾帧关键帧图 URL（可选，别名 last_frame_image）；须与 first_image 一起用，只传尾帧返回 invalid_request"
+            "description": "Last-frame keyframe image URL (optional, alias: lastFrameImage); must accompany firstImage — passing last only returns invalid_request",
+            "x-description-zh": "尾帧关键帧图 URL（可选，别名 lastFrameImage）；须与 firstImage 一起用，只传尾帧返回 invalid_request"
           },
           "ratio": {
             "type": "string",
@@ -2887,7 +2887,7 @@
             "description": "Duration (sec) integer 4~10, default 4 (alias: seconds)",
             "x-description-zh": "时长（秒）整数 4~10，默认 4（别名 seconds）"
           },
-          "prompt_enhance": {
+          "promptEnhance": {
             "type": "boolean",
             "description": "Prompt enhancement (optional, boolean); defaults to on if omitted",
             "x-description-zh": "提示词增强（可选，布尔）；不传用默认（开启）"
@@ -2896,15 +2896,15 @@
         "additionalProperties": true,
         "required": [
           "prompt",
-          "first_image"
+          "firstImage"
         ],
         "examples": [
           {
             "model": "minimax-h3",
-            "workflow_id": "fl2v",
+            "workflowId": "fl2v",
             "prompt": "smooth transition between the two frames",
-            "first_image": "https://cdn.octoway.ai/your/first.png",
-            "last_image": "https://cdn.octoway.ai/your/last.png",
+            "firstImage": "https://cdn.octoway.ai/your/first.png",
+            "lastImage": "https://cdn.octoway.ai/your/last.png",
             "ratio": "16:9",
             "resolution": "1080P",
             "duration": 6
@@ -2920,7 +2920,7 @@
             "description": "Fixed minimax-h3",
             "x-description-zh": "固定 minimax-h3"
           },
-          "workflow_id": {
+          "workflowId": {
             "type": "string",
             "description": "Workflow; 1 of 3 on this page: cf-multi-reference / cf-mj / cf-fl2v. See the table below for what each does; none of these can be inferred from inputs — you must set it explicitly",
             "x-description-zh": "工作流，本页 3 选 1：cf-multi-reference / cf-mj / cf-fl2v。各取值用途见下方对照表；本页取值都无法由素材推断，必须显式传"
@@ -2930,7 +2930,7 @@
             "description": "Required. Text description (the new engine always requires prompt — including image-to-video and first/last-frame, e.g. \"gentle camera push-in, soft light\")",
             "x-description-zh": "必填，文本描述（新引擎任何情况下都要求 prompt——图生视频/首尾帧也必须给，如「镜头缓缓推进，光线柔和」）"
           },
-          "image_urls": {
+          "imageUrls": {
             "type": "array",
             "items": {
               "type": "string"
@@ -2938,15 +2938,15 @@
             "description": "Reference image URLs, up to 9 (alias: images). Only for cf-multi-reference / cf-mj, where it is required; not accepted by cf-fl2v",
             "x-description-zh": "参考图 URL，最多 9 张（别名 images）。仅 cf-multi-reference / cf-mj 可用且必填；cf-fl2v 不接受"
           },
-          "first_image": {
+          "firstImage": {
             "type": "string",
-            "description": "First-frame keyframe image URL (alias: first_frame_image). Only for cf-fl2v, where it is required",
-            "x-description-zh": "首帧关键帧图 URL（别名 first_frame_image）。仅 cf-fl2v 可用且必填"
+            "description": "First-frame keyframe image URL (alias: firstFrameImage). Only for cf-fl2v, where it is required",
+            "x-description-zh": "首帧关键帧图 URL（别名 firstFrameImage）。仅 cf-fl2v 可用且必填"
           },
-          "last_image": {
+          "lastImage": {
             "type": "string",
-            "description": "Last-frame keyframe image URL (optional, alias: last_frame_image). Only for cf-fl2v; must accompany first_image — passing last only returns invalid_request",
-            "x-description-zh": "尾帧关键帧图 URL（可选，别名 last_frame_image）。仅 cf-fl2v 可用，须与 first_image 一起传，只传尾帧返回 invalid_request"
+            "description": "Last-frame keyframe image URL (optional, alias: lastFrameImage). Only for cf-fl2v; must accompany firstImage — passing last only returns invalid_request",
+            "x-description-zh": "尾帧关键帧图 URL（可选，别名 lastFrameImage）。仅 cf-fl2v 可用，须与 firstImage 一起传，只传尾帧返回 invalid_request"
           },
           "ratio": {
             "type": "string",
@@ -2963,23 +2963,23 @@
             "description": "Duration (sec) integer 4-15, default 4 (alias: seconds); cf-fl2v caps at 10 seconds",
             "x-description-zh": "时长（秒）整数 4~15，默认 4（别名 seconds）；cf-fl2v 最长 10 秒"
           },
-          "reference_videos": {
+          "referenceVideos": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Reference video URLs, up to 3, as motion/style reference (alias: reference_video). Only for cf-multi-reference / cf-mj",
-            "x-description-zh": "参考视频 URL，最多 3 条，作为运动/风格参考（别名 reference_video 单条）。仅 cf-multi-reference / cf-mj 可用"
+            "description": "Reference video URLs, up to 3, as motion/style reference (alias: referenceVideo). Only for cf-multi-reference / cf-mj",
+            "x-description-zh": "参考视频 URL，最多 3 条，作为运动/风格参考（别名 referenceVideo 单条）。仅 cf-multi-reference / cf-mj 可用"
           },
-          "audio_urls": {
+          "audioUrls": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Audio URLs, up to 3, for audio-guided generation (alias: reference_audios). Only for cf-multi-reference / cf-mj",
-            "x-description-zh": "音频 URL，最多 3 条，用于音频引导（别名 reference_audios）。仅 cf-multi-reference / cf-mj 可用"
+            "description": "Audio URLs, up to 3, for audio-guided generation (alias: referenceAudios). Only for cf-multi-reference / cf-mj",
+            "x-description-zh": "音频 URL，最多 3 条，用于音频引导（别名 referenceAudios）。仅 cf-multi-reference / cf-mj 可用"
           },
-          "prompt_enhance": {
+          "promptEnhance": {
             "type": "boolean",
             "description": "Prompt enhancement (optional, boolean); defaults to on if omitted",
             "x-description-zh": "提示词增强（可选，布尔）；不传用默认（开启）"
@@ -2987,15 +2987,15 @@
         },
         "additionalProperties": true,
         "required": [
-          "workflow_id",
+          "workflowId",
           "prompt"
         ],
         "examples": [
           {
             "model": "minimax-h3",
-            "workflow_id": "cf-multi-reference",
+            "workflowId": "cf-multi-reference",
             "prompt": "gentle camera push-in, soft light",
-            "image_urls": [
+            "imageUrls": [
               "https://cdn.octoway.ai/your/frame.png"
             ],
             "ratio": "16:9",
@@ -4758,8 +4758,8 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "nano-banana / -pro / -2 / -2.1, default nano-banana",
-            "x-description-zh": "nano-banana / nano-banana-pro / nano-banana-2 / nano-banana-2.1，默认 nano-banana"
+            "description": "nano-banana / -pro / -2 / -2.1 / -3, default nano-banana",
+            "x-description-zh": "nano-banana / nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3，默认 nano-banana"
           },
           "prompt": {
             "type": "string",
@@ -4773,13 +4773,13 @@
           },
           "aspectRatio": {
             "type": "string",
-            "description": "Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 those four are 1K only)",
-            "x-description-zh": "输出比例（banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto；nano-banana-2 / nano-banana-2.1 额外支持 1:4 1:8 4:1 8:1，其中 nano-banana-2.1 的这四个比例仅支持 1K）"
+            "description": "Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 / nano-banana-3 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 / nano-banana-3 those four are 1K only)",
+            "x-description-zh": "输出比例（banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto；nano-banana-2 / nano-banana-2.1 / nano-banana-3 额外支持 1:4 1:8 4:1 8:1，其中 nano-banana-2.1 / nano-banana-3 的这四个比例仅支持 1K）"
           },
           "resolution": {
             "type": "string",
-            "description": "Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 support 2K/4K)",
-            "x-description-zh": "分辨率档位：1K / 2K / 4K，默认 1K（nano-banana 标准版仅 1K；nano-banana-pro / nano-banana-2 / nano-banana-2.1 支持 2K/4K）"
+            "description": "Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3 support 2K/4K)",
+            "x-description-zh": "分辨率档位：1K / 2K / 4K，默认 1K（nano-banana 标准版仅 1K；nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3 支持 2K/4K）"
           },
           "outputFormat": {
             "type": "string",

@@ -231,11 +231,11 @@
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `model` | string | no | nano-banana / -pro / -2 / -2.1, default nano-banana |
+| `model` | string | no | nano-banana / -pro / -2 / -2.1 / -3, default nano-banana |
 | `prompt` | string | yes | Image description |
 | `numImages` | integer | no | Number of images 1-4, default 1 |
-| `aspectRatio` | string | no | Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 those four are 1K only) |
-| `resolution` | string | no | Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 support 2K/4K) |
+| `aspectRatio` | string | no | Output ratio (banana/pro: 21:9 1:1 4:3 3:2 2:3 5:4 4:5 3:4 16:9 9:16 auto; nano-banana-2 / nano-banana-2.1 / nano-banana-3 also 1:4 1:8 4:1 8:1, and on nano-banana-2.1 / nano-banana-3 those four are 1K only) |
+| `resolution` | string | no | Resolution: 1K / 2K / 4K, default 1K (nano-banana standard is 1K only; nano-banana-pro / nano-banana-2 / nano-banana-2.1 / nano-banana-3 support 2K/4K) |
 | `outputFormat` | string | no | Output format (optional) |
 
 ## qwen
