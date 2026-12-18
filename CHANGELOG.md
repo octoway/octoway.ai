@@ -14,4 +14,5 @@ First version of the SDKs. Nothing is published yet.
 - **Field naming**: request and response fields are camelCase everywhere (`workflowId`, `imageUrls`, `promptEnhance`, `createdAt`, `resultUrl`, …); the gateway still accepts the old snake_case request spellings. Spec and generated code regenerated from the updated docs configuration.
 - **nano-banana-3**: `client.image.nano` accepts `model: "nano-banana-3"` (resolution 1K / 2K / 4K; the four extreme aspect ratios 1:4 / 1:8 / 4:1 / 8:1 are 1K only, up to 14 reference images).
 - **License**: MIT (`LICENSE` at the root and in each package).
+- **Substation docs** (`docs/substation/`): deployment, operations and troubleshooting guides for resellers who run their own branded site on Octoway. Substation 1.0.0 itself is not released yet; the guides are marked pre-release.
 - Fixed a fixed-value `task` field (Suno) that was shown as a required argument although the SDK sets it itself.

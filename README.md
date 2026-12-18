@@ -42,6 +42,7 @@ TaskResult video = client.video().kling().textToVideo().run(
 - [Getting started](docs/getting-started.md)
 - [Tasks](docs/tasks.md): how asynchronous jobs, waiting and retries work
 - [Errors](docs/errors.md)
+- [Substation](docs/substation/README.md) (pre-release): run your own branded API and billing site on Octoway. [Deployment](docs/substation/deployment.md), [operations](docs/substation/operations.md), [troubleshooting](docs/substation/troubleshooting.md)
 - [Reference](docs/reference/): every capability and parameter ([image](docs/reference/image.md), [video](docs/reference/video.md), [music](docs/reference/music.md), [speech recognition](docs/reference/asr.md), [text to speech](docs/reference/tts.md), [FFmpeg](docs/reference/ffmpeg.md))
 - [Examples](examples/)
 - For AI assistants: [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt)
